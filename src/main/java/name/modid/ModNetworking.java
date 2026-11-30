@@ -53,8 +53,7 @@ public class ModNetworking {
             player.dropItem(crafted, false);
         }
 
-        sendSpawnBanner(player, "✦ CRAFTED: " + recipe.displayName().toUpperCase(),
-                "Tier " + recipe.pickaxe().tier + " Pickaxe added to your inventory!", 0xFF55FF55, 100);
+        player.sendMessage(Text.literal("§a✦ Crafted §e" + recipe.displayName() + "§a!"), true);
         player.getWorld().playSound(null, player.getBlockPos(),
                 SoundEvents.BLOCK_ANVIL_USE, SoundCategory.PLAYERS, 0.8f, 1.25f);
         syncPlayerOres(player);

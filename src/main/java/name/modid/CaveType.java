@@ -5,18 +5,17 @@ import net.minecraft.util.math.random.Random;
 
 /**
  * Cave types inspired by REx: Reincarnated.
- * Each special cave has its own dedicated base wall block (e.g. Frozen Ice for Frozen Caves),
- * exclusive ores, and luck/variant multipliers.
+ * Special caves (Frozen, Geode, Prismatic) use ONLY their own base wall block and cave exclusives.
  */
 public enum CaveType {
-    NORMAL("Normal Cave", null, 1.0, 1.5f, 1.0f, Formatting.GRAY, 0xFFAAAAAA, 4, 6),
-    FROZEN("Frozen Cave", "frozen_ice", 5.0, 2.0f, 1.3f, Formatting.AQUA, 0xFF88DDFF, 5, 7),
-    GEODE("Geode Cave", "geode_stone", 8.0, 2.5f, 1.5f, Formatting.LIGHT_PURPLE, 0xFFCC77FF, 5, 7),
-    PRISMATIC("Prismatic Cave", "prismatic_stone", 15.0, 3.0f, 2.75f, Formatting.LIGHT_PURPLE, 0xFFFF77EE, 5, 8),
-    GILDED("Gilded Cave", "gilded_stone", 65.0, 4.0f, 2.2f, Formatting.GOLD, 0xFFFFCC33, 6, 8);
+    NORMAL("Normal Cave", null, 1.0, 1.25f, 1.0f, Formatting.GRAY, 0xFFAAAAAA, 4, 6),
+    FROZEN("Frozen Cave", "frozen_ice", 6.0, 1.2f, 1.2f, Formatting.AQUA, 0xFF88DDFF, 5, 7),
+    GEODE("Geode Cave", "geode_stone", 10.0, 1.3f, 1.35f, Formatting.LIGHT_PURPLE, 0xFFCC77FF, 5, 7),
+    PRISMATIC("Prismatic Cave", "prismatic_stone", 18.0, 1.4f, 2.25f, Formatting.LIGHT_PURPLE, 0xFFFF77EE, 5, 8),
+    GILDED("Gilded Cave", "gilded_stone", 85.0, 1.8f, 1.75f, Formatting.GOLD, 0xFFFFCC33, 6, 8);
 
     private final String displayName;
-    private final String baseWallOreId; // null -> uses current layer's default block
+    private final String baseWallOreId;
     private final double baseRarity;
     private final float oreLuckBonus;
     private final float variantLuckBonus;
@@ -61,7 +60,7 @@ public enum CaveType {
         CaveType best = null;
         for (CaveType type : values()) {
             if (type == NORMAL) continue;
-            double chance = Math.min(0.85, caveTypeLuck / type.baseRarity);
+            double chance = Math.min(0.75, caveTypeLuck / type.baseRarity);
             if (random.nextDouble() < chance) {
                 if (best == null || type.baseRarity > best.baseRarity) {
                     best = type;

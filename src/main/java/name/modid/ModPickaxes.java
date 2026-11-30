@@ -134,37 +134,36 @@ public class ModPickaxes {
                 new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 4)
         ));
         addRecipe("frostbite_maul", "Frostbite Maul", FROSTBITE_MAUL, List.of(
-                new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 180),
-                new RecipeIngredient("frostbite", OreVariant.NORMAL, 18),
-                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 6),
-                new RecipeIngredient("solaris", OreVariant.NORMAL, 3),
-                new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 1)
+                new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 220),
+                new RecipeIngredient("frostbite", OreVariant.NORMAL, 8),
+                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 4),
+                new RecipeIngredient("solaris", OreVariant.NORMAL, 2)
         ));
         addRecipe("celestial_striker", "Celestial Striker", CELESTIAL_STRIKER, List.of(
                 new RecipeIngredient("moon_core", OreVariant.NORMAL, 900),
-                new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 30),
-                new RecipeIngredient("pyroclast", OreVariant.NORMAL, 12),
-                new RecipeIngredient("aetherium", OreVariant.NORMAL, 6),
-                new RecipeIngredient("nebulite", OreVariant.NORMAL, 3),
-                new RecipeIngredient("ultranium", OreVariant.NORMAL, 1),
+                new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 25),
+                new RecipeIngredient("pyroclast", OreVariant.NORMAL, 10),
+                new RecipeIngredient("aetherium", OreVariant.NORMAL, 4),
+                new RecipeIngredient("nebulite", OreVariant.NORMAL, 2),
+                new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 1),
                 new RecipeIngredient("garnet", OreVariant.IONIZED, 2)
         ));
         addRecipe("singularity_breaker", "Singularity Breaker", SINGULARITY_BREAKER, List.of(
                 new RecipeIngredient("rocc", OreVariant.NORMAL, 1_400),
-                new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 25),
-                new RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 10),
-                new RecipeIngredient("void_opal", OreVariant.NORMAL, 4),
-                new RecipeIngredient("astral_prism", OreVariant.NORMAL, 1),
-                new RecipeIngredient("prismara", OreVariant.NORMAL, 1),
+                new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 20),
+                new RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 8),
+                new RecipeIngredient("void_opal", OreVariant.NORMAL, 3),
+                new RecipeIngredient("ultranium", OreVariant.NORMAL, 1),
+                new RecipeIngredient("chroma_shard", OreVariant.NORMAL, 3),
                 new RecipeIngredient("celestium", OreVariant.IONIZED, 1)
         ));
         addRecipe("zenith_annihilator", "Zenith Annihilator", ZENITH_ANNIHILATOR, List.of(
                 new RecipeIngredient("rocc", OreVariant.NORMAL, 3_000),
-                new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 2),
-                new RecipeIngredient("supernova", OreVariant.NORMAL, 1),
+                new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 1),
+                new RecipeIngredient("astral_prism", OreVariant.NORMAL, 1),
+                new RecipeIngredient("prismara", OreVariant.NORMAL, 1),
+                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 1),
                 new RecipeIngredient("lunaris", OreVariant.NORMAL, 1),
-                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 2),
-                new RecipeIngredient("singularity", OreVariant.NORMAL, 1),
                 new RecipeIngredient("aetherium", OreVariant.IONIZED, 1)
         ));
     }

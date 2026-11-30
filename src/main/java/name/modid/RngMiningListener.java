@@ -14,11 +14,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -26,18 +24,16 @@ import java.util.UUID;
  * Core REx mining engine:
  * - 573m multi-layer On-Exposure generation with 20m transition zones
  * - Ionized & Spectral variant rolling + in-world persistence
- * - 7 Batch AoE pickaxe abilities (Cross Slash, Cube, 8-Way Rays, Ice Ring, Light Pillar, Void Sphere, Supernova)
- * - Escalating tier-scaled WOW spawn effects & sounds + 10-second Top-Center Spawn Banner
- * - Protected Ores + Disguised Chills
- * - Dynamic Caves & automatic Mine Reset
+ * - 7 Batch AoE pickaxe abilities
+ * - Authentic REx Exotic+ Tier-ONLY Spawn Effects, Sounds & 10-second Top-Center Spawn Message
+ *   (never triggered by variants, never reveals the ore name or coordinates!)
  */
 public class RngMiningListener {
 
     public static final int SURFACE_Y = 62;
     public static final int MIN_MINE_Y = -511;
-    private static final float BASE_CAVE_CHANCE = 1.0f / 65.0f;
+    private static final float BASE_CAVE_CHANCE = 1.0f / 75.0f;
     private static final Direction[] DIRECTIONS = Direction.values();
-    private static final NumberFormat NUM_FMT = NumberFormat.getIntegerInstance(Locale.US);
 
     private static final int[][] EIGHT_DIRECTIONS = {
             {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1},
@@ -79,9 +75,6 @@ public class RngMiningListener {
             }
 
             inventory.addOre(playerId, brokenOre.id(), brokenVariant, 1);
-            if (brokenVariant != OreVariant.NORMAL) {
-                playVariantCollectSound(serverWorld, serverPlayer, brokenVariant);
-            }
 
             Set<BlockPos> minedPositions = new HashSet<>();
             minedPositions.add(pos.toImmutable());
@@ -119,8 +112,9 @@ public class RngMiningListener {
                         rolled.ore().block().withVariant(rolled.variant()),
                         Block.NOTIFY_LISTENERS
                 );
-                if (rolled.ore().tier().ordinal() >= OreTier.MASTER.ordinal() || rolled.variant() != OreVariant.NORMAL) {
-                    triggerSpawnEffectsAndBanner(serverWorld, serverPlayer, rolled, revealPos);
+                // Strictly Tier-based (Exotic+ ONLY), never triggered by variants!
+                if (rolled.ore().tier().hasSpawnAnnouncement()) {
+                    triggerTierSpawnEffects(serverWorld, serverPlayer, rolled.ore(), revealPos);
                 }
             }
 
@@ -152,7 +146,6 @@ public class RngMiningListener {
         List<BlockPos> targets = new ArrayList<>();
         switch (explosionType) {
             case 1 -> {
-                // Nostalgic Axe: 3x3x3 cube
                 for (int x = -1; x <= 1; x++) {
                     for (int y = -1; y <= 1; y++) {
                         for (int z = -1; z <= 1; z++) {
@@ -163,7 +156,6 @@ public class RngMiningListener {
                 }
             }
             case 2 -> {
-                // Nilaxe: 8 horizontal rays of length 5
                 for (int[] dir : EIGHT_DIRECTIONS) {
                     for (int dist = 1; dist <= 5; dist++) {
                         targets.add(new BlockPos(
@@ -175,7 +167,6 @@ public class RngMiningListener {
                 }
             }
             case 3 -> {
-                // Celestial Striker: Vertical Light Pillar (3x14x3 downward)
                 for (int x = -1; x <= 1; x++) {
                     for (int z = -1; z <= 1; z++) {
                         for (int y = 0; y >= -13; y--) {
@@ -185,12 +176,8 @@ public class RngMiningListener {
                     }
                 }
             }
-            case 4 -> {
-                // Singularity Breaker: Void Implosion Sphere (r=4)
-                addSphere(targets, center, 4);
-            }
+            case 4 -> addSphere(targets, center, 4);
             case 5 -> {
-                // Lunar Carver: 3x3 Cross Slash
                 for (int d = -2; d <= 2; d++) {
                     if (d == 0) continue;
                     targets.add(center.add(d, 0, 0));
@@ -199,7 +186,6 @@ public class RngMiningListener {
                 }
             }
             case 6 -> {
-                // Frostbite Maul: Ice Ring Nova (r=3, height 3)
                 for (int x = -3; x <= 3; x++) {
                     for (int z = -3; z <= 3; z++) {
                         if (x * x + z * z > 10) continue;
@@ -210,10 +196,7 @@ public class RngMiningListener {
                     }
                 }
             }
-            case 7 -> {
-                // Zenith Annihilator: Cosmic Supernova Sphere (r=5)
-                addSphere(targets, center, 5);
-            }
+            case 7 -> addSphere(targets, center, 5);
             default -> {
             }
         }
@@ -260,9 +243,9 @@ public class RngMiningListener {
             if (state.isOf(ModBlocks.UNREVEALED_ROCK)) {
                 int depth = MineLayer.depthFromY(target.getY());
                 OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(random, depth, layerLuck, variantLuckMult);
-                if (rolled.ore().isProtected() || rolled.variant() == OreVariant.SPECTRAL) {
+                if (rolled.ore().isProtected()) {
                     world.setBlockState(target, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
-                    triggerSpawnEffectsAndBanner(world, player, rolled, target);
+                    triggerTierSpawnEffects(world, player, rolled.ore(), target);
                     continue;
                 }
                 world.setBlockState(target, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
@@ -272,10 +255,10 @@ public class RngMiningListener {
             } else {
                 OreRegistry.OreDefinition ore = OreRegistry.getByBlock(state.getBlock());
                 if (ore == null) continue;
-                OreVariant variant = RngOreBlock.getVariant(state);
-                if (ore.isProtected() || variant == OreVariant.SPECTRAL) {
+                if (ore.isProtected()) {
                     continue;
                 }
+                OreVariant variant = RngOreBlock.getVariant(state);
                 world.setBlockState(target, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
                 inventory.addOre(playerId, ore.id(), variant, 1);
                 minedPositions.add(target.toImmutable());
@@ -292,92 +275,78 @@ public class RngMiningListener {
     }
 
     /**
-     * Escalating tier-scaled WOW spawn effects, sounds, and 10-second Top-Center Spawn Banner!
+     * Authentic REx Exotic+ Tier-ONLY spawn effects, escalating sounds, and 10-second Top-Center Spawn Message.
+     * - Triggered strictly by OreTier (Exotic and above), NEVER by Ionized/Spectral variants.
+     * - Displays ONLY the mysterious bold-italic spawn message (never the ore name or coordinates!).
      */
-    public static void triggerSpawnEffectsAndBanner(
+    public static void triggerTierSpawnEffects(
             ServerWorld world,
             ServerPlayerEntity player,
-            OreRegistry.RolledOre rolled,
+            OreRegistry.OreDefinition ore,
             BlockPos pos
     ) {
-        OreRegistry.OreDefinition ore = rolled.ore();
-        OreVariant variant = rolled.variant();
-        int tierOrd = ore.tier().ordinal();
+        OreTier tier = ore.tier();
+        if (!tier.hasSpawnAnnouncement()) return;
 
         double cx = pos.getX() + 0.5;
         double cy = pos.getY() + 0.5;
         double cz = pos.getZ() + 0.5;
 
-        // === 1. Tier-Scaled Spawn Particles & Sounds ===
-        if (tierOrd >= OreTier.ENIGMATIC.ordinal()) {
-            // Enigmatic / Unfathomable / Zenith: MASSIVE cosmic spectacle!
-            world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 50, 1.2, 1.2, 1.2, 0.25);
-            world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 35, 0.8, 1.5, 0.8, 0.15);
-            world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 40, 1.0, 1.0, 1.0, 0.05);
-            world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.5, cz, 30, 0.4, 2.0, 0.4, 0.08);
-            world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.PLAYERS, 1.0f, 0.9f);
-            world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.8f, 1.1f);
-            world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.2f);
-        } else if (tierOrd >= OreTier.EXQUISITE.ordinal() || variant == OreVariant.SPECTRAL) {
-            // Exquisite / Transcendent / Spectral: tall vertical light pillar + thunderous chord!
-            world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 24, 0.6, 1.2, 0.6, 0.12);
-            world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.0, cz, 25, 0.3, 1.6, 0.3, 0.06);
-            world.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 20, 0.7, 0.7, 0.7, 0.04);
-            world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.65f, 1.3f);
-            world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.9f, 1.05f);
-        } else if (tierOrd >= OreTier.EXOTIC.ordinal()) {
-            // Exotic: beacon activation + expanding energy ring!
-            world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 20, 0.8, 0.8, 0.8, 0.05);
-            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 18, 0.7, 0.7, 0.7, 0.1);
-            world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.9f, 1.25f);
-            world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 1.0f, 0.55f);
-        } else if (tierOrd >= OreTier.MYTHIC.ordinal()) {
-            // Mythic: beacon pulse + enchant vortex
-            world.spawnParticles(ParticleTypes.ENCHANT, cx, cy, cz, 22, 0.7, 0.7, 0.7, 0.4);
-            world.spawnParticles(ParticleTypes.PORTAL, cx, cy, cz, 16, 0.6, 0.6, 0.6, 0.2);
-            world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_POWER_SELECT, SoundCategory.PLAYERS, 0.85f, 1.3f);
-        } else if (tierOrd >= OreTier.SURREAL.ordinal() || variant == OreVariant.IONIZED) {
-            // Surreal / Ionized: crisp crystalline sparkle + chime
-            world.spawnParticles(variant == OreVariant.IONIZED ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD,
-                    cx, cy, cz, 12, 0.5, 0.5, 0.5, 0.06);
-            world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 0.9f, 1.15f);
-        } else {
-            // Master: light sparkle + soft chime (no banner spam)
-            world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 6, 0.4, 0.4, 0.4, 0.03);
-            world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 0.5f, 1.4f);
-            return;
+        // Escalating tier-specific WOW spawn particles & sounds
+        switch (tier) {
+            case EXOTIC -> {
+                // Exotic ("chill"): faint deep boom + subtle icy-blue/gold sparkle ring
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 16, 0.7, 0.7, 0.7, 0.04);
+                world.spawnParticles(ParticleTypes.SNOWFLAKE, cx, cy, cz, 14, 0.8, 0.8, 0.8, 0.02);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_AMBIENT, SoundCategory.PLAYERS, 0.9f, 0.6f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, SoundCategory.PLAYERS, 0.8f, 0.75f);
+            }
+            case EXQUISITE -> {
+                // Exquisite ("heartbeat"): deep double pulse + glowing beacon ring
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 26, 0.9, 0.9, 0.9, 0.06);
+                world.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 20, 0.7, 0.7, 0.7, 0.04);
+                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_WARDEN_HEARTBEAT, SoundCategory.PLAYERS, 1.0f, 0.9f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.9f, 1.15f);
+            }
+            case TRANSCENDENT -> {
+                // Transcendent ("ringing"): resonant high chime + tall vertical light pillar
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.2, cz, 36, 0.35, 1.8, 0.35, 0.07);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 24, 0.7, 1.0, 0.7, 0.12);
+                world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 24, 0.9, 0.9, 0.9, 0.12);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BELL_RESONATE, SoundCategory.PLAYERS, 1.0f, 1.45f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.95f, 1.1f);
+            }
+            case ENIGMATIC -> {
+                // Enigmatic ("blur"): sudden loud resonant ring + thunder + cosmic vortex
+                world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 45, 1.1, 1.1, 1.1, 0.06);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 35, 0.8, 1.4, 0.8, 0.15);
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.5, cz, 40, 0.4, 2.2, 0.4, 0.08);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.PLAYERS, 0.95f, 1.2f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.75f, 1.2f);
+            }
+            default -> {
+                // Unfathomable / Otherworldly / Imaginary / Zenith: cataclysmic cosmic spectacle!
+                world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 75, 1.4, 1.4, 1.4, 0.3);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 50, 1.0, 1.8, 1.0, 0.18);
+                world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 55, 1.3, 1.3, 1.3, 0.07);
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 2.0, cz, 55, 0.45, 2.8, 0.45, 0.1);
+                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.PLAYERS, 1.0f, 0.8f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.PLAYERS, 0.75f, 0.9f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.9f, 1.0f);
+                world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.3f);
+            }
         }
 
-        // === 2. Top-Center 10-Second Spawn Banner (200 ticks) ===
-        String variantPrefix = variant == OreVariant.NORMAL
-                ? ""
-                : (variant == OreVariant.IONIZED ? "⚡ IONIZED " : "🌌 SPECTRAL ");
-        int bannerColor = variant == OreVariant.SPECTRAL
-                ? 0xFFFF55FF
-                : (variant == OreVariant.IONIZED ? 0xFF55FFFF : ore.hudColor());
-
-        String title = "✦ " + variantPrefix + ore.displayName().toUpperCase() + " ✦";
-        String rarityText = "1/" + NUM_FMT.format((long) ore.baseRarity());
-        String chill = ore.isProtected() ? "A chill goes down your spine...  •  " : "";
-        String subtitle = chill + "[" + ore.tier().getDisplayName() + " • " + rarityText + "]  ("
-                + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ")";
-
-        if (tierOrd >= OreTier.EXQUISITE.ordinal() || variant == OreVariant.SPECTRAL) {
+        // Broadcast ONLY the mysterious spawn message (no ore name, no coordinates!) for 10 seconds (200 ticks)
+        String spawnMessage = ore.resolveSpawnMessage();
+        if (spawnMessage != null && !spawnMessage.isEmpty()) {
             ModNetworking.broadcastSpawnBanner(
                     world.getServer(),
-                    title,
-                    player.getName().getString() + " found " + subtitle,
-                    bannerColor,
+                    spawnMessage,
+                    "",
+                    tier.getColor(),
                     200
             );
-        } else {
-            ModNetworking.sendSpawnBanner(player, title, subtitle, bannerColor, 200);
         }
-    }
-
-    private static void playVariantCollectSound(ServerWorld world, ServerPlayerEntity player, OreVariant variant) {
-        world.playSound(null, player.getBlockPos(),
-                SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 0.75f,
-                variant == OreVariant.SPECTRAL ? 1.6f : 1.2f);
     }
 }

@@ -73,6 +73,26 @@ public class ModCommands {
                                         return 1;
                                     })))
 
+                    .then(CommandManager.literal("testspawn")
+                            .then(CommandManager.argument("ore_id", StringArgumentType.word())
+                                    .executes(ctx -> {
+                                        ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
+                                        String oreId = StringArgumentType.getString(ctx, "ore_id");
+                                        OreRegistry.OreDefinition def = OreRegistry.getById(oreId);
+                                        if (def == null) {
+                                            ctx.getSource().sendError(Text.literal("Unknown ore id: " + oreId));
+                                            return 0;
+                                        }
+                                        if (!def.tier().hasSpawnAnnouncement()) {
+                                            ctx.getSource().sendError(Text.literal(def.displayName() + " is " + def.tier().getDisplayName() + " (spawn effects only trigger for Exotic+ tiers)."));
+                                            return 0;
+                                        }
+                                        RngMiningListener.triggerTierSpawnEffects(
+                                                player.getServerWorld(), player, def, player.getBlockPos().up()
+                                        );
+                                        return 1;
+                                    })))
+
                     .then(CommandManager.literal("giveore")
                             .then(CommandManager.argument("ore_id", StringArgumentType.word())
                                     .then(CommandManager.argument("amount", LongArgumentType.longArg(1))

@@ -86,21 +86,19 @@ public class CaveGenerator {
             OreRegistry.RolledOre rolled = OreRegistry.rollCaveOre(random, depth, caveType, caveOreLuck, variantLuckMult);
             world.setBlockState(wallPos, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
 
-            if (rolled.ore().tier().ordinal() >= OreTier.SURREAL.ordinal() || rolled.variant() != OreVariant.NORMAL) {
-                RngMiningListener.triggerSpawnEffectsAndBanner(world, player, rolled, wallPos);
+            if (rolled.ore().tier().hasSpawnAnnouncement()) {
+                RngMiningListener.triggerTierSpawnEffects(world, player, rolled.ore(), wallPos);
             }
         }
 
         LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(world);
         lunaState.recordExcavated(world, center, carved.size());
 
-        // Show cave discovery on the 10-second Top-Center Banner
-        ModNetworking.sendSpawnBanner(
-                player,
-                "✦ " + caveType.getDisplayName().toUpperCase() + " UNCOVERED!",
-                shell.size() + " wall blocks revealed  •  Depth " + MineLayer.depthFromY(center.getY()) + "m",
-                caveType.getBannerColor(),
-                200
+        // Subtle actionbar notification so Top-Center Bar stays reserved for Server Events & Exotic+ Spawn Messages
+        String colorCode = "§" + caveType.getFormatting().getCode();
+        player.sendMessage(
+                net.minecraft.text.Text.literal(colorCode + "✦ Uncovered a " + caveType.getDisplayName() + "!"),
+                true
         );
 
         // Thematic cave sound

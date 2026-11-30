@@ -25,8 +25,13 @@
   - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.75` variant chance) + exclusive *Chroma Shard* & *Prismara*
   - **👑 Gilded Cave** — `Gilded Stone` walls (all-layer pool with `×2.5` luck) + exclusive *Gilded Relic* & *Aurelia*
 - ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, plus `1/15` for Spectral), persisted in-world with glowing luminance and electric/cosmic particles.
-- 🎇 **Escalating Spawn Effects, Sounds & 10-Second Top-Center Spawn Bar** — The rarer the ore, the bigger the spectacle (chimes → beacon rings → thunderous light pillars → totem/firework/end-portal explosions). Rare ore & cave discoveries appear on a sleek **10-second Top-Center Banner** with a countdown bar instead of spamming chat!
-- 🔍 **WAILA-Style Target Block HUD** — Look at any block to instantly see its name, variant (`⚡ Ionized` / `🌌 Spectral`), tier, and rarity.
+- 🎇 **Authentic REx Exotic+ Spawn Messages, Sounds & 10-Second Top-Center Bar** — Spawn sounds, effects, and announcements trigger **strictly by Rarity Tier (`Exotic+` only, never by variants)** and display **only the mysterious bold-italic spawn message** (never revealing the ore name!) for 10 seconds in the unified top-center bar:
+  - **Exotic**: *"A chill goes down your spine..."*
+  - **Exquisite**: *"Your heart skips a beat..."*
+  - **Transcendent**: *"You hear a ringing in your ears..."*
+  - **Enigmatic**: *"Your vision begins to blur..."*
+  - **Unfathomable+**: Unique custom spawn message per ore!
+- 🔍 **WAILA-Style Target Block HUD** — Look at any block to instantly see its 3D icon, name, variant (`⚡ Ionized` / `🌌 Spectral`), tier, and rarity.
 - ⛏️ **8 Unbreakable Progression Pickaxes (Tier 0 → Tier 7)**:
 
 | Tier | Pickaxe | Layer Luck | Cave Ore / Type | Passive Ability | Proc Rate |
@@ -40,7 +45,7 @@
 | `6` | **Singularity Breaker** | `×12.0` | `×7.5 / ×3.8` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 14` |
 | `7` | **Zenith Annihilator** | `×20.0` | `×12.0 / ×5.5` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 12` |
 
-- 🖥️ **In-Game Menu (`[G]`): Ore Encyclopedia & Pickaxe Forge** — Filter ores by `All / Normal / ⚡ Ionized / 🌌 Spectral`, craft pickaxes directly from your persistent virtual ore inventory (no 3×3 grid!), and **Pin Recipes** to your live HUD.
+- 🖥️ **Polished In-Game Menu (`[G]`): Ore Encyclopedia & Pickaxe Forge** — 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, scrollbar, list-based crafting from your virtual ore inventory, and **Pin Recipes** to your live HUD.
 - 🌠 **Topbar Server Events & Automatic Mine Reset** — Timed **Meteor Shower**, **Ion Storm**, and **Cave Surge** events, plus automatic Mine Reset at `100%` capacity.
 
 ---
@@ -54,6 +59,7 @@
 | `/rng resetmine` | *(OP)* Immediately reset *Luna Refuge* and teleport players to spawn |
 | `/rng event <meteor_shower\|ion_storm\|cave_surge\|none>` | *(OP)* Trigger or clear a Topbar Server Event |
 | `/rng cave <normal\|frozen\|geode\|prismatic\|gilded>` | *(OP)* Spawn a themed cave beneath you in *Luna Refuge* |
+| `/rng testspawn <ore_id>` | *(OP)* Preview any `Exotic+` ore's spawn sound, particles, and 10s top-center banner |
 | `/rng giveore <ore_id> <amount> [normal\|ionized\|spectral]` | *(OP)* Grant ores directly into your virtual inventory |
 
 ---
