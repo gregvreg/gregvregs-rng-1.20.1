@@ -40,26 +40,37 @@ public class ModNetworking {
 
         ServerPlayNetworking.registerGlobalReceiver(CRAFT_ITEM_PACKET, (server, player, handler, buf, responseSender) -> {
             String itemId = buf.readString(64);
-            server.execute(() -> handleCraftItem(server, player, itemId));
+            int times = Math.max(1, Math.min(16, buf.readVarInt()));
+            server.execute(() -> handleCraftItem(server, player, itemId, times));
         });
     }
 
-    private static void handleCraftItem(MinecraftServer server, ServerPlayerEntity player, String itemId) {
+    private static void handleCraftItem(MinecraftServer server, ServerPlayerEntity player, String itemId, int times) {
         ModItems.CraftableItemRecipe recipe = ModItems.getCraftableRecipe(itemId);
         if (recipe == null) return;
 
         OreInventoryState state = OreInventoryState.get(server);
-        if (!state.consumeIngredients(player.getUuid(), recipe.ingredients())) {
+        int craftedTimes = 0;
+        for (int i = 0; i < times; i++) {
+            if (!state.consumeIngredients(player.getUuid(), recipe.ingredients())) {
+                break;
+            }
+            craftedTimes++;
+        }
+
+        if (craftedTimes <= 0) {
             player.sendMessage(Text.literal("§cNot enough ores to craft " + recipe.displayName() + "!"), false);
             return;
         }
 
-        ItemStack crafted = new ItemStack(recipe.item(), recipe.outputCount());
+        int totalOut = recipe.outputCount() * craftedTimes;
+        ItemStack crafted = new ItemStack(recipe.item(), totalOut);
         if (!player.getInventory().insertStack(crafted)) {
             player.dropItem(crafted, false);
         }
 
-        player.sendMessage(Text.literal("§a✦ Crafted §b" + recipe.displayName() + "§a!"), true);
+        String qtySuffix = totalOut > 1 ? " §fx" + totalOut : "";
+        player.sendMessage(Text.literal("§a✦ Crafted §b" + recipe.displayName() + qtySuffix + "§a!"), true);
         player.getWorld().playSound(null, player.getBlockPos(),
                 SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 0.85f, 1.25f);
         syncPlayerOres(player);
@@ -86,18 +97,19 @@ public class ModNetworking {
         syncPlayerOres(player);
     }
 
-    public static void sendSpawnBanner(ServerPlayerEntity player, String title, String subtitle, int color, int durationTicks) {
+    public static void sendSpawnBanner(ServerPlayerEntity player, String title, String subtitle, int color, int durationTicks, int priority) {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeString(title);
         buf.writeString(subtitle);
         buf.writeInt(color);
         buf.writeVarInt(durationTicks);
+        buf.writeVarInt(priority);
         ServerPlayNetworking.send(player, SPAWN_BANNER_PACKET, buf);
     }
 
-    public static void broadcastSpawnBanner(MinecraftServer server, String title, String subtitle, int color, int durationTicks) {
+    public static void broadcastSpawnBanner(MinecraftServer server, String title, String subtitle, int color, int durationTicks, int priority) {
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            sendSpawnBanner(player, title, subtitle, color, durationTicks);
+            sendSpawnBanner(player, title, subtitle, color, durationTicks, priority);
         }
     }
 
@@ -135,6 +147,7 @@ public class ModNetworking {
         buf.writeString(ServerEventManager.getActiveEvent().getId());
         buf.writeVarInt(ServerEventManager.getRemainingSeconds());
         buf.writeFloat(mineRatio);
+        buf.writeVarInt(LunaPlayerQoL.getLuckBoostRemainingSeconds(player.getUuid()));
         ServerPlayNetworking.send(player, SYNC_EVENT_PACKET, buf);
     }
 }

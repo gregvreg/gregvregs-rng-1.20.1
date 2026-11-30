@@ -48,9 +48,13 @@
 | `6` | **Singularity Breaker** | `×12.0` | `×7.5 / ×3.8` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 14` |
 | `7` | **Zenith Annihilator** | `×20.0` | `×12.0 / ×5.5` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 12` |
 
-- 🖥️ **Polished In-Game Menu (`[G]`): Encyclopedia, Pickaxes & Craftable Items** — 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, scrollbar, list-based crafting from your virtual ore inventory, **Pin Recipes** to your live HUD, and a dedicated **Items** tab:
+- 🖥️ **Polished In-Game Menu (`[G]`): Encyclopedia, Pickaxes & Craftable Items** — Live `Discovered Ores (X/75)` counter, 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, scrollbar, list-based crafting with **`Craft x1` / `Craft x5`**, **Pin Recipes** to your live HUD, and a dedicated **Items** tab:
   - **Surface Recall** *(Easy craft)* — Right-click inside *Luna Refuge* to teleport instantly back to the surface.
+  - **Cluster Bomb** *(Mid-game craft)* — Right-click to blast a radius-4 sphere ahead of you while keeping all `Exotic+` ores 100% protected and revealed.
+  - **Cave Locator** *(Mid-game craft)* — Right-click underground in *Luna Refuge* to uncover a random themed cave ahead of you with boosted Cave Type Luck.
+  - **Cosmic Luck Elixir** *(Rare craft)* — Right-click to gain `×2.0` personal Layer & Cave Ore Luck for 3 minutes (stacks up to 10 min, tracked live on HUD).
   - **Event Catalyst** *(Rare craft)* — Right-click to trigger a random Topbar Server Event if none is currently active.
+- 🏃 **Luna Refuge Mining QoL** — Automatic **1-block player height** inside *Luna Refuge* for effortless straight-ahead `1×1` tunneling, **automatic ambient Night Vision**, **No Fall Damage**, **auto-saturation**, and **Rarity-Priority Spawn Banners** (a lower-tier spawn never overwrites an active rarer-tier banner!).
 - 🌠 **Topbar Server Events & Automatic Mine Reset** — Timed **Meteor Shower**, **Ion Storm**, and **Cave Surge** events, plus automatic Mine Reset at `100%` capacity.
 
 ---

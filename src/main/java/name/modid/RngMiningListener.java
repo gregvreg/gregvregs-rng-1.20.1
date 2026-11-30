@@ -58,7 +58,8 @@ public class RngMiningListener {
 
             Random random = serverWorld.getRandom();
             ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
-            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult();
+            float personalLuck = LunaPlayerQoL.getLuckMultiplier(serverPlayer.getUuid());
+            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult() * personalLuck;
             float effectiveVariantLuck = activeEvent.getVariantLuckMult();
 
             OreInventoryState inventory = OreInventoryState.get(serverWorld.getServer());
@@ -126,7 +127,7 @@ public class RngMiningListener {
                     CaveType caveType = CaveType.rollCaveType(random, effectiveCaveTypeLuck);
                     CaveGenerator.generateCave(
                             serverWorld, serverPlayer, pos, caveType,
-                            pickaxe.caveOreLuck, effectiveVariantLuck
+                            pickaxe.caveOreLuck * personalLuck, effectiveVariantLuck
                     );
                 }
             }
@@ -275,6 +276,61 @@ public class RngMiningListener {
     }
 
     /**
+     * Detonates a Cluster Bomb sphere at {@code center}, collecting normal ores,
+     * keeping Exotic+ ores 100% protected, and revealing all newly exposed neighbors.
+     */
+    public static int detonateClusterBomb(ServerWorld world, ServerPlayerEntity player, BlockPos center, int radius) {
+        float bestLayerLuck = 1.5f;
+        for (int i = 0; i < 9; i++) {
+            ItemStack s = player.getInventory().getStack(i);
+            if (s.getItem() instanceof LunaPickaxe pick) {
+                bestLayerLuck = Math.max(bestLayerLuck, pick.layerLuck);
+            }
+        }
+        ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
+        float effectiveLayerLuck = bestLayerLuck * activeEvent.getLayerLuckMult() * LunaPlayerQoL.getLuckMultiplier(player.getUuid());
+        float effectiveVariantLuck = activeEvent.getVariantLuckMult();
+
+        OreInventoryState inventory = OreInventoryState.get(world.getServer());
+        List<BlockPos> targets = new ArrayList<>();
+        targets.add(center);
+        addSphere(targets, center, radius);
+
+        Set<BlockPos> minedPositions = new HashSet<>();
+        executeBatchAoE(world, player, inventory, targets, center, effectiveLayerLuck, effectiveVariantLuck, minedPositions);
+
+        if (minedPositions.isEmpty()) return 0;
+
+        Random random = world.getRandom();
+        Set<BlockPos> toReveal = new HashSet<>();
+        for (BlockPos mined : minedPositions) {
+            for (Direction dir : DIRECTIONS) {
+                BlockPos neighbor = mined.offset(dir);
+                if (neighbor.getY() > SURFACE_Y || neighbor.getY() < MIN_MINE_Y) continue;
+                if (world.getBlockState(neighbor).isOf(ModBlocks.UNREVEALED_ROCK)) {
+                    toReveal.add(neighbor.toImmutable());
+                }
+            }
+        }
+        for (BlockPos revealPos : toReveal) {
+            int depth = MineLayer.depthFromY(revealPos.getY());
+            OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(random, depth, effectiveLayerLuck, effectiveVariantLuck);
+            world.setBlockState(revealPos, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
+            if (rolled.ore().tier().hasSpawnAnnouncement()) {
+                triggerTierSpawnEffects(world, player, rolled.ore(), revealPos);
+            }
+        }
+
+        LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(world);
+        lunaState.recordExcavated(world, center, minedPositions.size());
+        if (lunaState.mineExcavated >= LunaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
+            LunaSpawnGenerator.resetMine(world);
+        }
+        ModNetworking.syncPlayerOres(player);
+        return minedPositions.size();
+    }
+
+    /**
      * Authentic REx Exotic+ Tier-ONLY spawn effects, escalating sounds, and 10-second Top-Center Spawn Message.
      * - Triggered strictly by OreTier (Exotic and above), NEVER by Ionized/Spectral variants.
      * - Displays ONLY the mysterious bold-italic spawn message (never the ore name or coordinates!).
@@ -338,6 +394,7 @@ public class RngMiningListener {
         }
 
         // Broadcast ONLY the mysterious spawn message (no ore name, no coordinates!) for 10 seconds (200 ticks)
+        // Priority = tier.ordinal() so rarer tiers are never overwritten by lower-tier spawns!
         String spawnMessage = ore.resolveSpawnMessage();
         if (spawnMessage != null && !spawnMessage.isEmpty()) {
             ModNetworking.broadcastSpawnBanner(
@@ -345,7 +402,8 @@ public class RngMiningListener {
                     spawnMessage,
                     "",
                     tier.getColor(),
-                    200
+                    200,
+                    tier.ordinal()
             );
         }
     }

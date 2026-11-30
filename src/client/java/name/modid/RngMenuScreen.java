@@ -32,6 +32,7 @@ public class RngMenuScreen extends Screen {
     private final List<ModPickaxes.PickaxeRecipe> recipes = new ArrayList<>();
     private final List<ModItems.CraftableItemRecipe> itemRecipes = new ArrayList<>();
     private ButtonWidget craftButton;
+    private ButtonWidget craftFiveButton;
 
     public RngMenuScreen() {
         super(Text.literal("Gregvregs RNG"));
@@ -55,6 +56,7 @@ public class RngMenuScreen extends Screen {
     private void rebuildWidgets() {
         clearChildren();
         craftButton = null;
+        craftFiveButton = null;
         int left = (width - PANEL_W) / 2;
         int top = (height - PANEL_H) / 2;
 
@@ -137,14 +139,23 @@ public class RngMenuScreen extends Screen {
             }
 
             ModItems.CraftableItemRecipe selected = itemRecipes.get(selectedItemIdx);
-            boolean canCraft = ClientOreCache.canCraftItem(selected);
+            boolean canCraft = ClientOreCache.canCraftItem(selected, 1);
+            boolean canCraft5 = ClientOreCache.canCraftItem(selected, 5);
             craftButton = addDrawableChild(ButtonWidget.builder(
-                    Text.literal(canCraft ? "§a✦ Craft Item" : "§7Missing Ores"), btn -> {
-                        if (ClientOreCache.canCraftItem(selected)) {
-                            ClientOreCache.sendCraftItemRequest(selected.id());
+                    Text.literal(canCraft ? "§a✦ Craft x1" : "§7Missing Ores"), btn -> {
+                        if (ClientOreCache.canCraftItem(selected, 1)) {
+                            ClientOreCache.sendCraftItemRequest(selected.id(), 1);
                         }
-                    }).dimensions(left + 162, top + PANEL_H - 28, 220, 20).build());
+                    }).dimensions(left + 162, top + PANEL_H - 28, 126, 20).build());
             craftButton.active = canCraft;
+
+            craftFiveButton = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(canCraft5 ? "§b✦ Craft x5" : "§7Craft x5"), btn -> {
+                        if (ClientOreCache.canCraftItem(selected, 5)) {
+                            ClientOreCache.sendCraftItemRequest(selected.id(), 5);
+                        }
+                    }).dimensions(left + 292, top + PANEL_H - 28, 90, 20).build());
+            craftFiveButton.active = canCraft5;
         }
     }
 
@@ -158,9 +169,14 @@ public class RngMenuScreen extends Screen {
             craftButton.setMessage(Text.literal(canCraft ? "§a✦ Craft Pickaxe" : "§7Missing Ores"));
         } else if (activeTab == 2 && craftButton != null && !itemRecipes.isEmpty()) {
             ModItems.CraftableItemRecipe selected = itemRecipes.get(selectedItemIdx);
-            boolean canCraft = ClientOreCache.canCraftItem(selected);
+            boolean canCraft = ClientOreCache.canCraftItem(selected, 1);
             craftButton.active = canCraft;
-            craftButton.setMessage(Text.literal(canCraft ? "§a✦ Craft Item" : "§7Missing Ores"));
+            craftButton.setMessage(Text.literal(canCraft ? "§a✦ Craft x1" : "§7Missing Ores"));
+            if (craftFiveButton != null) {
+                boolean canCraft5 = ClientOreCache.canCraftItem(selected, 5);
+                craftFiveButton.active = canCraft5;
+                craftFiveButton.setMessage(Text.literal(canCraft5 ? "§b✦ Craft x5" : "§7Craft x5"));
+            }
         }
     }
 
@@ -200,9 +216,11 @@ public class RngMenuScreen extends Screen {
         context.fillGradient(left + 1, top + 1, left + PANEL_W - 1, top + 22, 0xCC28204A, 0xCC16122B);
         context.drawBorder(left, top, PANEL_W, PANEL_H, 0xFF6B58A8);
 
-        // Header title & total mined
-        context.drawTextWithShadow(textRenderer, "§f§lGregvregs RNG §7• Ore Encyclopedia & Forge", left + 10, top + 7, 0xFFFFFFFF);
-        String minedStr = "§7Total Mined: §f" + NUM_FMT.format(ClientOreCache.getTotalMined());
+        // Header title, discovered ores & total mined
+        int discovered = ClientOreCache.getDiscoveredOreCount();
+        int totalOres = OreRegistry.getAll().size();
+        context.drawTextWithShadow(textRenderer, "§f§lGregvregs RNG §7• §b" + discovered + "/" + totalOres + " Ores", left + 10, top + 7, 0xFFFFFFFF);
+        String minedStr = "§7Mined: §f" + NUM_FMT.format(ClientOreCache.getTotalMined());
         context.drawTextWithShadow(textRenderer, minedStr,
                 left + PANEL_W - textRenderer.getWidth(minedStr) - 10, top + 7, 0xFFFFFFFF);
 

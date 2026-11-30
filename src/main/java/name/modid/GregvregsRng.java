@@ -20,6 +20,7 @@ public class GregvregsRng implements ModInitializer {
 		RngMiningListener.register();
 		LunaSpawnGenerator.register();
 		ServerEventManager.register();
+		LunaPlayerQoL.register();
 		ModCommands.register();
 		LOGGER.info("Gregvregs RNG mod loaded!");
 	}

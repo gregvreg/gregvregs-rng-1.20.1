@@ -148,7 +148,9 @@ public class HudOverlay {
         int pad = 5;
         int panelW = 172;
 
-        int contentH = lineH * 3 + 12 + (visibleOres.size() * lineH) + 12;
+        int luckSecs = ClientOreCache.getLuckBoostSeconds();
+        int extraLuckH = luckSecs > 0 ? lineH : 0;
+        int contentH = lineH * 3 + 12 + extraLuckH + (visibleOres.size() * lineH) + 12;
         int panelH = pad + contentH + pad;
 
         // Gradient card + border + colored left layer accent bar
@@ -180,6 +182,15 @@ public class HudOverlay {
         // Total Mined row
         drawContext.drawTextWithShadow(client.textRenderer, "§7Mined: §f" + NUM_FMT.format(totalMined), x + 2, y, COLOR_SUB);
         y += lineH;
+
+        // Active Cosmic Luck Elixir timer
+        if (luckSecs > 0) {
+            String boostTimer = String.format("%02d:%02d", luckSecs / 60, luckSecs % 60);
+            drawContext.drawTextWithShadow(client.textRenderer, "§d✦ Luck x2.0", x + 2, y, 0xFFFF66FF);
+            drawContext.drawTextWithShadow(client.textRenderer, "§e" + boostTimer,
+                    x + panelW - client.textRenderer.getWidth(boostTimer), y, 0xFFFFEE55);
+            y += lineH;
+        }
 
         drawContext.fill(x + 2, y, x + panelW, y + 1, 0x44FFFFFF);
         y += 4;

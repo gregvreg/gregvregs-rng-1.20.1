@@ -30,6 +30,9 @@ public class ModItems {
     public static final Item TEXT_ITEM = new Item(new Item.Settings());
     public static final Item TELEPORT_ITEM = new ItemTeleport(new Item.Settings().maxCount(1));
     public static final Item SURFACE_RECALL = new ItemSurfaceRecall(new Item.Settings().maxCount(16));
+    public static final Item CLUSTER_BOMB = new ItemClusterBomb(new Item.Settings().maxCount(16));
+    public static final Item CAVE_LOCATOR = new ItemCaveLocator(new Item.Settings().maxCount(16));
+    public static final Item LUCK_ELIXIR = new ItemLuckElixir(new Item.Settings().maxCount(16));
     public static final Item EVENT_CATALYST = new ItemEventCatalyst(new Item.Settings().maxCount(8));
 
     private static final Map<String, CraftableItemRecipe> ITEM_RECIPES = new LinkedHashMap<>();
@@ -38,6 +41,9 @@ public class ModItems {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "text_item"), TEXT_ITEM);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "teleport_item"), TELEPORT_ITEM);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "surface_recall"), SURFACE_RECALL);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cluster_bomb"), CLUSTER_BOMB);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cave_locator"), CAVE_LOCATOR);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "luck_elixir"), LUCK_ELIXIR);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "event_catalyst"), EVENT_CATALYST);
 
         registerCraftableRecipes();
@@ -46,7 +52,7 @@ public class ModItems {
     private static void registerCraftableRecipes() {
         ITEM_RECIPES.clear();
 
-        // Easy utility craft: Surface Recall
+        // 1. Easy utility craft: Surface Recall
         addRecipe(new CraftableItemRecipe(
                 "surface_recall",
                 "Surface Recall",
@@ -61,7 +67,52 @@ public class ModItems {
                 )
         ));
 
-        // Harder rare craft: Event Catalyst
+        // 2. Cluster Bomb: blasts an r=4 sphere ahead while protecting Exotic+ ores
+        addRecipe(new CraftableItemRecipe(
+                "cluster_bomb",
+                "Cluster Bomb",
+                "Blasts an r=4 sphere ahead of you. Exotic+ ores stay 100% protected!",
+                CLUSTER_BOMB,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("moon_iron", OreVariant.NORMAL, 12),
+                        new ModPickaxes.RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("magma_crystal", OreVariant.NORMAL, 6),
+                        new ModPickaxes.RecipeIngredient("crater_opal", OreVariant.NORMAL, 4)
+                )
+        ));
+
+        // 3. Cave Locator: carves a random themed cave ahead of you
+        addRecipe(new CraftableItemRecipe(
+                "cave_locator",
+                "Cave Locator",
+                "Uncovers a random themed cave ahead of you with boosted Cave Type Luck.",
+                CAVE_LOCATOR,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("celestium", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("pyroclast", OreVariant.NORMAL, 6),
+                        new ModPickaxes.RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 4),
+                        new ModPickaxes.RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 6)
+                )
+        ));
+
+        // 4. Cosmic Luck Elixir: x2.0 Layer & Cave Ore Luck for 3 minutes
+        addRecipe(new CraftableItemRecipe(
+                "luck_elixir",
+                "Cosmic Luck Elixir",
+                "Grants x2.0 personal Layer & Cave Ore Luck for 3 minutes (stacks up to 10m).",
+                LUCK_ELIXIR,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("moonbeam_crystal", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("aetherium", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("void_crystal", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("crimson_quartz", OreVariant.NORMAL, 8)
+                )
+        ));
+
+        // 5. Harder rare craft: Event Catalyst
         addRecipe(new CraftableItemRecipe(
                 "event_catalyst",
                 "Event Catalyst",
@@ -98,6 +149,9 @@ public class ModItems {
                 .entries((displayContext, entries) -> {
                     entries.add(TELEPORT_ITEM);
                     entries.add(SURFACE_RECALL);
+                    entries.add(CLUSTER_BOMB);
+                    entries.add(CAVE_LOCATOR);
+                    entries.add(LUCK_ELIXIR);
                     entries.add(EVENT_CATALYST);
                     entries.add(ModPickaxes.DEFAULT_PICKAXE);
                     entries.add(ModPickaxes.LUNAR_CARVER);

@@ -21,13 +21,15 @@ public class ClientOreCache {
         public final String subtitle;
         public final int color;
         public final int totalTicks;
+        public final int priority;
         public int remainingTicks;
 
-        public SpawnBanner(String title, String subtitle, int color, int durationTicks) {
+        public SpawnBanner(String title, String subtitle, int color, int durationTicks, int priority) {
             this.title = title;
             this.subtitle = subtitle;
             this.color = color;
             this.totalTicks = Math.max(1, durationTicks);
+            this.priority = priority;
             this.remainingTicks = this.totalTicks;
         }
     }
@@ -38,6 +40,7 @@ public class ClientOreCache {
     private static ServerEventManager.ServerEventType activeEvent = ServerEventManager.ServerEventType.NONE;
     private static int eventRemainingSeconds = 0;
     private static float mineCapacityRatio = 0.0f;
+    private static int luckBoostSeconds = 0;
 
     private static SpawnBanner activeBanner = null;
     private static String pinnedPickaxeId = null;
@@ -62,10 +65,12 @@ public class ClientOreCache {
             String eventId = buf.readString();
             int remainingSec = buf.readVarInt();
             float capacityRatio = buf.readFloat();
+            int luckSec = buf.readVarInt();
             client.execute(() -> {
                 activeEvent = ServerEventManager.ServerEventType.byId(eventId);
                 eventRemainingSeconds = remainingSec;
                 mineCapacityRatio = capacityRatio;
+                luckBoostSeconds = luckSec;
             });
         });
 
@@ -74,7 +79,13 @@ public class ClientOreCache {
             String subtitle = buf.readString();
             int color = buf.readInt();
             int durationTicks = buf.readVarInt();
-            client.execute(() -> activeBanner = new SpawnBanner(title, subtitle, color, durationTicks));
+            int priority = buf.readVarInt();
+            client.execute(() -> {
+                // Only replace an active banner if the new ore is at least as rare!
+                if (activeBanner == null || activeBanner.remainingTicks <= 0 || priority >= activeBanner.priority) {
+                    activeBanner = new SpawnBanner(title, subtitle, color, durationTicks, priority);
+                }
+            });
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -103,9 +114,10 @@ public class ClientOreCache {
         ClientPlayNetworking.send(ModNetworking.CRAFT_PICKAXE_PACKET, buf);
     }
 
-    public static void sendCraftItemRequest(String itemId) {
+    public static void sendCraftItemRequest(String itemId, int times) {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeString(itemId);
+        buf.writeVarInt(times);
         ClientPlayNetworking.send(ModNetworking.CRAFT_ITEM_PACKET, buf);
     }
 
@@ -123,6 +135,7 @@ public class ClientOreCache {
     public static ServerEventManager.ServerEventType getActiveEvent() { return activeEvent; }
     public static int getEventRemainingSeconds() { return eventRemainingSeconds; }
     public static float getMineCapacityRatio() { return mineCapacityRatio; }
+    public static int getLuckBoostSeconds() { return luckBoostSeconds; }
     public static SpawnBanner getActiveBanner() { return activeBanner; }
     public static String getPinnedPickaxeId() { return pinnedPickaxeId; }
     public static void setPinnedPickaxeId(String pickaxeId) { pinnedPickaxeId = pickaxeId; }
@@ -136,12 +149,20 @@ public class ClientOreCache {
         return true;
     }
 
-    public static boolean canCraftItem(ModItems.CraftableItemRecipe recipe) {
+    public static boolean canCraftItem(ModItems.CraftableItemRecipe recipe, int times) {
         for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {
-            if (getCount(ing.oreId(), ing.variant()) < ing.amount()) {
+            if (getCount(ing.oreId(), ing.variant()) < ing.amount() * times) {
                 return false;
             }
         }
         return true;
+    }
+
+    public static int getDiscoveredOreCount() {
+        int count = 0;
+        for (OreRegistry.OreDefinition ore : OreRegistry.getAll()) {
+            if (getTotalCount(ore.id()) > 0) count++;
+        }
+        return count;
     }
 }
