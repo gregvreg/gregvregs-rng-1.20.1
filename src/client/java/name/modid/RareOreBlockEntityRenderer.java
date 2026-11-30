@@ -65,66 +65,94 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
 
         VertexConsumer consumer = vertexConsumers.getBuffer(RenderLayer.getBeaconBeam(BEAM_TEX, true));
 
-        // 1. Primary translucent glowing aura shell (simple & sleek for Surreal/Mythic/Exotic)
-        float outerScale = (tierOrd >= OreTier.UNFATHOMABLE.ordinal() ? 1.62f
-                : (tierOrd >= OreTier.TRANSCENDENT.ordinal() ? 1.46f
-                : (tierOrd >= OreTier.EXOTIC.ordinal() ? 1.28f : 1.18f))) * pulse;
-        float outerAlpha = tierOrd >= OreTier.UNFATHOMABLE.ordinal() ? 0.36f
-                : (tierOrd >= OreTier.EXOTIC.ordinal() ? 0.26f : 0.20f);
+        // Surreal & Mythic (standard cube models): keep the sleek translucent aura shell
+        if (tierOrd < OreTier.EXOTIC.ordinal()) {
+            float outerScale = 1.18f * pulse;
+            matrices.push();
+            matrices.translate(0.5, 0.5, 0.5);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 0.7f));
+            matrices.multiply(RotationAxis.POSITIVE_X.rotation(time * 0.35f));
+            drawTranslucentCube(matrices, consumer, outerScale * 0.5f, r, g, b, 0.20f);
+            matrices.pop();
 
+            if (variant == OreVariant.SPECTRAL) {
+                drawOrbitalRing(matrices, consumer, -time * 1.1f, 35.0f, 0.85f, 0.045f,
+                        Math.min(1.0f, r + 0.25f), Math.min(1.0f, g + 0.25f), Math.min(1.0f, b + 0.25f), 0.26f);
+            }
+            return;
+        }
+
+        // Exotic+: custom 3D sculpted models — frame and accentuate them without covering their geometry!
+        float hiR = Math.min(1.0f, r + 0.28f);
+        float hiG = Math.min(1.0f, g + 0.28f);
+        float hiB = Math.min(1.0f, b + 0.28f);
+
+        if (tierOrd == OreTier.EXOTIC.ordinal()) {
+            // Exotic: clean, subtle orbiting shimmer ring
+            drawOrbitalRing(matrices, consumer, time * 0.9f, 20.0f, 0.76f * pulse, 0.032f, r, g, b, 0.20f);
+            if (variant == OreVariant.SPECTRAL) {
+                drawOrbitalRing(matrices, consumer, -time * 1.1f, -35.0f, 0.88f, 0.035f, hiR, hiG, hiB, 0.24f);
+            }
+            return;
+        }
+
+        if (tierOrd == OreTier.EXQUISITE.ordinal()) {
+            // Exquisite: refined tilted halo ring framing the 3D crystal
+            drawOrbitalRing(matrices, consumer, time * 1.0f, 30.0f, 0.92f * pulse, 0.04f, r, g, b, 0.26f);
+            drawOrbitalRing(matrices, consumer, -time * 0.8f, -30.0f, 0.92f * (2.0f - pulse), 0.03f, hiR, hiG, hiB, 0.18f);
+            return;
+        }
+
+        if (tierOrd == OreTier.TRANSCENDENT.ordinal()) {
+            // Transcendent: dual intersecting energy rings + 3 orbiting crystal motes
+            drawOrbitalRing(matrices, consumer, time * 1.1f, 32.0f, 1.08f * pulse, 0.045f, r, g, b, 0.28f);
+            drawOrbitalRing(matrices, consumer, -time * 0.9f, -40.0f, 1.18f, 0.038f, hiR, hiG, hiB, 0.22f);
+            drawOrbitingShards(matrices, consumer, time, 3, 1.05f, 0.32f, 0.06f, 0.15f, hiR, hiG, hiB, 0.44f);
+            return;
+        }
+
+        if (tierOrd == OreTier.ENIGMATIC.ordinal()) {
+            // Enigmatic: wide dual orbital rings + slender vertical spire beam + 4 orbiting shards
+            drawOrbitalRing(matrices, consumer, time * 1.2f, 35.0f, 1.25f * pulse, 0.055f, r, g, b, 0.32f);
+            drawOrbitalRing(matrices, consumer, -time * 1.0f, -48.0f, 1.38f, 0.045f, hiR, hiG, hiB, 0.25f);
+            matrices.push();
+            matrices.translate(0.5, 0.5, 0.5);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 1.6f));
+            drawTranslucentBox(matrices, consumer, 0.12f, 2.05f, 0.12f, 1.0f, 1.0f, 1.0f, 0.22f);
+            matrices.pop();
+            drawOrbitingShards(matrices, consumer, time, 4, 1.22f, 0.40f, 0.075f, 0.18f, 1.0f, 1.0f, 1.0f, 0.48f);
+            return;
+        }
+
+        // Unfathomable & Zenith: grand cosmic orbital spectacle framing the massive 3D sculpture!
+        drawOrbitalRing(matrices, consumer, time * 1.3f, 32.0f, 1.50f * pulse, 0.065f, r, g, b, 0.36f);
+        drawOrbitalRing(matrices, consumer, -time * 1.1f, -52.0f, 1.72f, 0.055f, hiR, hiG, hiB, 0.28f);
         matrices.push();
         matrices.translate(0.5, 0.5, 0.5);
-        matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 0.7f));
-        matrices.multiply(RotationAxis.POSITIVE_X.rotation(time * 0.35f));
-        drawTranslucentCube(matrices, consumer, outerScale * 0.5f, r, g, b, outerAlpha);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 1.8f));
+        drawTranslucentBox(matrices, consumer, 0.14f, 2.95f, 0.14f, 1.0f, 1.0f, 1.0f, 0.24f);
         matrices.pop();
+        drawOrbitingShards(matrices, consumer, time, 6, 1.48f, 0.55f, 0.09f, 0.22f, 1.0f, 1.0f, 1.0f, 0.54f);
+    }
 
-        // 2. Exquisite+ / Spectral: counter-rotating tilted diamond crystal cage
-        if (tierOrd >= OreTier.EXQUISITE.ordinal() || variant == OreVariant.SPECTRAL) {
-            float haloScale = (tierOrd >= OreTier.UNFATHOMABLE.ordinal() ? 1.85f
-                    : (tierOrd >= OreTier.ENIGMATIC.ordinal() ? 1.65f : 1.45f)) * (2.0f - pulse);
+    private static void drawOrbitingShards(
+            MatrixStack matrices, VertexConsumer vc, float time,
+            int count, float baseRadius, float verticalAmp,
+            float halfW, float halfH, float r, float g, float b, float a
+    ) {
+        for (int i = 0; i < count; i++) {
+            float angle = time * 1.5f + (float) (i * (2.0 * Math.PI / count));
+            float orbitR = baseRadius + 0.10f * (float) Math.sin(time * 2.8f + i);
+            float sx = (float) Math.cos(angle) * orbitR;
+            float sz = (float) Math.sin(angle) * orbitR;
+            float sy = (float) Math.sin(angle * 2.0f) * verticalAmp;
+
             matrices.push();
-            matrices.translate(0.5, 0.5, 0.5);
-            matrices.multiply(RotationAxis.POSITIVE_Y.rotation(-time * 1.15f));
-            matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(45.0f));
+            matrices.translate(0.5 + sx, 0.5 + sy, 0.5 + sz);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 2.8f + i));
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(45.0f));
-            drawTranslucentCube(matrices, consumer, haloScale * 0.45f,
-                    Math.min(1.0f, r + 0.25f), Math.min(1.0f, g + 0.25f), Math.min(1.0f, b + 0.25f), 0.24f);
+            drawTranslucentBox(matrices, vc, halfW, halfH, halfW, r, g, b, a);
             matrices.pop();
-        }
-
-        // 3. Enigmatic+: glowing vertical cosmic spire extending through adjacent rock
-        if (tierOrd >= OreTier.ENIGMATIC.ordinal()) {
-            float spireH = tierOrd >= OreTier.UNFATHOMABLE.ordinal() ? 2.65f : 1.85f;
-            matrices.push();
-            matrices.translate(0.5, 0.5, 0.5);
-            matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 1.8f));
-            drawTranslucentBox(matrices, consumer, 0.20f, spireH, 0.20f, 1.0f, 1.0f, 1.0f, 0.28f);
-            matrices.pop();
-        }
-
-        // 4. Unfathomable & Zenith: IMPRESSIVE multi-ring orbital spectacle + 6 orbiting 3D shards!
-        if (tierOrd >= OreTier.UNFATHOMABLE.ordinal()) {
-            // Two intersecting tilted glowing energy rings
-            drawOrbitalRing(matrices, consumer, time * 1.3f, 35.0f, 1.15f, 0.08f, r, g, b, 0.42f);
-            drawOrbitalRing(matrices, consumer, -time * 1.1f, -55.0f, 1.35f, 0.07f,
-                    Math.min(1.0f, r + 0.35f), Math.min(1.0f, g + 0.35f), Math.min(1.0f, b + 0.35f), 0.34f);
-
-            // 6 orbiting 3D glowing crystal shards floating outside the 1x1x1 hitbox
-            for (int i = 0; i < 6; i++) {
-                float angle = time * 1.6f + (float) (i * Math.PI / 3.0);
-                float orbitR = 1.05f + 0.12f * (float) Math.sin(time * 3.0f + i);
-                float sx = (float) Math.cos(angle) * orbitR;
-                float sz = (float) Math.sin(angle) * orbitR;
-                float sy = (float) Math.sin(angle * 2.0f) * 0.45f;
-
-                matrices.push();
-                matrices.translate(0.5 + sx, 0.5 + sy, 0.5 + sz);
-                matrices.multiply(RotationAxis.POSITIVE_Y.rotation(time * 3.0f + i));
-                matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(45.0f));
-                drawTranslucentBox(matrices, consumer, 0.10f, 0.24f, 0.10f, 1.0f, 1.0f, 1.0f, 0.55f);
-                matrices.pop();
-            }
         }
     }
 

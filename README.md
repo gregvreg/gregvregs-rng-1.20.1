@@ -19,7 +19,11 @@
 - 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **68 unique blocks & ores** spanning `Common` → `Zenith` (`1/7` up to `1/12,000,000`):
   - **Moon Stone** (`0m–139m`) → **Moon Mantle** (`140m–279m`) → **Moon Core** (`280m–429m`) → **Rocc** (`430m–573m`)
   - Every layer features its **own unique ore roster** with **1 Exotic, 1 Exquisite, 2 Transcendent, 2 Enigmatic, and 1 Unfathomable** per layer (plus *Zenith Core* in *Rocc*)!
-- ✨ **Oversized 3D Translucent Glowing Rare Ores** — Rare ores keep a crisp `1×1×1` hitbox while rendering translucent 3D glowing geometry extending through adjacent blocks: sleek auras for `Exotic`, crystal halos for `Exquisite/Transcendent`, vertical spires for `Enigmatic`, and **dual intersecting orbital rings + 6 orbiting 3D crystal shards + cosmic beam spires** for `Unfathomable & Zenith`!
+- ✨ **Custom 3D Sculpted `Exotic+` → `Zenith` Ores & Orbital Effects** — All **32 `Exotic` through `Zenith` ores** feature bespoke multi-part 3D Java Block models with custom 32×32 RGBA translucent crystal textures while keeping a crisp `1×1×1` hitbox:
+  - **`Exotic`**: Sleek, luminous chamfered crystalline cubes with subtle orbiting shimmer rings
+  - **`Exquisite` & `Transcendent`**: Intricate faceted prisms, monoliths, star crystals, and winged relics framed by rotating energy rings
+  - **`Enigmatic`**: Complex cosmic artifacts, astrolabes, quasar jets, and vertical spires with orbiting crystal shards
+  - **`Unfathomable` & `Zenith`** (*Moonfall Relic*, *Tectonic Aegis*, *Helios Collapse*, *Event Horizon*, *Zenith Core*): Massive centerpiece 3D sculptures extending beyond the `1×1×1` block bounds with translucent crystal auras, dual wide orbital rings, 6 orbiting 3D shards, and a towering cosmic beam!
 - 🕳️ **Forward-Spawning Themed Caves** — Organic 3D ellipsoidal caves carve cleanly **in front of the player** (never swallowing your mining tunnel!) with silent discovery, dedicated cave wall blocks, and strict cave-exclusive pools:
   - **❄️ Frozen Cave** — `Frozen Ice` walls + exclusive *Frostbite* & *Glacier Heart*
   - **💎 Geode Cave** — `Geode Stone` walls + exclusive *Geode Crystal* & *Amethyst Core*
@@ -96,7 +100,7 @@ The playable mod JAR is output to `build/libs/gregvregs-rng-<version>.jar`.
 
 ## 🗺️ Roadmap
 
-- [x] Deep 573m **Luna Refuge**, 43 blocks, **3D translucent glowing rare ores**, **Ionized / Spectral** variants, escalating spawn FX & **10s Top-Center Spawn Bar**
+- [x] Deep 573m **Luna Refuge**, 68 blocks, **custom 3D sculpted `Exotic+` → `Zenith` ores** with 32×32 translucent crystal textures, **Ionized / Spectral** variants, escalating spawn FX & **10s Top-Center Spawn Bar**
 - [x] **Themed Caves** with dedicated wall blocks & exclusives, **WAILA target HUD**, **8-tier Pickaxe Forge**, **Topbar Events**, **Mine Reset**
 - [ ] **World 1 • Natura** (9 layers, new dimension & progression tree) & **Gears** (Clusterbombs, Coils, Ore Radar)
 - [ ] **Ore Analyzer, Essence & Transformation Machine (Fusion)** + **Ore Placer** & **Player Trading**

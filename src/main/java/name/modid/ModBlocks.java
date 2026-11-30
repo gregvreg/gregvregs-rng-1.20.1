@@ -16,6 +16,7 @@ import java.util.List;
 public class ModBlocks {
 
     private static final List<Block> RARE_3D_BLOCKS = new ArrayList<>();
+    private static final List<Block> EXOTIC_3D_BLOCKS = new ArrayList<>();
 
     public static final Block UNREVEALED_ROCK = new Block(
             FabricBlockSettings.copyOf(Blocks.STONE).strength(2.0f, 6.0f)
@@ -42,13 +43,13 @@ public class ModBlocks {
     public static final RngOreBlock STARLIGHT_QUARTZ = createStandard(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 7);
     public static final RareOreBlock MOONBEAM_CRYSTAL = createRare3D(Blocks.AMETHYST_BLOCK, 2.5f, 6.0f, 9);
     public static final RareOreBlock SILVER_ECLIPSE = createRare3D(Blocks.AMETHYST_BLOCK, 2.7f, 7.0f, 10);
-    public static final RareOreBlock ULTRANIUM = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
-    public static final RareOreBlock SELENIC_HALO = createRare3D(Blocks.AMETHYST_BLOCK, 3.3f, 10.0f, 13);
-    public static final RareOreBlock LUNAR_COMET = createRare3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
-    public static final RareOreBlock CRESCENT_MONOLITH = createRare3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
-    public static final RareOreBlock PALE_SOVEREIGN = createRare3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
-    public static final RareOreBlock SILENT_APOGEE = createRare3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
-    public static final RareOreBlock MOONFALL_RELIC = createRare3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock ULTRANIUM = createExotic3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
+    public static final RareOreBlock SELENIC_HALO = createExotic3D(Blocks.AMETHYST_BLOCK, 3.3f, 10.0f, 13);
+    public static final RareOreBlock LUNAR_COMET = createExotic3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
+    public static final RareOreBlock CRESCENT_MONOLITH = createExotic3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
+    public static final RareOreBlock PALE_SOVEREIGN = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
+    public static final RareOreBlock SILENT_APOGEE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
+    public static final RareOreBlock MOONFALL_RELIC = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
 
     // === LAYER 2: MOON MANTLE ORES ===
     public static final RngOreBlock MOON_QUARTZ = createStandard(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 3);
@@ -57,13 +58,13 @@ public class ModBlocks {
     public static final RngOreBlock ECLIPSE_SHARD = createStandard(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 7);
     public static final RareOreBlock SOLARIS = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 7.0f, 10);
     public static final RareOreBlock LUNAR_AMETHYST = createRare3D(Blocks.AMETHYST_BLOCK, 3.0f, 8.0f, 11);
-    public static final RareOreBlock TWILIGHT_OPAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
-    public static final RareOreBlock UMBRIUM_STAR = createRare3D(Blocks.AMETHYST_BLOCK, 3.3f, 10.0f, 13);
-    public static final RareOreBlock MANTLE_PULSAR = createRare3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
-    public static final RareOreBlock ASTRAL_CONDUIT = createRare3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
-    public static final RareOreBlock ECLIPSE_ENGINE = createRare3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
-    public static final RareOreBlock INDIGO_PARADOX = createRare3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
-    public static final RareOreBlock TECTONIC_AEGIS = createRare3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock TWILIGHT_OPAL = createExotic3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
+    public static final RareOreBlock UMBRIUM_STAR = createExotic3D(Blocks.AMETHYST_BLOCK, 3.3f, 10.0f, 13);
+    public static final RareOreBlock MANTLE_PULSAR = createExotic3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
+    public static final RareOreBlock ASTRAL_CONDUIT = createExotic3D(Blocks.AMETHYST_BLOCK, 3.5f, 12.0f, 14);
+    public static final RareOreBlock ECLIPSE_ENGINE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
+    public static final RareOreBlock INDIGO_PARADOX = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
+    public static final RareOreBlock TECTONIC_AEGIS = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
 
     // === LAYER 3: MOON CORE ORES ===
     public static final RngOreBlock MAGMA_CRYSTAL = createStandard(Blocks.MAGMA_BLOCK, 2.5f, 6.0f, 6);
@@ -71,27 +72,27 @@ public class ModBlocks {
     public static final RngOreBlock CRIMSON_QUARTZ = createStandard(Blocks.NETHERRACK, 2.7f, 6.0f, 8);
     public static final RareOreBlock AETHERIUM = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 7.0f, 10);
     public static final RareOreBlock NEBULITE = createRare3D(Blocks.AMETHYST_BLOCK, 3.0f, 8.0f, 11);
-    public static final RareOreBlock SOLAR_FLARE = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
-    public static final RareOreBlock ASTRAL_PRISM = createRare3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 13);
-    public static final RareOreBlock SUPERNOVA = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
-    public static final RareOreBlock HYPERION_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
-    public static final RareOreBlock CORONA_VORTEX = createRare3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
-    public static final RareOreBlock CRIMSON_QUASAR = createRare3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
-    public static final RareOreBlock HELIOS_COLLAPSE = createRare3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock SOLAR_FLARE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
+    public static final RareOreBlock ASTRAL_PRISM = createExotic3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 13);
+    public static final RareOreBlock SUPERNOVA = createExotic3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock HYPERION_CORE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock CORONA_VORTEX = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    public static final RareOreBlock CRIMSON_QUASAR = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    public static final RareOreBlock HELIOS_COLLAPSE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
 
     // === LAYER 4: ROCC ORES ===
     public static final RngOreBlock DARK_ROCC_GEM = createStandard(Blocks.OBSIDIAN, 2.8f, 7.0f, 5);
     public static final RngOreBlock ABYSSAL_SHARD = createStandard(Blocks.OBSIDIAN, 3.0f, 8.0f, 7);
     public static final RareOreBlock VOID_CRYSTAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.1f, 8.0f, 10);
     public static final RareOreBlock VOID_OPAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 8.0f, 11);
-    public static final RareOreBlock CHRONO_CRYSTAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 12);
-    public static final RareOreBlock NULL_PRISM = createRare3D(Blocks.AMETHYST_BLOCK, 3.5f, 10.0f, 13);
-    public static final RareOreBlock LUNARIS = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
-    public static final RareOreBlock OBLIVION_SPIRE = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
-    public static final RareOreBlock SINGULARITY = createRare3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
-    public static final RareOreBlock VOID_SOVEREIGN = createRare3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
-    public static final RareOreBlock EVENT_HORIZON = createRare3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
-    public static final RareOreBlock ZENITH_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
+    public static final RareOreBlock CHRONO_CRYSTAL = createExotic3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 12);
+    public static final RareOreBlock NULL_PRISM = createExotic3D(Blocks.AMETHYST_BLOCK, 3.5f, 10.0f, 13);
+    public static final RareOreBlock LUNARIS = createExotic3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock OBLIVION_SPIRE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock SINGULARITY = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    public static final RareOreBlock VOID_SOVEREIGN = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    public static final RareOreBlock EVENT_HORIZON = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock ZENITH_CORE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
 
     // === CAVE EXCLUSIVE ORES (8) ===
     public static final RngOreBlock FROSTBITE = createStandard(Blocks.BLUE_ICE, 2.0f, 5.0f, 6);
@@ -99,9 +100,9 @@ public class ModBlocks {
     public static final RngOreBlock GEODE_CRYSTAL = createStandard(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 8);
     public static final RareOreBlock AMETHYST_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 8.0f, 11);
     public static final RngOreBlock CHROMA_SHARD = createStandard(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 9);
-    public static final RareOreBlock PRISMARA = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 13);
-    public static final RareOreBlock GILDED_RELIC = createRare3D(Blocks.GOLD_BLOCK, 3.2f, 10.0f, 13);
-    public static final RareOreBlock AURELIA = createRare3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 15);
+    public static final RareOreBlock PRISMARA = createExotic3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 13);
+    public static final RareOreBlock GILDED_RELIC = createExotic3D(Blocks.GOLD_BLOCK, 3.2f, 10.0f, 13);
+    public static final RareOreBlock AURELIA = createExotic3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 15);
 
     private static FabricBlockSettings oreSettings(Block base, float hardness, float resistance, int luminance) {
         return FabricBlockSettings.copyOf(base)
@@ -123,8 +124,19 @@ public class ModBlocks {
         return block;
     }
 
+    private static RareOreBlock createExotic3D(Block base, float hardness, float resistance, int luminance) {
+        RareOreBlock block = new RareOreBlock(oreSettings(base, hardness, resistance, luminance).nonOpaque());
+        RARE_3D_BLOCKS.add(block);
+        EXOTIC_3D_BLOCKS.add(block);
+        return block;
+    }
+
     public static List<Block> getRare3DBlocks() {
         return Collections.unmodifiableList(RARE_3D_BLOCKS);
+    }
+
+    public static List<Block> getExotic3DBlocks() {
+        return Collections.unmodifiableList(EXOTIC_3D_BLOCKS);
     }
 
     private static void registerBlock(String name, Block block) {
