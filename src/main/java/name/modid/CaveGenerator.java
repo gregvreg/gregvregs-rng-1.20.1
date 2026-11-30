@@ -7,7 +7,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
@@ -17,7 +16,7 @@ import java.util.Set;
 
 /**
  * Carves organic 3D ellipsoidal caves into unrevealed_rock in batch and reveals all cave walls
- * using Cave Ore Luck and the selected CaveType ore pool.
+ * with each CaveType's dedicated base wall block (e.g. Frozen Ice for Frozen Caves) and cave-exclusive ores.
  */
 public class CaveGenerator {
 
@@ -36,8 +35,8 @@ public class CaveGenerator {
         int rz = caveType.getMinRadius() + random.nextInt(caveType.getMaxRadius() - caveType.getMinRadius() + 1);
         int ry = Math.max(3, rx - 1);
 
-        // Center the cavity slightly ahead of/below the mined block so the player opens right into it
-        int centerY = Math.min(RngMiningListener.SURFACE_Y - ry - 2, Math.max(RngMiningListener.MIN_MINE_Y + ry + 1, origin.getY() - 1));
+        int centerY = Math.min(RngMiningListener.SURFACE_Y - ry - 2,
+                Math.max(RngMiningListener.MIN_MINE_Y + ry + 1, origin.getY() - 1));
         BlockPos center = new BlockPos(origin.getX(), centerY, origin.getZ());
 
         Set<BlockPos> carved = new HashSet<>();
@@ -81,36 +80,37 @@ public class CaveGenerator {
             }
         }
 
-        // Reveal cave walls with Cave Ore Luck + CaveType table
+        // Reveal cave walls using the cave's dedicated base block & ore table
         for (BlockPos wallPos : shell) {
             int depth = MineLayer.depthFromY(wallPos.getY());
             OreRegistry.RolledOre rolled = OreRegistry.rollCaveOre(random, depth, caveType, caveOreLuck, variantLuckMult);
             world.setBlockState(wallPos, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
 
-            if (rolled.ore().isProtected() || rolled.variant() == OreVariant.SPECTRAL) {
-                RngMiningListener.announceDiscovery(world, player, rolled, wallPos);
+            if (rolled.ore().tier().ordinal() >= OreTier.SURREAL.ordinal() || rolled.variant() != OreVariant.NORMAL) {
+                RngMiningListener.triggerSpawnEffectsAndBanner(world, player, rolled, wallPos);
             }
         }
 
-        // Mark touched chunks for Mine Reset
         LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(world);
         lunaState.recordExcavated(world, center, carved.size());
 
-        // Announce cave discovery
-        String colorCode = "§" + caveType.getFormatting().getCode();
-        player.sendMessage(
-                Text.literal(colorCode + "✦ You uncovered a " + caveType.getDisplayName()
-                        + "! §7(" + shell.size() + " wall blocks revealed)"),
-                false
+        // Show cave discovery on the 10-second Top-Center Banner
+        ModNetworking.sendSpawnBanner(
+                player,
+                "✦ " + caveType.getDisplayName().toUpperCase() + " UNCOVERED!",
+                shell.size() + " wall blocks revealed  •  Depth " + MineLayer.depthFromY(center.getY()) + "m",
+                caveType.getBannerColor(),
+                200
         );
-        world.playSound(
-                null,
-                center,
-                SoundEvents.AMBIENT_CAVE.value(),
-                SoundCategory.PLAYERS,
-                1.0f,
-                caveType == CaveType.GILDED ? 1.4f : 0.9f
-        );
+
+        // Thematic cave sound
+        switch (caveType) {
+            case FROZEN -> world.playSound(null, center, SoundEvents.BLOCK_GLASS_BREAK, SoundCategory.PLAYERS, 1.0f, 0.7f);
+            case GEODE -> world.playSound(null, center, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 1.2f, 0.9f);
+            case PRISMATIC -> world.playSound(null, center, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.4f);
+            case GILDED -> world.playSound(null, center, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.2f);
+            default -> world.playSound(null, center, SoundEvents.AMBIENT_CAVE.value(), SoundCategory.PLAYERS, 0.9f, 1.0f);
+        }
 
         return carved.size();
     }

@@ -1,8 +1,11 @@
 package name.modid;
 
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -23,14 +26,20 @@ public class HudOverlay {
             if (!visible) return;
 
             MinecraftClient client = MinecraftClient.getInstance();
-            if (client.player == null) return;
+            if (client.player == null || client.world == null) return;
+
+            // Always show the 10-second Spawn Banner if active (even right after crafting)
+            int topOffset = renderTopbarEvent(drawContext, client);
+            renderSpawnBanner(drawContext, client, topOffset);
+
+            // Looked-at block display works anywhere for RNG blocks & inside Luna Refuge
+            renderTargetBlockInfo(drawContext, client);
 
             boolean inLuna = client.player.getWorld().getRegistryKey()
                     .equals(ItemTeleport.LUNA_REFUGE_KEY);
             if (!inLuna) return;
 
             renderMiningPanel(drawContext, client);
-            renderTopbarEvent(drawContext, client);
             renderPinnedRecipe(drawContext, client);
         });
     }
@@ -67,9 +76,9 @@ public class HudOverlay {
                 x + panelW - client.textRenderer.getWidth(resetStr), y, COLOR_SUB);
         y += lineH;
 
-        drawContext.drawTextWithShadow(client.textRenderer,
-                "Depth: " + depth + "m  |  ", x, y, COLOR_SUB);
-        int prefixW = client.textRenderer.getWidth("Depth: " + depth + "m  |  ");
+        String depthPrefix = "Depth: " + depth + "m  |  ";
+        drawContext.drawTextWithShadow(client.textRenderer, depthPrefix, x, y, COLOR_SUB);
+        int prefixW = client.textRenderer.getWidth(depthPrefix);
         drawContext.drawTextWithShadow(client.textRenderer, layer.getDisplayName(), x + prefixW, y, layer.getColor());
         y += lineH;
 
@@ -97,9 +106,12 @@ public class HudOverlay {
         drawContext.drawTextWithShadow(client.textRenderer, "§8[G] Menu & Forge   [H] HUD", x, y + 2, 0xFF777777);
     }
 
-    private static void renderTopbarEvent(DrawContext drawContext, MinecraftClient client) {
+    /**
+     * Renders the active Topbar Server Event banner at top-center and returns the Y coordinate below it.
+     */
+    private static int renderTopbarEvent(DrawContext drawContext, MinecraftClient client) {
         ServerEventManager.ServerEventType event = ClientOreCache.getActiveEvent();
-        if (event == ServerEventManager.ServerEventType.NONE) return;
+        if (event == ServerEventManager.ServerEventType.NONE) return 6;
 
         int secs = ClientOreCache.getEventRemainingSeconds();
         String timer = String.format("%02d:%02d", secs / 60, secs % 60);
@@ -114,6 +126,99 @@ public class HudOverlay {
         drawContext.fill(boxX, boxY, boxX + boxW, boxY + 18, 0xCC121024);
         drawContext.drawBorder(boxX, boxY, boxW, 18, event.getColor());
         drawContext.drawTextWithShadow(client.textRenderer, text, boxX + 8, boxY + 5, event.getColor());
+        return boxY + 22;
+    }
+
+    /**
+     * Renders the 10-second Top-Center Spawn Announcement Bar (with shrinking progress bar)
+     * instead of spamming rare ore/cave spawn messages in chat.
+     */
+    private static void renderSpawnBanner(DrawContext drawContext, MinecraftClient client, int topY) {
+        ClientOreCache.SpawnBanner banner = ClientOreCache.getActiveBanner();
+        if (banner == null || banner.remainingTicks <= 0) return;
+
+        int screenW = client.getWindow().getScaledWidth();
+        int titleW = client.textRenderer.getWidth(banner.title);
+        int subW = client.textRenderer.getWidth(banner.subtitle);
+        int boxW = Math.max(180, Math.max(titleW, subW) + 24);
+        int boxH = 30;
+        int boxX = (screenW - boxW) / 2;
+
+        // Background + colored border
+        drawContext.fill(boxX, topY, boxX + boxW, topY + boxH, 0xDD0D0B1A);
+        drawContext.drawBorder(boxX, topY, boxW, boxH, banner.color);
+
+        // Centered title & subtitle
+        drawContext.drawTextWithShadow(client.textRenderer, banner.title,
+                boxX + (boxW - titleW) / 2, topY + 5, banner.color);
+        drawContext.drawTextWithShadow(client.textRenderer, banner.subtitle,
+                boxX + (boxW - subW) / 2, topY + 16, 0xFFE0E0E0);
+
+        // Shrinking 10-second countdown bar at the bottom of the banner
+        float progress = (float) banner.remainingTicks / (float) banner.totalTicks;
+        int barW = Math.max(1, Math.round((boxW - 2) * progress));
+        drawContext.fill(boxX + 1, topY + boxH - 3, boxX + 1 + barW, topY + boxH - 1, banner.color);
+    }
+
+    /**
+     * WAILA-style target block info pill showing the name, variant, tier, and rarity of the block being looked at.
+     */
+    private static void renderTargetBlockInfo(DrawContext drawContext, MinecraftClient client) {
+        HitResult hit = client.crosshairTarget;
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
+
+        BlockState state = client.world.getBlockState(blockHit.getBlockPos());
+        if (state.isAir()) return;
+
+        String nameLine;
+        String metaLine;
+        int nameColor;
+
+        OreRegistry.OreDefinition def = OreRegistry.getByBlock(state.getBlock());
+        if (def != null) {
+            OreVariant variant = RngOreBlock.getVariant(state);
+            String varPrefix = variant == OreVariant.NORMAL
+                    ? ""
+                    : (variant == OreVariant.IONIZED ? "§b⚡ Ionized " : "§d🌌 Spectral ");
+            nameLine = varPrefix + def.displayName();
+            nameColor = variant == OreVariant.SPECTRAL
+                    ? 0xFFFF55FF
+                    : (variant == OreVariant.IONIZED ? 0xFF55FFFF : def.hudColor());
+
+            if (def.caveBaseBlock()) {
+                metaLine = "§7Cave Wall Block";
+            } else if (def.tier() == OreTier.LAYER) {
+                metaLine = "§7Layer Block";
+            } else {
+                String rarity = "1/" + NUM_FMT.format((long) def.baseRarity());
+                String tag = def.isCaveExclusive() ? " §d• Cave Exclusive" : "";
+                metaLine = "§7" + def.tier().getDisplayName() + " • " + rarity + tag;
+            }
+        } else if (state.isOf(ModBlocks.UNREVEALED_ROCK)) {
+            nameLine = "Unrevealed Rock";
+            metaLine = "§7Mine to reveal";
+            nameColor = 0xFF999999;
+        } else {
+            boolean inLuna = client.player.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY);
+            if (!inLuna) return;
+            nameLine = state.getBlock().getName().getString();
+            metaLine = "§7Block";
+            nameColor = 0xFFCCCCCC;
+        }
+
+        int screenW = client.getWindow().getScaledWidth();
+        int screenH = client.getWindow().getScaledHeight();
+        int w1 = client.textRenderer.getWidth(nameLine);
+        int w2 = client.textRenderer.getWidth(metaLine);
+        int boxW = Math.max(w1, w2) + 16;
+        int boxH = 26;
+        int boxX = (screenW - boxW) / 2;
+        int boxY = screenH - 64;
+
+        drawContext.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xCC0C0C16);
+        drawContext.drawBorder(boxX, boxY, boxW, boxH, (nameColor & 0x00FFFFFF) | 0x88000000);
+        drawContext.drawTextWithShadow(client.textRenderer, nameLine, boxX + (boxW - w1) / 2, boxY + 4, nameColor);
+        drawContext.drawTextWithShadow(client.textRenderer, metaLine, boxX + (boxW - w2) / 2, boxY + 14, 0xFFAAAAAA);
     }
 
     private static void renderPinnedRecipe(DrawContext drawContext, MinecraftClient client) {
@@ -123,7 +228,7 @@ public class HudOverlay {
         if (recipe == null) return;
 
         int screenW = client.getWindow().getScaledWidth();
-        int panelW = 155;
+        int panelW = 160;
         int padding = 4;
         int lineH = 10;
         int x = screenW - panelW - 8;

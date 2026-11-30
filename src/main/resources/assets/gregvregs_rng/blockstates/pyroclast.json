@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/pyroclast"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/pyroclast"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/pyroclast"
+    }
+  }
+}

@@ -16,13 +16,14 @@ import net.minecraft.util.Identifier;
 import java.util.Map;
 
 /**
- * Handles server-to-client synchronization (ores, active server event, mine capacity)
- * and client-to-server pickaxe crafting requests.
+ * Handles server-to-client synchronization (ores, active server event, mine capacity,
+ * 10-second top-center spawn banners) and client-to-server pickaxe crafting requests.
  */
 public class ModNetworking {
 
     public static final Identifier SYNC_ORES_PACKET = new Identifier(GregvregsRng.MOD_ID, "sync_ores");
     public static final Identifier SYNC_EVENT_PACKET = new Identifier(GregvregsRng.MOD_ID, "sync_event");
+    public static final Identifier SPAWN_BANNER_PACKET = new Identifier(GregvregsRng.MOD_ID, "spawn_banner");
     public static final Identifier CRAFT_PICKAXE_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_pickaxe");
 
     public static void registerServerEvents() {
@@ -52,10 +53,26 @@ public class ModNetworking {
             player.dropItem(crafted, false);
         }
 
-        player.sendMessage(Text.literal("§a✦ Crafted §e" + recipe.displayName() + "§a!"), false);
+        sendSpawnBanner(player, "✦ CRAFTED: " + recipe.displayName().toUpperCase(),
+                "Tier " + recipe.pickaxe().tier + " Pickaxe added to your inventory!", 0xFF55FF55, 100);
         player.getWorld().playSound(null, player.getBlockPos(),
                 SoundEvents.BLOCK_ANVIL_USE, SoundCategory.PLAYERS, 0.8f, 1.25f);
         syncPlayerOres(player);
+    }
+
+    public static void sendSpawnBanner(ServerPlayerEntity player, String title, String subtitle, int color, int durationTicks) {
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeString(title);
+        buf.writeString(subtitle);
+        buf.writeInt(color);
+        buf.writeVarInt(durationTicks);
+        ServerPlayNetworking.send(player, SPAWN_BANNER_PACKET, buf);
+    }
+
+    public static void broadcastSpawnBanner(MinecraftServer server, String title, String subtitle, int color, int durationTicks) {
+        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            sendSpawnBanner(player, title, subtitle, color, durationTicks);
+        }
     }
 
     public static void syncPlayerOres(ServerPlayerEntity player) {

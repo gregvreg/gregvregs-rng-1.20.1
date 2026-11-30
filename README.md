@@ -16,30 +16,32 @@
 
 ## ✨ Features
 
-- 🌌 **Multi-Layer Mining Dimension (`Luna Refuge`)** — 4 vertical layers with smooth blended transition zones and 19 distinct blocks/ores:
-  - **Moon Stone** (`0m–31m`) → **Moon Mantle** (`32m–63m`) → **Moon Core** (`64m–95m`) → **Rocc** (`96m–125m`)
-- 🎲 **On-Exposure Ore Generation** — Underground blocks are `Unrevealed Rock` until exposed. Breaking blocks rolls newly exposed neighbors in real time using an order-independent RNG algorithm.
-- ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, then `1/15` for Spectral). Variants persist in-world as blockstates with glowing luminance and electric/cosmic particle effects!
-- 🕳️ **Dynamic Caves** — Organic 3D ellipsoidal caves carved in batch as you mine, boosted by **Cave Ore Luck** and **Cave Type Luck**:
-  - **Normal Cave**, **❄️ Frozen Cave**, **💎 Geode Cave** (*Geode Crystal*), **🌈 Prismatic Cave** (`×2.75` variant chance), and ultra-rare **👑 Gilded Cave** (all-layer pool with `×2.5` luck + exclusive *Gilded Relic*).
-- ⛏️ **5 Unbreakable Progression Pickaxes & Batch AoE Procs** — Featuring all 3 REx Luck stats (**Layer Luck**, **Cave Ore Luck**, **Cave Type Luck**):
+- 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **43 unique blocks & ores** spanning `Common` → `Zenith` (`1/6` up to `1/2,500,000`):
+  - **Moon Stone** (`0m–139m`) → **Moon Mantle** (`140m–279m`) → **Moon Core** (`280m–429m`) → **Rocc** (`430m–573m`)
+- ✨ **Oversized 3D Translucent Glowing Rare Ores** — Rare ores (`Surreal+` and rare Cave Exclusives) keep a crisp `1×1×1` hitbox while rendering rotating, translucent, glowing 3D crystal shells, counter-rotating energy halos, and vertical cosmic spires that pass right through adjacent blocks — plus tier-scaled ambient particles!
+- 🕳️ **Themed Dynamic Caves with Dedicated Wall Blocks & Exclusives** — Organic 3D ellipsoidal caves carved in batch with their own base wall blocks:
+  - **❄️ Frozen Cave** — `Frozen Ice` walls + exclusive *Frostbite* & *Glacier Heart*
+  - **💎 Geode Cave** — `Geode Stone` walls + exclusive *Geode Crystal* & *Amethyst Core*
+  - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.75` variant chance) + exclusive *Chroma Shard* & *Prismara*
+  - **👑 Gilded Cave** — `Gilded Stone` walls (all-layer pool with `×2.5` luck) + exclusive *Gilded Relic* & *Aurelia*
+- ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, plus `1/15` for Spectral), persisted in-world with glowing luminance and electric/cosmic particles.
+- 🎇 **Escalating Spawn Effects, Sounds & 10-Second Top-Center Spawn Bar** — The rarer the ore, the bigger the spectacle (chimes → beacon rings → thunderous light pillars → totem/firework/end-portal explosions). Rare ore & cave discoveries appear on a sleek **10-second Top-Center Banner** with a countdown bar instead of spamming chat!
+- 🔍 **WAILA-Style Target Block HUD** — Look at any block to instantly see its name, variant (`⚡ Ionized` / `🌌 Spectral`), tier, and rarity.
+- ⛏️ **8 Unbreakable Progression Pickaxes (Tier 0 → Tier 7)**:
 
 | Tier | Pickaxe | Layer Luck | Cave Ore / Type | Passive Ability | Proc Rate |
 | :---: | :--- | :---: | :---: | :--- | :---: |
 | `0` | **Default Pickaxe** | `×1.0` | `×1.0 / ×1.0` | — | — |
-| `1` | **Nostalgic Axe** | `×1.5` | `×1.3 / ×1.1` | 💥 `3×3×3` Cube Blast | `1 / 25` |
-| `2` | **Nilaxe** | `×2.5` | `×2.0 / ×1.4` | ⚡ 8-Way Energy Rays (5 blocks) | `1 / 20` |
-| `3` | **Celestial Striker** | `×4.5` | `×3.2 / ×2.0` | 🌟 Vertical Light Pillar (`3×14×3`) | `1 / 18` |
-| `4` | **Singularity Breaker** | `×8.0` | `×5.5 / ×3.0` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 15` |
+| `1` | **Lunar Carver** | `×1.4` | `×1.2 / ×1.1` | ✚ `3×3` Cross Slash | `1 / 28` |
+| `2` | **Nostalgic Axe** | `×2.0` | `×1.6 / ×1.25` | 💥 `3×3×3` Cube Blast | `1 / 25` |
+| `3` | **Nilaxe** | `×3.2` | `×2.4 / ×1.6` | ⚡ 8-Way Energy Rays (5 blocks) | `1 / 20` |
+| `4` | **Frostbite Maul** | `×5.0` | `×3.6 / ×2.1` | ❄️ Ice Ring Nova (`r=3`) | `1 / 18` |
+| `5` | **Celestial Striker** | `×7.5` | `×5.0 / ×2.8` | 🌟 Vertical Light Pillar (`3×14×3`) | `1 / 16` |
+| `6` | **Singularity Breaker** | `×12.0` | `×7.5 / ×3.8` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 14` |
+| `7` | **Zenith Annihilator** | `×20.0` | `×12.0 / ×5.5` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 12` |
 
-- 🛡️ **Protected Ores & Disguised Chills** — `Exotic+` ores (*Ultranium*, *Astral Prism*, *Lunaris*, *Singularity*, *Gilded Relic*) and `Spectral` ores can never be destroyed accidentally by AoE blasts; they trigger *"A chill goes down your spine..."*, coordinates, and global announcements for `Exquisite+`.
-- 🖥️ **In-Game Menu (`[G]`): Ore Encyclopedia & Pickaxe Forge** —
-  - Browse all discovered ores with `All / Normal / ⚡ Ionized / 🌌 Spectral` filters and scrolling.
-  - **List-based Pickaxe Crafting** directly from your persistent virtual ore inventory (no 3×3 crafting grid!).
-  - **Pin Recipe** to track live ingredient progress on your HUD.
-- 🌠 **Topbar Server Events & Automatic Mine Reset** —
-  - Timed server events (**Meteor Shower**, **Ion Storm**, **Cave Surge**) with a live top-center countdown banner.
-  - Persistent Mine Capacity tracker that automatically teleports players to spawn and regenerates excavated chunks at `100%`.
+- 🖥️ **In-Game Menu (`[G]`): Ore Encyclopedia & Pickaxe Forge** — Filter ores by `All / Normal / ⚡ Ionized / 🌌 Spectral`, craft pickaxes directly from your persistent virtual ore inventory (no 3×3 grid!), and **Pin Recipes** to your live HUD.
+- 🌠 **Topbar Server Events & Automatic Mine Reset** — Timed **Meteor Shower**, **Ion Storm**, and **Cave Surge** events, plus automatic Mine Reset at `100%` capacity.
 
 ---
 
@@ -51,7 +53,7 @@
 | **`H`** | Toggle the Mining HUD |
 | `/rng resetmine` | *(OP)* Immediately reset *Luna Refuge* and teleport players to spawn |
 | `/rng event <meteor_shower\|ion_storm\|cave_surge\|none>` | *(OP)* Trigger or clear a Topbar Server Event |
-| `/rng cave <normal\|frozen\|geode\|prismatic\|gilded>` | *(OP)* Spawn a cave beneath you in *Luna Refuge* |
+| `/rng cave <normal\|frozen\|geode\|prismatic\|gilded>` | *(OP)* Spawn a themed cave beneath you in *Luna Refuge* |
 | `/rng giveore <ore_id> <amount> [normal\|ionized\|spectral]` | *(OP)* Grant ores directly into your virtual inventory |
 
 ---
@@ -69,7 +71,7 @@
    - **Windows:** `%appdata%\.minecraft\mods`
    - **macOS:** `~/Library/Application Support/minecraft/mods`
    - **Linux:** `~/.minecraft/mods`
-3. Launch Minecraft with your **Fabric 1.20.1** profile, create a new world, grab the **Lunar Teleporter** & **Default Pickaxe** from the **Gregvregs RNG** Creative tab, and press **`G`** once inside *Luna Refuge*!
+3. Launch Minecraft with your **Fabric 1.20.1** profile and **create a new world** (required for the new 573m deep *Luna Refuge* dimension!).
 
 ---
 
@@ -87,11 +89,9 @@ The playable mod JAR is output to `build/libs/gregvregs-rng-<version>.jar`.
 
 ## 🗺️ Roadmap
 
-- [x] Persistent **On-Exposure** mining, multi-layer transitions, **Ionized / Spectral** variants, **Protected Ores**
-- [x] **Dynamic Caves** (Normal, Frozen, Geode, Prismatic, Gilded)
-- [x] **Ore Encyclopedia GUI**, **Pickaxe Forge** (list-based crafting), and **Pin Recipe** HUD
-- [x] **Topbar Server Events**, **Mine Reset**, and `/rng` admin commands
-- [ ] **World 1 • Natura** (9 layers, new progression tier) & **Gears** (Clusterbombs, Coils, Ore Radar)
+- [x] Deep 573m **Luna Refuge**, 43 blocks, **3D translucent glowing rare ores**, **Ionized / Spectral** variants, escalating spawn FX & **10s Top-Center Spawn Bar**
+- [x] **Themed Caves** with dedicated wall blocks & exclusives, **WAILA target HUD**, **8-tier Pickaxe Forge**, **Topbar Events**, **Mine Reset**
+- [ ] **World 1 • Natura** (9 layers, new dimension & progression tree) & **Gears** (Clusterbombs, Coils, Ore Radar)
 - [ ] **Ore Analyzer, Essence & Transformation Machine (Fusion)** + **Ore Placer** & **Player Trading**
 
 ---

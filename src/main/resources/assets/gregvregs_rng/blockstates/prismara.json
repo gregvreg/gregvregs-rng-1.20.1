@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/prismara"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/prismara"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/prismara"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/prismatic_stone"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/prismatic_stone"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/prismatic_stone"
+    }
+  }
+}

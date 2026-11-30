@@ -77,7 +77,7 @@ public class RngMenuScreen extends Screen {
                 }).dimensions(left + 8 + i * 86, top + 46, 82, 16).build());
             }
         } else {
-            // Pickaxe selector buttons on left column
+            // Pickaxe selector buttons on left column (all 8 tiers fit cleanly)
             for (int i = 0; i < recipes.size(); i++) {
                 final int idx = i;
                 ModPickaxes.PickaxeRecipe recipe = recipes.get(i);
@@ -85,7 +85,7 @@ public class RngMenuScreen extends Screen {
                 addDrawableChild(ButtonWidget.builder(Text.literal(prefix + recipe.displayName()), btn -> {
                     selectedRecipeIdx = idx;
                     rebuildWidgets();
-                }).dimensions(left + 8, top + 50 + i * 24, 132, 20).build());
+                }).dimensions(left + 8, top + 46 + i * 21, 132, 19).build());
             }
 
             ModPickaxes.PickaxeRecipe selected = recipes.get(selectedRecipeIdx);

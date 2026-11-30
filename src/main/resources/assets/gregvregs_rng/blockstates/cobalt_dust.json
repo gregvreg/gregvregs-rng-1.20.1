@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/cobalt_dust"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/cobalt_dust"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/cobalt_dust"
+    }
+  }
+}

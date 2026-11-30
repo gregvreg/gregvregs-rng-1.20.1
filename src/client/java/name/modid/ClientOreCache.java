@@ -1,5 +1,6 @@
 package name.modid;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -11,9 +12,25 @@ import java.util.Map;
 
 /**
  * Client-side cache of synced virtual ore inventory (Normal/Ionized/Spectral),
- * active Topbar Server Event, mine capacity ratio, and pinned recipe ID.
+ * active Topbar Server Event, 10-second Top-Center Spawn Banner, mine capacity, and pinned recipe.
  */
 public class ClientOreCache {
+
+    public static class SpawnBanner {
+        public final String title;
+        public final String subtitle;
+        public final int color;
+        public final int totalTicks;
+        public int remainingTicks;
+
+        public SpawnBanner(String title, String subtitle, int color, int durationTicks) {
+            this.title = title;
+            this.subtitle = subtitle;
+            this.color = color;
+            this.totalTicks = Math.max(1, durationTicks);
+            this.remainingTicks = this.totalTicks;
+        }
+    }
 
     private static Map<String, Long> ores = Collections.emptyMap();
     private static long totalMined = 0L;
@@ -22,6 +39,7 @@ public class ClientOreCache {
     private static int eventRemainingSeconds = 0;
     private static float mineCapacityRatio = 0.0f;
 
+    private static SpawnBanner activeBanner = null;
     private static String pinnedPickaxeId = null;
 
     public static void register() {
@@ -51,12 +69,30 @@ public class ClientOreCache {
             });
         });
 
+        ClientPlayNetworking.registerGlobalReceiver(ModNetworking.SPAWN_BANNER_PACKET, (client, handler, buf, responseSender) -> {
+            String title = buf.readString();
+            String subtitle = buf.readString();
+            int color = buf.readInt();
+            int durationTicks = buf.readVarInt();
+            client.execute(() -> activeBanner = new SpawnBanner(title, subtitle, color, durationTicks));
+        });
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (activeBanner != null) {
+                activeBanner.remainingTicks--;
+                if (activeBanner.remainingTicks <= 0) {
+                    activeBanner = null;
+                }
+            }
+        });
+
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             totalMined = 0L;
             ores = Collections.emptyMap();
             activeEvent = ServerEventManager.ServerEventType.NONE;
             eventRemainingSeconds = 0;
             mineCapacityRatio = 0.0f;
+            activeBanner = null;
             pinnedPickaxeId = null;
         });
     }
@@ -77,29 +113,13 @@ public class ClientOreCache {
                 + getCount(oreId, OreVariant.SPECTRAL);
     }
 
-    public static long getTotalMined() {
-        return totalMined;
-    }
-
-    public static ServerEventManager.ServerEventType getActiveEvent() {
-        return activeEvent;
-    }
-
-    public static int getEventRemainingSeconds() {
-        return eventRemainingSeconds;
-    }
-
-    public static float getMineCapacityRatio() {
-        return mineCapacityRatio;
-    }
-
-    public static String getPinnedPickaxeId() {
-        return pinnedPickaxeId;
-    }
-
-    public static void setPinnedPickaxeId(String pickaxeId) {
-        pinnedPickaxeId = pickaxeId;
-    }
+    public static long getTotalMined() { return totalMined; }
+    public static ServerEventManager.ServerEventType getActiveEvent() { return activeEvent; }
+    public static int getEventRemainingSeconds() { return eventRemainingSeconds; }
+    public static float getMineCapacityRatio() { return mineCapacityRatio; }
+    public static SpawnBanner getActiveBanner() { return activeBanner; }
+    public static String getPinnedPickaxeId() { return pinnedPickaxeId; }
+    public static void setPinnedPickaxeId(String pickaxeId) { pinnedPickaxeId = pickaxeId; }
 
     public static boolean canCraft(ModPickaxes.PickaxeRecipe recipe) {
         for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {

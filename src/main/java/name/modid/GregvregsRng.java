@@ -11,6 +11,7 @@ public class GregvregsRng implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.registerBlocks();
+		ModBlockEntities.register();
 		OreRegistry.registerOres();
 		ModItems.registerItems();
 		ModPickaxes.registerPickaxes();

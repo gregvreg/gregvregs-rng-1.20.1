@@ -3,16 +3,16 @@ package name.modid;
 import net.minecraft.util.math.random.Random;
 
 /**
- * Vertical mining layers inside Luna Refuge, with smooth transition zones between adjacent layers.
- * Depth 0m corresponds to Y = 62 (surface) down to Depth 125m at Y = -63 (bedrock floor at Y = -64).
+ * Extended vertical mining layers inside Luna Refuge (573m total depth: Y=62 down to Y=-511)
+ * with smooth 20m transition zones between adjacent layers.
  */
 public enum MineLayer {
-    MOON_STONE("moon_stone", "Moon Stone", 0, 31, 0xFFCCCCCC),
-    MOON_MANTLE("moon_mantle", "Moon Mantle", 32, 63, 0xFF7A88B8),
-    MOON_CORE("moon_core", "Moon Core", 64, 95, 0xFFD06878),
-    ROCC("rocc", "Rocc", 96, 125, 0xFF8866CC);
+    MOON_STONE("moon_stone", "Moon Stone", 0, 139, 0xFFCCCCCC),
+    MOON_MANTLE("moon_mantle", "Moon Mantle", 140, 279, 0xFF7A88B8),
+    MOON_CORE("moon_core", "Moon Core", 280, 429, 0xFFD06878),
+    ROCC("rocc", "Rocc", 430, 573, 0xFF8866CC);
 
-    private static final int TRANSITION_HALF_WIDTH = 4;
+    private static final int TRANSITION_HALF_WIDTH = 10;
 
     private final String defaultOreId;
     private final String displayName;
@@ -52,9 +52,6 @@ public enum MineLayer {
         return Math.max(0, RngMiningListener.SURFACE_Y - y);
     }
 
-    /**
-     * Returns the primary layer for HUD display at a given depth.
-     */
     public static MineLayer atDepth(int depth) {
         for (MineLayer layer : values()) {
             if (depth >= layer.minDepth && depth <= layer.maxDepth) {
@@ -64,17 +61,12 @@ public enum MineLayer {
         return depth < 0 ? MOON_STONE : ROCC;
     }
 
-    /**
-     * Picks the effective layer at a given depth, blending smoothly across transition zones
-     * between adjacent layers just like REx: Reincarnated.
-     */
     public static MineLayer sampleLayerAtDepth(int depth, Random random) {
         MineLayer[] layers = values();
         for (int i = 0; i < layers.length - 1; i++) {
             int boundary = layers[i].maxDepth + 1;
             int dist = depth - boundary;
             if (dist >= -TRANSITION_HALF_WIDTH && dist < TRANSITION_HALF_WIDTH) {
-                // Linear blend probability from 0.0 -> 1.0 across the transition zone
                 double lowerChance = (dist + TRANSITION_HALF_WIDTH + 0.5) / (TRANSITION_HALF_WIDTH * 2.0);
                 return random.nextDouble() < lowerChance ? layers[i + 1] : layers[i];
             }

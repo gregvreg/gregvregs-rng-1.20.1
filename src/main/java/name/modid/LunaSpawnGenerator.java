@@ -148,7 +148,7 @@ public class LunaSpawnGenerator {
 
             for (int x = startX; x < startX + 16; x++) {
                 for (int z = startZ; z < startZ + 16; z++) {
-                    mutable.set(x, -64, z);
+                    mutable.set(x, -512, z);
                     lunaWorld.setBlockState(mutable, bedrockState, Block.NOTIFY_LISTENERS);
                     for (int y = RngMiningListener.MIN_MINE_Y; y < RngMiningListener.SURFACE_Y; y++) {
                         mutable.set(x, y, z);

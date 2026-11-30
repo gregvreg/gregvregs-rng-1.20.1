@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/chroma_shard"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/chroma_shard"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/chroma_shard"
+    }
+  }
+}

@@ -43,79 +43,129 @@ public class ModPickaxes {
     }
 
     public static final LunaPickaxe DEFAULT_PICKAXE = new LunaPickaxe(
-            "default_pickaxe", 0, createMaterial(11.0f), 1, -2.8f,
+            "default_pickaxe", 0, createMaterial(10.0f), 1, -2.8f,
             new Item.Settings(),
             1.0f, 1.0f, 1.0f,
             0, 0.0f, "None"
     );
 
-    public static final LunaPickaxe NOSTALGIC_AXE = new LunaPickaxe(
-            "nostalgic_axe", 1, createMaterial(14.0f), 1, -2.8f,
+    public static final LunaPickaxe LUNAR_CARVER = new LunaPickaxe(
+            "lunar_carver", 1, createMaterial(12.5f), 1, -2.8f,
             new Item.Settings(),
-            1.5f, 1.3f, 1.1f,
+            1.4f, 1.2f, 1.1f,
+            5, 1 / 28f, "3x3 Cross Slash"
+    );
+
+    public static final LunaPickaxe NOSTALGIC_AXE = new LunaPickaxe(
+            "nostalgic_axe", 2, createMaterial(15.0f), 1, -2.8f,
+            new Item.Settings(),
+            2.0f, 1.6f, 1.25f,
             1, 1 / 25f, "3x3x3 Cube Blast"
     );
 
     public static final LunaPickaxe NILAXE = new LunaPickaxe(
-            "nilaxe", 2, createMaterial(18.0f), 1, -2.8f,
+            "nilaxe", 3, createMaterial(18.5f), 1, -2.7f,
             new Item.Settings(),
-            2.5f, 2.0f, 1.4f,
+            3.2f, 2.4f, 1.6f,
             2, 1 / 20f, "8-Way Energy Rays"
     );
 
-    public static final LunaPickaxe CELESTIAL_STRIKER = new LunaPickaxe(
-            "celestial_striker", 3, createMaterial(24.0f), 2, -2.6f,
+    public static final LunaPickaxe FROSTBITE_MAUL = new LunaPickaxe(
+            "frostbite_maul", 4, createMaterial(22.0f), 2, -2.6f,
             new Item.Settings(),
-            4.5f, 3.2f, 2.0f,
-            3, 1 / 18f, "Vertical Light Pillar (3x14x3)"
+            5.0f, 3.6f, 2.1f,
+            6, 1 / 18f, "Ice Ring Nova (r=3)"
+    );
+
+    public static final LunaPickaxe CELESTIAL_STRIKER = new LunaPickaxe(
+            "celestial_striker", 5, createMaterial(26.0f), 2, -2.5f,
+            new Item.Settings(),
+            7.5f, 5.0f, 2.8f,
+            3, 1 / 16f, "Vertical Light Pillar (3x14x3)"
     );
 
     public static final LunaPickaxe SINGULARITY_BREAKER = new LunaPickaxe(
-            "singularity_breaker", 4, createMaterial(32.0f), 3, -2.4f,
+            "singularity_breaker", 6, createMaterial(32.0f), 3, -2.4f,
             new Item.Settings(),
-            8.0f, 5.5f, 3.0f,
-            4, 1 / 15f, "Void Implosion Sphere (r=4)"
+            12.0f, 7.5f, 3.8f,
+            4, 1 / 14f, "Void Implosion Sphere (r=4)"
+    );
+
+    public static final LunaPickaxe ZENITH_ANNIHILATOR = new LunaPickaxe(
+            "zenith_annihilator", 7, createMaterial(42.0f), 4, -2.2f,
+            new Item.Settings(),
+            20.0f, 12.0f, 5.5f,
+            7, 1 / 12f, "Cosmic Supernova Sphere (r=5)"
     );
 
     private static final Map<String, PickaxeRecipe> RECIPES = new LinkedHashMap<>();
 
     public static void registerPickaxes() {
         register("default_pickaxe", DEFAULT_PICKAXE);
+        register("lunar_carver", LUNAR_CARVER);
         register("nostalgic_axe", NOSTALGIC_AXE);
         register("nilaxe", NILAXE);
+        register("frostbite_maul", FROSTBITE_MAUL);
         register("celestial_striker", CELESTIAL_STRIKER);
         register("singularity_breaker", SINGULARITY_BREAKER);
+        register("zenith_annihilator", ZENITH_ANNIHILATOR);
 
         RECIPES.clear();
         addRecipe("default_pickaxe", "Default Pickaxe", DEFAULT_PICKAXE, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 10)
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 15)
+        ));
+        addRecipe("lunar_carver", "Lunar Carver", LUNAR_CARVER, List.of(
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 160),
+                new RecipeIngredient("garnet", OreVariant.NORMAL, 35),
+                new RecipeIngredient("lunarite", OreVariant.NORMAL, 20),
+                new RecipeIngredient("moon_iron", OreVariant.NORMAL, 8)
         ));
         addRecipe("nostalgic_axe", "Nostalgic Axe", NOSTALGIC_AXE, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 80),
-                new RecipeIngredient("garnet", OreVariant.NORMAL, 20),
-                new RecipeIngredient("lunarite", OreVariant.NORMAL, 10),
-                new RecipeIngredient("selenite", OreVariant.NORMAL, 3)
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 450),
+                new RecipeIngredient("selenite", OreVariant.NORMAL, 16),
+                new RecipeIngredient("crater_opal", OreVariant.NORMAL, 6),
+                new RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 2)
         ));
         addRecipe("nilaxe", "Nilaxe", NILAXE, List.of(
-                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 150),
-                new RecipeIngredient("moon_quartz", OreVariant.NORMAL, 12),
-                new RecipeIngredient("celestium", OreVariant.NORMAL, 6),
-                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 2),
-                new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 2)
+                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 600),
+                new RecipeIngredient("moon_quartz", OreVariant.NORMAL, 25),
+                new RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 14),
+                new RecipeIngredient("celestium", OreVariant.NORMAL, 8),
+                new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 4)
+        ));
+        addRecipe("frostbite_maul", "Frostbite Maul", FROSTBITE_MAUL, List.of(
+                new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 180),
+                new RecipeIngredient("frostbite", OreVariant.NORMAL, 18),
+                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 6),
+                new RecipeIngredient("solaris", OreVariant.NORMAL, 3),
+                new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 1)
         ));
         addRecipe("celestial_striker", "Celestial Striker", CELESTIAL_STRIKER, List.of(
-                new RecipeIngredient("moon_core", OreVariant.NORMAL, 250),
-                new RecipeIngredient("aetherium", OreVariant.NORMAL, 5),
-                new RecipeIngredient("nebulite", OreVariant.NORMAL, 2),
+                new RecipeIngredient("moon_core", OreVariant.NORMAL, 900),
+                new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 30),
+                new RecipeIngredient("pyroclast", OreVariant.NORMAL, 12),
+                new RecipeIngredient("aetherium", OreVariant.NORMAL, 6),
+                new RecipeIngredient("nebulite", OreVariant.NORMAL, 3),
                 new RecipeIngredient("ultranium", OreVariant.NORMAL, 1),
-                new RecipeIngredient("garnet", OreVariant.IONIZED, 1)
+                new RecipeIngredient("garnet", OreVariant.IONIZED, 2)
         ));
         addRecipe("singularity_breaker", "Singularity Breaker", SINGULARITY_BREAKER, List.of(
-                new RecipeIngredient("rocc", OreVariant.NORMAL, 400),
-                new RecipeIngredient("void_opal", OreVariant.NORMAL, 3),
+                new RecipeIngredient("rocc", OreVariant.NORMAL, 1_400),
+                new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 25),
+                new RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 10),
+                new RecipeIngredient("void_opal", OreVariant.NORMAL, 4),
                 new RecipeIngredient("astral_prism", OreVariant.NORMAL, 1),
-                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 1),
+                new RecipeIngredient("prismara", OreVariant.NORMAL, 1),
                 new RecipeIngredient("celestium", OreVariant.IONIZED, 1)
+        ));
+        addRecipe("zenith_annihilator", "Zenith Annihilator", ZENITH_ANNIHILATOR, List.of(
+                new RecipeIngredient("rocc", OreVariant.NORMAL, 3_000),
+                new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 2),
+                new RecipeIngredient("supernova", OreVariant.NORMAL, 1),
+                new RecipeIngredient("lunaris", OreVariant.NORMAL, 1),
+                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 2),
+                new RecipeIngredient("singularity", OreVariant.NORMAL, 1),
+                new RecipeIngredient("aetherium", OreVariant.IONIZED, 1)
         ));
     }
 

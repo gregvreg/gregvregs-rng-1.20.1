@@ -9,49 +9,97 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class ModBlocks {
+
+    private static final List<Block> RARE_3D_BLOCKS = new ArrayList<>();
 
     public static final Block UNREVEALED_ROCK = new Block(
             FabricBlockSettings.copyOf(Blocks.STONE).strength(2.0f, 6.0f)
     );
 
     // Layer blocks
-    public static final RngOreBlock MOON_STONE = createOreBlock(Blocks.STONE, 2.0f, 6.0f, 0);
-    public static final RngOreBlock MOON_MANTLE = createOreBlock(Blocks.DEEPSLATE, 2.4f, 6.0f, 0);
-    public static final RngOreBlock MOON_CORE = createOreBlock(Blocks.NETHERRACK, 2.8f, 6.0f, 3);
-    public static final RngOreBlock ROCC = createOreBlock(Blocks.OBSIDIAN, 3.2f, 8.0f, 2);
+    public static final RngOreBlock MOON_STONE = createStandard(Blocks.STONE, 2.0f, 6.0f, 0);
+    public static final RngOreBlock MOON_MANTLE = createStandard(Blocks.DEEPSLATE, 2.4f, 6.0f, 0);
+    public static final RngOreBlock MOON_CORE = createStandard(Blocks.NETHERRACK, 2.8f, 6.0f, 3);
+    public static final RngOreBlock ROCC = createStandard(Blocks.OBSIDIAN, 3.2f, 8.0f, 2);
 
-    // Common -> Mythic ores
-    public static final RngOreBlock GARNET = createOreBlock(Blocks.STONE, 1.8f, 4.0f, 0);
-    public static final RngOreBlock LUNARITE = createOreBlock(Blocks.STONE, 1.8f, 4.0f, 2);
-    public static final RngOreBlock SELENITE = createOreBlock(Blocks.AMETHYST_BLOCK, 2.0f, 5.0f, 4);
-    public static final RngOreBlock MOON_QUARTZ = createOreBlock(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 3);
-    public static final RngOreBlock CELESTIUM = createOreBlock(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 6);
-    public static final RngOreBlock ECLIPSE_SHARD = createOreBlock(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 7);
-    public static final RngOreBlock AETHERIUM = createOreBlock(Blocks.AMETHYST_BLOCK, 2.8f, 7.0f, 9);
-    public static final RngOreBlock NEBULITE = createOreBlock(Blocks.AMETHYST_BLOCK, 3.0f, 8.0f, 10);
-    public static final RngOreBlock VOID_OPAL = createOreBlock(Blocks.AMETHYST_BLOCK, 3.2f, 8.0f, 10);
+    // Cave base wall blocks
+    public static final RngOreBlock FROZEN_ICE = createStandard(Blocks.PACKED_ICE, 1.6f, 4.0f, 2);
+    public static final RngOreBlock GEODE_STONE = createStandard(Blocks.AMETHYST_BLOCK, 2.2f, 5.0f, 3);
+    public static final RngOreBlock PRISMATIC_STONE = createStandard(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 5);
+    public static final RngOreBlock GILDED_STONE = createStandard(Blocks.GOLD_BLOCK, 2.6f, 6.0f, 6);
 
-    // Exotic+ Protected Ores
-    public static final RngOreBlock ULTRANIUM = createOreBlock(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
-    public static final RngOreBlock ASTRAL_PRISM = createOreBlock(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 13);
-    public static final RngOreBlock LUNARIS = createOreBlock(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
-    public static final RngOreBlock SINGULARITY = createOreBlock(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    // Moon Stone ores
+    public static final RngOreBlock GARNET = createStandard(Blocks.STONE, 1.8f, 4.0f, 0);
+    public static final RngOreBlock LUNARITE = createStandard(Blocks.STONE, 1.8f, 4.0f, 2);
+    public static final RngOreBlock MOON_IRON = createStandard(Blocks.IRON_ORE, 2.0f, 5.0f, 1);
+    public static final RngOreBlock SELENITE = createStandard(Blocks.AMETHYST_BLOCK, 2.0f, 5.0f, 4);
+    public static final RngOreBlock CRATER_OPAL = createStandard(Blocks.AMETHYST_BLOCK, 2.1f, 5.0f, 5);
+    public static final RngOreBlock STARLIGHT_QUARTZ = createStandard(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 7);
+
+    // Moon Mantle ores
+    public static final RngOreBlock MOON_QUARTZ = createStandard(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 3);
+    public static final RngOreBlock COBALT_DUST = createStandard(Blocks.DEEPSLATE, 2.3f, 5.0f, 4);
+    public static final RngOreBlock CELESTIUM = createStandard(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 6);
+    public static final RngOreBlock ECLIPSE_SHARD = createStandard(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 7);
+    public static final RareOreBlock SOLARIS = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 7.0f, 10);
+    public static final RareOreBlock LUNAR_AMETHYST = createRare3D(Blocks.AMETHYST_BLOCK, 3.0f, 8.0f, 11);
+
+    // Moon Core ores
+    public static final RngOreBlock MAGMA_CRYSTAL = createStandard(Blocks.MAGMA_BLOCK, 2.5f, 6.0f, 6);
+    public static final RngOreBlock PYROCLAST = createStandard(Blocks.NETHERRACK, 2.6f, 6.0f, 8);
+    public static final RareOreBlock AETHERIUM = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 7.0f, 10);
+    public static final RareOreBlock NEBULITE = createRare3D(Blocks.AMETHYST_BLOCK, 3.0f, 8.0f, 11);
+    public static final RareOreBlock ASTRAL_PRISM = createRare3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 13);
+    public static final RareOreBlock SUPERNOVA = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 15);
+
+    // Rocc ores
+    public static final RngOreBlock DARK_ROCC_GEM = createStandard(Blocks.OBSIDIAN, 2.8f, 7.0f, 5);
+    public static final RngOreBlock ABYSSAL_SHARD = createStandard(Blocks.OBSIDIAN, 3.0f, 8.0f, 7);
+    public static final RareOreBlock VOID_OPAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 8.0f, 11);
+    public static final RareOreBlock ULTRANIUM = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 12);
+    public static final RareOreBlock CHRONO_CRYSTAL = createRare3D(Blocks.AMETHYST_BLOCK, 3.4f, 10.0f, 13);
+    public static final RareOreBlock LUNARIS = createRare3D(Blocks.AMETHYST_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock SINGULARITY = createRare3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
+    public static final RareOreBlock EVENT_HORIZON = createRare3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock ZENITH_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
 
     // Cave Exclusive Ores
-    public static final RngOreBlock GEODE_CRYSTAL = createOreBlock(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 8);
-    public static final RngOreBlock GILDED_RELIC = createOreBlock(Blocks.GOLD_BLOCK, 3.2f, 10.0f, 12);
+    public static final RngOreBlock FROSTBITE = createStandard(Blocks.BLUE_ICE, 2.0f, 5.0f, 6);
+    public static final RareOreBlock GLACIER_HEART = createRare3D(Blocks.BLUE_ICE, 3.0f, 8.0f, 12);
+    public static final RngOreBlock GEODE_CRYSTAL = createStandard(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 8);
+    public static final RareOreBlock AMETHYST_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 8.0f, 11);
+    public static final RngOreBlock CHROMA_SHARD = createStandard(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 9);
+    public static final RareOreBlock PRISMARA = createRare3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 13);
+    public static final RareOreBlock GILDED_RELIC = createRare3D(Blocks.GOLD_BLOCK, 3.2f, 10.0f, 13);
+    public static final RareOreBlock AURELIA = createRare3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 15);
 
-    private static RngOreBlock createOreBlock(Block base, float hardness, float resistance, int luminance) {
-        return new RngOreBlock(
-                FabricBlockSettings.copyOf(base)
-                        .strength(hardness, resistance)
-                        .luminance(state -> {
-                            OreVariant v = RngOreBlock.getVariant(state);
-                            int bonus = v == OreVariant.SPECTRAL ? 5 : (v == OreVariant.IONIZED ? 3 : 0);
-                            return Math.min(15, luminance + bonus);
-                        })
-        );
+    private static FabricBlockSettings oreSettings(Block base, float hardness, float resistance, int luminance) {
+        return FabricBlockSettings.copyOf(base)
+                .strength(hardness, resistance)
+                .luminance(state -> {
+                    OreVariant v = RngOreBlock.getVariant(state);
+                    int bonus = v == OreVariant.SPECTRAL ? 5 : (v == OreVariant.IONIZED ? 3 : 0);
+                    return Math.min(15, luminance + bonus);
+                });
+    }
+
+    private static RngOreBlock createStandard(Block base, float hardness, float resistance, int luminance) {
+        return new RngOreBlock(oreSettings(base, hardness, resistance, luminance));
+    }
+
+    private static RareOreBlock createRare3D(Block base, float hardness, float resistance, int luminance) {
+        RareOreBlock block = new RareOreBlock(oreSettings(base, hardness, resistance, luminance));
+        RARE_3D_BLOCKS.add(block);
+        return block;
+    }
+
+    public static List<Block> getRare3DBlocks() {
+        return Collections.unmodifiableList(RARE_3D_BLOCKS);
     }
 
     private static void registerBlock(String name, Block block) {
@@ -63,27 +111,58 @@ public class ModBlocks {
     public static void registerBlocks() {
         registerBlock("unrevealed_rock", UNREVEALED_ROCK);
 
+        // Layers
         registerBlock("moon_stone", MOON_STONE);
         registerBlock("moon_mantle", MOON_MANTLE);
         registerBlock("moon_core", MOON_CORE);
         registerBlock("rocc", ROCC);
 
+        // Cave bases
+        registerBlock("frozen_ice", FROZEN_ICE);
+        registerBlock("geode_stone", GEODE_STONE);
+        registerBlock("prismatic_stone", PRISMATIC_STONE);
+        registerBlock("gilded_stone", GILDED_STONE);
+
+        // Ores
         registerBlock("garnet", GARNET);
         registerBlock("lunarite", LUNARITE);
+        registerBlock("moon_iron", MOON_IRON);
         registerBlock("selenite", SELENITE);
+        registerBlock("crater_opal", CRATER_OPAL);
+        registerBlock("starlight_quartz", STARLIGHT_QUARTZ);
+
         registerBlock("moon_quartz", MOON_QUARTZ);
+        registerBlock("cobalt_dust", COBALT_DUST);
         registerBlock("celestium", CELESTIUM);
         registerBlock("eclipse_shard", ECLIPSE_SHARD);
+        registerBlock("solaris", SOLARIS);
+        registerBlock("lunar_amethyst", LUNAR_AMETHYST);
+
+        registerBlock("magma_crystal", MAGMA_CRYSTAL);
+        registerBlock("pyroclast", PYROCLAST);
         registerBlock("aetherium", AETHERIUM);
         registerBlock("nebulite", NEBULITE);
-        registerBlock("void_opal", VOID_OPAL);
-
-        registerBlock("ultranium", ULTRANIUM);
         registerBlock("astral_prism", ASTRAL_PRISM);
+        registerBlock("supernova", SUPERNOVA);
+
+        registerBlock("dark_rocc_gem", DARK_ROCC_GEM);
+        registerBlock("abyssal_shard", ABYSSAL_SHARD);
+        registerBlock("void_opal", VOID_OPAL);
+        registerBlock("ultranium", ULTRANIUM);
+        registerBlock("chrono_crystal", CHRONO_CRYSTAL);
         registerBlock("lunaris", LUNARIS);
         registerBlock("singularity", SINGULARITY);
+        registerBlock("event_horizon", EVENT_HORIZON);
+        registerBlock("zenith_core", ZENITH_CORE);
 
+        // Cave exclusives
+        registerBlock("frostbite", FROSTBITE);
+        registerBlock("glacier_heart", GLACIER_HEART);
         registerBlock("geode_crystal", GEODE_CRYSTAL);
+        registerBlock("amethyst_core", AMETHYST_CORE);
+        registerBlock("chroma_shard", CHROMA_SHARD);
+        registerBlock("prismara", PRISMARA);
         registerBlock("gilded_relic", GILDED_RELIC);
+        registerBlock("aurelia", AURELIA);
     }
 }
