@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/emerald_arcana"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/emerald_arcana"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/emerald_arcana"
+                                          }
+                 }
+}

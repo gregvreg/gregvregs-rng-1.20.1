@@ -16,19 +16,17 @@
 
 ## ✨ Features
 
-- 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **68 unique blocks & ores** spanning `Common` → `Zenith` (`1/7` up to `1/12,000,000`):
+- 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **75 unique blocks & ores** spanning `Common` → `Zenith` (`1/7` up to `1/12,000,000`):
   - **Moon Stone** (`0m–139m`) → **Moon Mantle** (`140m–279m`) → **Moon Core** (`280m–429m`) → **Rocc** (`430m–573m`)
-  - Every layer features its **own unique ore roster** with **1 Exotic, 1 Exquisite, 2 Transcendent, 2 Enigmatic, and 1 Unfathomable** per layer (plus *Zenith Core* in *Rocc*)!
-- ✨ **Custom 3D Sculpted `Exotic+` → `Zenith` Ores & Orbital Effects** — All **32 `Exotic` through `Zenith` ores** feature bespoke multi-part 3D Java Block models with custom 32×32 RGBA translucent crystal textures while keeping a crisp `1×1×1` hitbox:
-  - **`Exotic`**: Sleek, luminous chamfered crystalline cubes with subtle orbiting shimmer rings
-  - **`Exquisite` & `Transcendent`**: Intricate faceted prisms, monoliths, star crystals, and winged relics framed by rotating energy rings
-  - **`Enigmatic`**: Complex cosmic artifacts, astrolabes, quasar jets, and vertical spires with orbiting crystal shards
-  - **`Unfathomable` & `Zenith`** (*Moonfall Relic*, *Tectonic Aegis*, *Helios Collapse*, *Event Horizon*, *Zenith Core*): Massive centerpiece 3D sculptures extending beyond the `1×1×1` block bounds with translucent crystal auras, dual wide orbital rings, 6 orbiting 3D shards, and a towering cosmic beam!
+  - Every layer features its **own unique ore roster** with **1 Exotic, 1 Exquisite, 2 Transcendent, 2 Enigmatic, 1 Unfathomable, and 1 Otherworldly** per layer (plus *Zenith Core* in *Rocc*)!
+- ✨ **Massive `6×6×6` to `8×8×8` Unique 3D `Unfathomable+` Spectacles & Custom `Exotic+` Models** — Every `Exotic` through `Zenith` ore keeps a crisp `1×1×1` hitbox while featuring bespoke 3D models & 32×32 RGBA translucent crystal textures:
+  - **`Exotic` → `Enigmatic`**: Sleek glowing cubes, faceted prisms, monoliths, astrolabes, and cosmic spires with tier-scaled orbital rings
+  - **`Unfathomable`, `Otherworldly` & `Zenith`** (12 unique giant `6×6×6`–`8×8×8` animated spectacles!): *Celestial Pulsar* (8-block electric-blue pulsar & polar flares), *Emerald Arcana* (counter-rotating runic seal), *Astral Galaxy* (48-star spiral galaxy), *Chaotic Anomaly* (neon-purple & toxic-green portal with curving tendrils & glitch frame), *Moonfall Relic* (twin shattered crescent moons), *Tectonic Aegis* (breathing floating shield fortress), *Helios Collapse* (arched solar prominence loops), *Event Horizon* (8-block Gargantua black hole & lensing halo), *Cryo Monarch* (glacial cathedral crown), *Chromatic Nexus* (real-time rainbow polyhedron), *Sovereign Aurora* (seraphic golden wings), and *Zenith Core* (8-block cosmic double-helix DNA + triple astrolabe + 8-obelisk crown)!
 - 🕳️ **Forward-Spawning Themed Caves** — Organic 3D ellipsoidal caves carve cleanly **in front of the player** (never swallowing your mining tunnel!) with silent discovery, dedicated cave wall blocks, and strict cave-exclusive pools:
-  - **❄️ Frozen Cave** — `Frozen Ice` walls + exclusive *Frostbite* & *Glacier Heart*
+  - **❄️ Frozen Cave** — `Frozen Ice` walls + exclusive *Frostbite*, *Glacier Heart* & *Cryo Monarch* (`Unfathomable`)
   - **💎 Geode Cave** — `Geode Stone` walls + exclusive *Geode Crystal* & *Amethyst Core*
-  - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.25` variant chance) + exclusive *Chroma Shard* & *Prismara*
-  - **👑 Gilded Cave** — `Gilded Stone` walls (cross-layer `Exotic+` pool) + exclusive *Gilded Relic* & *Aurelia*
+  - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.25` variant chance) + exclusive *Chroma Shard*, *Prismara* & *Chromatic Nexus* (`Otherworldly`)
+  - **👑 Gilded Cave** — `Gilded Stone` walls (cross-layer `Exotic+` pool) + exclusive *Gilded Relic*, *Aurelia* & *Sovereign Aurora* (`Otherworldly`)
 - ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, plus `1/15` for Spectral), persisted in-world with glowing luminance and electric/cosmic particles.
 - 🎇 **Authentic REx Exotic+ Spawn Messages, Sounds & 10-Second Top-Center Bar** — Spawn sounds, effects, and announcements trigger **strictly by Rarity Tier (`Exotic+` only, never by variants)** and display **only the mysterious bold-italic spawn message** (never revealing the ore name!) for 10 seconds in the unified top-center bar:
   - **Exotic**: *"A chill goes down your spine..."*
@@ -50,7 +48,9 @@
 | `6` | **Singularity Breaker** | `×12.0` | `×7.5 / ×3.8` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 14` |
 | `7` | **Zenith Annihilator** | `×20.0` | `×12.0 / ×5.5` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 12` |
 
-- 🖥️ **Polished In-Game Menu (`[G]`): Ore Encyclopedia & Pickaxe Forge** — 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, scrollbar, list-based crafting from your virtual ore inventory, and **Pin Recipes** to your live HUD.
+- 🖥️ **Polished In-Game Menu (`[G]`): Encyclopedia, Pickaxes & Craftable Items** — 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, scrollbar, list-based crafting from your virtual ore inventory, **Pin Recipes** to your live HUD, and a dedicated **Items** tab:
+  - **Surface Recall** *(Easy craft)* — Right-click inside *Luna Refuge* to teleport instantly back to the surface.
+  - **Event Catalyst** *(Rare craft)* — Right-click to trigger a random Topbar Server Event if none is currently active.
 - 🌠 **Topbar Server Events & Automatic Mine Reset** — Timed **Meteor Shower**, **Ion Storm**, and **Cave Surge** events, plus automatic Mine Reset at `100%` capacity.
 
 ---

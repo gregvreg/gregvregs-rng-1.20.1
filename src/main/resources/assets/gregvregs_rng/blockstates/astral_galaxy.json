@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/astral_galaxy"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/astral_galaxy"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/astral_galaxy"
+                                          }
+                 }
+}

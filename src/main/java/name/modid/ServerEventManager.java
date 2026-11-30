@@ -109,6 +109,20 @@ public class ServerEventManager {
         });
     }
 
+    public static ServerEventType triggerRandomEvent(MinecraftServer server) {
+        if (activeEvent != ServerEventType.NONE) {
+            return ServerEventType.NONE;
+        }
+        ServerEventType[] pool = {
+                ServerEventType.METEOR_SHOWER,
+                ServerEventType.ION_STORM,
+                ServerEventType.CAVE_SURGE
+        };
+        ServerEventType chosen = pool[server.getOverworld().getRandom().nextInt(pool.length)];
+        startEvent(server, chosen, DEFAULT_DURATION_TICKS);
+        return chosen;
+    }
+
     public static void startEvent(MinecraftServer server, ServerEventType type, int durationTicks) {
         activeEvent = type;
         remainingTicks = type == ServerEventType.NONE ? 0 : Math.max(20, durationTicks);

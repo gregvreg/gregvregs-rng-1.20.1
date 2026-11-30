@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/celestial_pulsar"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/celestial_pulsar"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/celestial_pulsar"
+                                          }
+                 }
+}

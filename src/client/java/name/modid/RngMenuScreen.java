@@ -23,12 +23,14 @@ public class RngMenuScreen extends Screen {
     private static final int VISIBLE_ORE_ROWS = 9;
     private static final NumberFormat NUM_FMT = NumberFormat.getIntegerInstance(Locale.US);
 
-    private int activeTab = 0; // 0 = Ores, 1 = Forge
+    private int activeTab = 0; // 0 = Ores, 1 = Pickaxes, 2 = Items
     private int variantFilter = 0; // 0 = All, 1 = Normal, 2 = Ionized, 3 = Spectral
     private int oreScroll = 0;
     private int selectedRecipeIdx = 1;
+    private int selectedItemIdx = 0;
 
     private final List<ModPickaxes.PickaxeRecipe> recipes = new ArrayList<>();
+    private final List<ModItems.CraftableItemRecipe> itemRecipes = new ArrayList<>();
     private ButtonWidget craftButton;
 
     public RngMenuScreen() {
@@ -42,27 +44,39 @@ public class RngMenuScreen extends Screen {
         if (selectedRecipeIdx >= recipes.size()) {
             selectedRecipeIdx = 0;
         }
+        itemRecipes.clear();
+        itemRecipes.addAll(ModItems.getAllCraftableRecipes());
+        if (selectedItemIdx >= itemRecipes.size()) {
+            selectedItemIdx = 0;
+        }
         rebuildWidgets();
     }
 
     private void rebuildWidgets() {
         clearChildren();
+        craftButton = null;
         int left = (width - PANEL_W) / 2;
         int top = (height - PANEL_H) / 2;
 
         // Top tab buttons
         addDrawableChild(ButtonWidget.builder(
-                Text.literal(activeTab == 0 ? "§e▶ Ore Encyclopedia" : "Ore Encyclopedia"), btn -> {
+                Text.literal(activeTab == 0 ? "§e▶ Encyclopedia" : "Encyclopedia"), btn -> {
                     activeTab = 0;
                     oreScroll = 0;
                     rebuildWidgets();
-                }).dimensions(left + 10, top + 26, 128, 18).build());
+                }).dimensions(left + 10, top + 26, 108, 18).build());
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal(activeTab == 1 ? "§e▶ Pickaxe Forge" : "Pickaxe Forge"), btn -> {
+                Text.literal(activeTab == 1 ? "§e▶ Pickaxes" : "Pickaxes"), btn -> {
                     activeTab = 1;
                     rebuildWidgets();
-                }).dimensions(left + 142, top + 26, 128, 18).build());
+                }).dimensions(left + 122, top + 26, 100, 18).build());
+
+        addDrawableChild(ButtonWidget.builder(
+                Text.literal(activeTab == 2 ? "§e▶ Items" : "Items"), btn -> {
+                    activeTab = 2;
+                    rebuildWidgets();
+                }).dimensions(left + 226, top + 26, 96, 18).build());
 
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), btn -> close())
                 .dimensions(left + PANEL_W - 58, top + 26, 48, 18).build());
@@ -78,7 +92,7 @@ public class RngMenuScreen extends Screen {
                     rebuildWidgets();
                 }).dimensions(left + 10 + i * 94, top + 49, 90, 16).build());
             }
-        } else {
+        } else if (activeTab == 1) {
             // Left column: 8 progression pickaxes (leave 20px on left of each button for its 3D icon)
             for (int i = 0; i < recipes.size(); i++) {
                 final int idx = i;
@@ -110,6 +124,27 @@ public class RngMenuScreen extends Screen {
                         }
                         rebuildWidgets();
                     }).dimensions(left + 286, top + PANEL_H - 28, 96, 20).build());
+        } else if (activeTab == 2 && !itemRecipes.isEmpty()) {
+            // Left column: craftable utility items
+            for (int i = 0; i < itemRecipes.size(); i++) {
+                final int idx = i;
+                ModItems.CraftableItemRecipe recipe = itemRecipes.get(i);
+                String prefix = (idx == selectedItemIdx) ? "§e▶ " : "";
+                addDrawableChild(ButtonWidget.builder(Text.literal(prefix + recipe.displayName()), btn -> {
+                    selectedItemIdx = idx;
+                    rebuildWidgets();
+                }).dimensions(left + 30, top + 50 + i * 24, 124, 20).build());
+            }
+
+            ModItems.CraftableItemRecipe selected = itemRecipes.get(selectedItemIdx);
+            boolean canCraft = ClientOreCache.canCraftItem(selected);
+            craftButton = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(canCraft ? "§a✦ Craft Item" : "§7Missing Ores"), btn -> {
+                        if (ClientOreCache.canCraftItem(selected)) {
+                            ClientOreCache.sendCraftItemRequest(selected.id());
+                        }
+                    }).dimensions(left + 162, top + PANEL_H - 28, 220, 20).build());
+            craftButton.active = canCraft;
         }
     }
 
@@ -121,6 +156,11 @@ public class RngMenuScreen extends Screen {
             boolean canCraft = ClientOreCache.canCraft(selected);
             craftButton.active = canCraft;
             craftButton.setMessage(Text.literal(canCraft ? "§a✦ Craft Pickaxe" : "§7Missing Ores"));
+        } else if (activeTab == 2 && craftButton != null && !itemRecipes.isEmpty()) {
+            ModItems.CraftableItemRecipe selected = itemRecipes.get(selectedItemIdx);
+            boolean canCraft = ClientOreCache.canCraftItem(selected);
+            craftButton.active = canCraft;
+            craftButton.setMessage(Text.literal(canCraft ? "§a✦ Craft Item" : "§7Missing Ores"));
         }
     }
 
@@ -168,8 +208,10 @@ public class RngMenuScreen extends Screen {
 
         if (activeTab == 0) {
             renderOreEncyclopedia(context, left, top, mouseX, mouseY);
-        } else {
+        } else if (activeTab == 1) {
             renderPickaxeForge(context, left, top);
+        } else {
+            renderItemForge(context, left, top);
         }
 
         super.render(context, mouseX, mouseY, delta);
@@ -292,6 +334,63 @@ public class RngMenuScreen extends Screen {
 
         context.fill(boxX + 6, y, boxX + boxW - 6, y + 1, 0x44FFFFFF);
         y += 4;
+        context.drawTextWithShadow(textRenderer, "§7Required Ores:", x, y, 0xFFAAAAAA);
+        y += 11;
+
+        for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {
+            OreRegistry.OreDefinition def = OreRegistry.getById(ing.oreId());
+            String oreName = def != null ? def.displayName() : ing.oreId();
+            if (ing.variant() != OreVariant.NORMAL) {
+                oreName = (ing.variant() == OreVariant.IONIZED ? "⚡ " : "🌌 ") + oreName;
+            }
+            long owned = ClientOreCache.getCount(ing.oreId(), ing.variant());
+            boolean ok = owned >= ing.amount();
+            String status = (ok ? "§a✔ " : "§c✘ ") + oreName;
+            String progress = (ok ? "§a" : "§c") + NUM_FMT.format(owned) + " / " + NUM_FMT.format(ing.amount());
+
+            context.drawTextWithShadow(textRenderer, status, x, y, 0xFFFFFFFF);
+            context.drawTextWithShadow(textRenderer, progress,
+                    boxX + boxW - textRenderer.getWidth(progress) - 8, y, 0xFFFFFFFF);
+            y += 11;
+        }
+    }
+
+    private void renderItemForge(DrawContext context, int left, int top) {
+        if (itemRecipes.isEmpty()) return;
+
+        for (int i = 0; i < itemRecipes.size(); i++) {
+            ModItems.CraftableItemRecipe r = itemRecipes.get(i);
+            int iconY = top + 52 + i * 24;
+            if (i == selectedItemIdx) {
+                context.fill(left + 9, iconY - 1, left + 27, iconY + 17, 0x5555DDFF);
+            }
+            context.drawItem(new ItemStack(r.item()), left + 10, iconY);
+        }
+
+        ModItems.CraftableItemRecipe recipe = itemRecipes.get(selectedItemIdx);
+        int boxX = left + 162;
+        int boxY = top + 50;
+        int boxW = PANEL_W - 172;
+        int boxH = PANEL_H - 84;
+        context.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xAA07060F);
+        context.drawBorder(boxX, boxY, boxW, boxH, 0x664A3D70);
+
+        int x = boxX + 8;
+        int y = boxY + 6;
+        context.drawItem(new ItemStack(recipe.item()), x, y);
+        context.drawTextWithShadow(textRenderer, "§b§l" + recipe.displayName(), x + 20, y + 1, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer, "§7Craftable Utility Item", x + 20, y + 11, 0xFFAAAAAA);
+        y += 22;
+
+        // Wrap description cleanly across 2 lines if needed
+        for (var line : textRenderer.wrapLines(Text.literal("§f" + recipe.description()), boxW - 16)) {
+            context.drawTextWithShadow(textRenderer, line, x, y, 0xFFFFFFFF);
+            y += 10;
+        }
+        y += 4;
+
+        context.fill(boxX + 6, y, boxX + boxW - 6, y + 1, 0x44FFFFFF);
+        y += 5;
         context.drawTextWithShadow(textRenderer, "§7Required Ores:", x, y, 0xFFAAAAAA);
         y += 11;
 

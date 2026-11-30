@@ -25,6 +25,7 @@ public class ModNetworking {
     public static final Identifier SYNC_EVENT_PACKET = new Identifier(GregvregsRng.MOD_ID, "sync_event");
     public static final Identifier SPAWN_BANNER_PACKET = new Identifier(GregvregsRng.MOD_ID, "spawn_banner");
     public static final Identifier CRAFT_PICKAXE_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_pickaxe");
+    public static final Identifier CRAFT_ITEM_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_item");
 
     public static void registerServerEvents() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -36,6 +37,32 @@ public class ModNetworking {
             String pickaxeId = buf.readString(64);
             server.execute(() -> handleCraftPickaxe(server, player, pickaxeId));
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(CRAFT_ITEM_PACKET, (server, player, handler, buf, responseSender) -> {
+            String itemId = buf.readString(64);
+            server.execute(() -> handleCraftItem(server, player, itemId));
+        });
+    }
+
+    private static void handleCraftItem(MinecraftServer server, ServerPlayerEntity player, String itemId) {
+        ModItems.CraftableItemRecipe recipe = ModItems.getCraftableRecipe(itemId);
+        if (recipe == null) return;
+
+        OreInventoryState state = OreInventoryState.get(server);
+        if (!state.consumeIngredients(player.getUuid(), recipe.ingredients())) {
+            player.sendMessage(Text.literal("§cNot enough ores to craft " + recipe.displayName() + "!"), false);
+            return;
+        }
+
+        ItemStack crafted = new ItemStack(recipe.item(), recipe.outputCount());
+        if (!player.getInventory().insertStack(crafted)) {
+            player.dropItem(crafted, false);
+        }
+
+        player.sendMessage(Text.literal("§a✦ Crafted §b" + recipe.displayName() + "§a!"), true);
+        player.getWorld().playSound(null, player.getBlockPos(),
+                SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.PLAYERS, 0.85f, 1.25f);
+        syncPlayerOres(player);
     }
 
     private static void handleCraftPickaxe(MinecraftServer server, ServerPlayerEntity player, String pickaxeId) {

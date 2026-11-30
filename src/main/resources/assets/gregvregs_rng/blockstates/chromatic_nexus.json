@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/chromatic_nexus"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/chromatic_nexus"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/chromatic_nexus"
+                                          }
+                 }
+}

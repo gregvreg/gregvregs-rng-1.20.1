@@ -103,6 +103,12 @@ public class ClientOreCache {
         ClientPlayNetworking.send(ModNetworking.CRAFT_PICKAXE_PACKET, buf);
     }
 
+    public static void sendCraftItemRequest(String itemId) {
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeString(itemId);
+        ClientPlayNetworking.send(ModNetworking.CRAFT_ITEM_PACKET, buf);
+    }
+
     public static long getCount(String oreId, OreVariant variant) {
         return ores.getOrDefault(variant.storageKey(oreId), 0L);
     }
@@ -122,6 +128,15 @@ public class ClientOreCache {
     public static void setPinnedPickaxeId(String pickaxeId) { pinnedPickaxeId = pickaxeId; }
 
     public static boolean canCraft(ModPickaxes.PickaxeRecipe recipe) {
+        for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {
+            if (getCount(ing.oreId(), ing.variant()) < ing.amount()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean canCraftItem(ModItems.CraftableItemRecipe recipe) {
         for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {
             if (getCount(ing.oreId(), ing.variant()) < ing.amount()) {
                 return false;

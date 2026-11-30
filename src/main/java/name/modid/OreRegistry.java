@@ -81,6 +81,8 @@ public class OreRegistry {
         add(staging, "silent_apogee", "Silent Apogee", ModBlocks.SILENT_APOGEE, OreTier.ENIGMATIC, 1_450_000.0, 0xFFA0FFEB, MineLayer.MOON_STONE, null);
         add(staging, "moonfall_relic", "Moonfall Relic", ModBlocks.MOONFALL_RELIC, OreTier.UNFATHOMABLE, 3_200_000.0, 0xFF91D7FF, MineLayer.MOON_STONE,
                 "Silver dust suspends in mid-air as the pale moon fractures above the depths...");
+        add(staging, "celestial_pulsar", "Celestial Pulsar", ModBlocks.CELESTIAL_PULSAR, OreTier.OTHERWORLDLY, 7_500_000.0, 0xFF19A5FF, MineLayer.MOON_STONE,
+                "Twin pillars of azure plasma tear through the lunar crust as a distant pulsar awakens...");
 
         // === LAYER 2: MOON MANTLE (13 unique ores: Common -> Unfathomable) ===
         add(staging, "moon_quartz", "Moon Quartz", ModBlocks.MOON_QUARTZ, OreTier.COMMON, 18.0, 0xFFEBE1F5, MineLayer.MOON_MANTLE, null);
@@ -97,6 +99,8 @@ public class OreRegistry {
         add(staging, "indigo_paradox", "Indigo Paradox", ModBlocks.INDIGO_PARADOX, OreTier.ENIGMATIC, 1_550_000.0, 0xFF5F4BFF, MineLayer.MOON_MANTLE, null);
         add(staging, "tectonic_aegis", "Tectonic Aegis", ModBlocks.TECTONIC_AEGIS, OreTier.UNFATHOMABLE, 3_600_000.0, 0xFF55B9FF, MineLayer.MOON_MANTLE,
                 "The mantle groans with ancient weight as radiant veins split the stone...");
+        add(staging, "emerald_arcana", "Emerald Arcana", ModBlocks.EMERALD_ARCANA, OreTier.OTHERWORLDLY, 8_200_000.0, 0xFF28FF6B, MineLayer.MOON_MANTLE,
+                "Ancient emerald seals unfurl in the dark, locking time itself around the mantle...");
 
         // === LAYER 3: MOON CORE (12 unique ores: Uncommon -> Unfathomable) ===
         add(staging, "magma_crystal", "Magma Crystal", ModBlocks.MAGMA_CRYSTAL, OreTier.UNCOMMON, 80.0, 0xFFFF5F28, MineLayer.MOON_CORE, null);
@@ -112,6 +116,8 @@ public class OreRegistry {
         add(staging, "crimson_quasar", "Crimson Quasar", ModBlocks.CRIMSON_QUASAR, OreTier.ENIGMATIC, 1_600_000.0, 0xFFFF2D5F, MineLayer.MOON_CORE, null);
         add(staging, "helios_collapse", "Helios Collapse", ModBlocks.HELIOS_COLLAPSE, OreTier.UNFATHOMABLE, 3_800_000.0, 0xFFFF8719, MineLayer.MOON_CORE,
                 "A blinding furnace ignites beneath your feet as the core threatens to implode...");
+        add(staging, "astral_galaxy", "Astral Galaxy", ModBlocks.ASTRAL_GALAXY, OreTier.OTHERWORLDLY, 9_000_000.0, 0xFF4BFFEB, MineLayer.MOON_CORE,
+                "A miniature galaxy ignites within the core, bending the light of a thousand stars...");
 
         // === LAYER 4: ROCC (12 unique ores: Rare -> Zenith) ===
         add(staging, "dark_rocc_gem", "Dark Rocc Gem", ModBlocks.DARK_ROCC_GEM, OreTier.RARE, 240.0, 0xFF734BB9, MineLayer.ROCC, null);
@@ -126,14 +132,19 @@ public class OreRegistry {
         add(staging, "void_sovereign", "Void Sovereign", ModBlocks.VOID_SOVEREIGN, OreTier.ENIGMATIC, 1_750_000.0, 0xFF7D2DFF, MineLayer.ROCC, null);
         add(staging, "event_horizon", "Event Horizon", ModBlocks.EVENT_HORIZON, OreTier.UNFATHOMABLE, 4_000_000.0, 0xFFFF2D73, MineLayer.ROCC,
                 "Gravity folds inward as all surrounding light is devoured by the abyss...");
+        add(staging, "chaotic_anomaly", "Chaotic Anomaly", ModBlocks.CHAOTIC_ANOMALY, OreTier.OTHERWORLDLY, 9_800_000.0, 0xFFDD2BFF, MineLayer.ROCC,
+                "Reality fractures into impossible geometry as a chaotic anomaly bleeds into the abyss...");
         add(staging, "zenith_core", "Zenith Core", ModBlocks.ZENITH_CORE, OreTier.ZENITH, 12_000_000.0, 0xFF41FFD7, MineLayer.ROCC,
                 "The fabric of the cosmos shatters in a blinding crescendo of eternal radiance...");
 
-        // === CAVE EXCLUSIVES (8) ===
+        // === CAVE EXCLUSIVES (11) ===
         staging.add(new OreDefinition("frostbite", "Frostbite", ModBlocks.FROSTBITE, OreTier.UNCOMMON, 180.0, 0xFF37B9FF,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null));
         staging.add(new OreDefinition("glacier_heart", "Glacier Heart", ModBlocks.GLACIER_HEART, OreTier.MYTHIC, 9_500.0, 0xFF19F5FF,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null));
+        staging.add(new OreDefinition("cryo_monarch", "Cryo Monarch", ModBlocks.CRYO_MONARCH, OreTier.UNFATHOMABLE, 650_000.0, 0xFF7CE8FF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false,
+                "Absolute zero sweeps through the cavern as an eternal glacier crown crystallizes..."));
         staging.add(new OreDefinition("geode_crystal", "Geode Crystal", ModBlocks.GEODE_CRYSTAL, OreTier.RARE, 420.0, 0xFFB95FFF,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE, CaveType.PRISMATIC), false, null));
         staging.add(new OreDefinition("amethyst_core", "Amethyst Core", ModBlocks.AMETHYST_CORE, OreTier.SURREAL, 3_200.0, 0xFFEB69FF,
@@ -142,10 +153,16 @@ public class OreRegistry {
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null));
         staging.add(new OreDefinition("prismara", "Prismara", ModBlocks.PRISMARA, OreTier.EXOTIC, 24_000.0, 0xFF64FFDC,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null));
+        staging.add(new OreDefinition("chromatic_nexus", "Chromatic Nexus", ModBlocks.CHROMATIC_NEXUS, OreTier.OTHERWORLDLY, 1_400_000.0, 0xFFFF66FF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false,
+                "Every wavelength of the spectrum converges into a blinding prismatic singularity..."));
         staging.add(new OreDefinition("gilded_relic", "Gilded Relic", ModBlocks.GILDED_RELIC, OreTier.EXOTIC, 14_000.0, 0xFFFFCC33,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null));
         staging.add(new OreDefinition("aurelia", "Aurelia", ModBlocks.AURELIA, OreTier.TRANSCENDENT, 85_000.0, 0xFFFFEB5F,
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null));
+        staging.add(new OreDefinition("sovereign_aurora", "Sovereign Aurora", ModBlocks.SOVEREIGN_AURORA, OreTier.OTHERWORLDLY, 1_800_000.0, 0xFFFFE047,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false,
+                "Blinding golden wings unfurl across the gilded vault as an ancient sovereign descends..."));
 
         // Sort rollable ores rarest -> most common for Encyclopedia & HUD ordering
         staging.sort(Comparator.comparingDouble(OreDefinition::baseRarity).reversed());

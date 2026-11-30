@@ -69,6 +69,13 @@
     "gregvregs_rng:chroma_shard",
     "gregvregs_rng:prismara",
     "gregvregs_rng:gilded_relic",
-    "gregvregs_rng:aurelia"
+    "gregvregs_rng:aurelia",
+    "gregvregs_rng:celestial_pulsar",
+    "gregvregs_rng:emerald_arcana",
+    "gregvregs_rng:astral_galaxy",
+    "gregvregs_rng:chaotic_anomaly",
+    "gregvregs_rng:cryo_monarch",
+    "gregvregs_rng:chromatic_nexus",
+    "gregvregs_rng:sovereign_aurora"
   ]
 }
