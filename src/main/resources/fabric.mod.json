@@ -4,7 +4,7 @@
 	"version": "${version}",
 	"name": "Gregvregs RNG",
 	"description": "A RNG mining mod inspired by Rex Reincarnated.",
-	"authors": ["toi"],
+	"authors": ["gregvreg"],
 	"environment": "*",
 	"entrypoints": {
 		"main": ["name.modid.GregvregsRng"],

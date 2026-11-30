@@ -35,7 +35,7 @@ public class ItemTeleport extends Item {
 
         if (lunaWorld == null) {
             player.sendMessage(
-                    Text.literal("§cErreur : Luna Refuge introuvable !"),
+                    Text.literal("§cError: Luna Refuge dimension not found!"),
                     false
             );
             return TypedActionResult.fail(user.getStackInHand(hand));
@@ -49,14 +49,14 @@ public class ItemTeleport extends Item {
                     spawn.getX() + 0.5, spawn.getY() + 1.0, spawn.getZ() + 0.5,
                     player.getYaw(), player.getPitch()
             );
-            player.sendMessage(Text.literal("§bRetour dans l'Overworld..."), false);
+            player.sendMessage(Text.literal("§bReturned to the Overworld."), false);
         } else {
             player.teleport(
                     lunaWorld,
                     0.5, 66.0, 0.5,
                     player.getYaw(), player.getPitch()
             );
-            player.sendMessage(Text.literal("§5Bienvenue dans Luna Refuge !"), false);
+            player.sendMessage(Text.literal("§5Welcome to Luna Refuge! Press [G] for Ores & Forge."), false);
         }
 
         return TypedActionResult.success(user.getStackInHand(hand));

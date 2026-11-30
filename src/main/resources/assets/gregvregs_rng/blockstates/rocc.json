@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/rocc"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/rocc"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/rocc"
+    }
+  }
+}

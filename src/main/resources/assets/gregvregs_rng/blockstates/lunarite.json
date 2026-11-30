@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/lunarite"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/lunarite"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/lunarite"
+    }
+  }
+}

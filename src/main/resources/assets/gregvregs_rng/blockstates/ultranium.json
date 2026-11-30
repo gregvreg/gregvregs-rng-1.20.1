@@ -1,5 +1,13 @@
 {
   "variants": {
-    "": { "model": "gregvregs_rng:block/ultranium" }
+    "variant=normal": {
+      "model": "gregvregs_rng:block/ultranium"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/ultranium"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/ultranium"
+    }
   }
 }

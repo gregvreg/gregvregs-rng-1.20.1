@@ -3,23 +3,59 @@ package name.modid;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 import java.util.Map;
 
 /**
- * Handles server-to-client synchronization of per-player virtual ore inventory.
+ * Handles server-to-client synchronization (ores, active server event, mine capacity)
+ * and client-to-server pickaxe crafting requests.
  */
 public class ModNetworking {
 
     public static final Identifier SYNC_ORES_PACKET = new Identifier(GregvregsRng.MOD_ID, "sync_ores");
+    public static final Identifier SYNC_EVENT_PACKET = new Identifier(GregvregsRng.MOD_ID, "sync_event");
+    public static final Identifier CRAFT_PICKAXE_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_pickaxe");
 
     public static void registerServerEvents() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             syncPlayerOres(handler.getPlayer());
+            syncEventToPlayer(server, handler.getPlayer());
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(CRAFT_PICKAXE_PACKET, (server, player, handler, buf, responseSender) -> {
+            String pickaxeId = buf.readString(64);
+            server.execute(() -> handleCraftPickaxe(server, player, pickaxeId));
+        });
+    }
+
+    private static void handleCraftPickaxe(MinecraftServer server, ServerPlayerEntity player, String pickaxeId) {
+        ModPickaxes.PickaxeRecipe recipe = ModPickaxes.getRecipe(pickaxeId);
+        if (recipe == null) return;
+
+        OreInventoryState state = OreInventoryState.get(server);
+        if (!state.consumeIngredients(player.getUuid(), recipe.ingredients())) {
+            player.sendMessage(Text.literal("§cNot enough ores to craft " + recipe.displayName() + "!"), false);
+            return;
+        }
+
+        ItemStack crafted = new ItemStack(recipe.pickaxe());
+        if (!player.getInventory().insertStack(crafted)) {
+            player.dropItem(crafted, false);
+        }
+
+        player.sendMessage(Text.literal("§a✦ Crafted §e" + recipe.displayName() + "§a!"), false);
+        player.getWorld().playSound(null, player.getBlockPos(),
+                SoundEvents.BLOCK_ANVIL_USE, SoundCategory.PLAYERS, 0.8f, 1.25f);
+        syncPlayerOres(player);
     }
 
     public static void syncPlayerOres(ServerPlayerEntity player) {
@@ -36,5 +72,26 @@ public class ModNetworking {
             buf.writeVarLong(entry.getValue());
         }
         ServerPlayNetworking.send(player, SYNC_ORES_PACKET, buf);
+        syncEventToPlayer(player.getServer(), player);
+    }
+
+    public static void syncEventToAll(MinecraftServer server) {
+        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            syncEventToPlayer(server, player);
+        }
+    }
+
+    public static void syncEventToPlayer(MinecraftServer server, ServerPlayerEntity player) {
+        float mineRatio = 0.0f;
+        ServerWorld lunaWorld = server.getWorld(ItemTeleport.LUNA_REFUGE_KEY);
+        if (lunaWorld != null) {
+            mineRatio = LunaSpawnGenerator.getState(lunaWorld).getCapacityRatio();
+        }
+
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeString(ServerEventManager.getActiveEvent().getId());
+        buf.writeVarInt(ServerEventManager.getRemainingSeconds());
+        buf.writeFloat(mineRatio);
+        ServerPlayNetworking.send(player, SYNC_EVENT_PACKET, buf);
     }
 }

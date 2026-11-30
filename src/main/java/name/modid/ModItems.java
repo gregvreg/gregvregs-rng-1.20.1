@@ -29,16 +29,18 @@ public class ModItems {
 
     public static void registerItemGroup() {
         ItemGroup group = FabricItemGroup.builder()
-                .icon(() -> new ItemStack(ModPickaxes.NILAXE))
+                .icon(() -> new ItemStack(ModPickaxes.SINGULARITY_BREAKER))
                 .displayName(Text.translatable("itemGroup.gregvregs_rng.main"))
                 .entries((displayContext, entries) -> {
+                    entries.add(TELEPORT_ITEM);
                     entries.add(ModPickaxes.DEFAULT_PICKAXE);
                     entries.add(ModPickaxes.NOSTALGIC_AXE);
                     entries.add(ModPickaxes.NILAXE);
-                    entries.add(TELEPORT_ITEM);
-                    entries.add(ModBlocks.MOON_STONE);
-                    entries.add(ModBlocks.GARNET);
-                    entries.add(ModBlocks.ULTRANIUM);
+                    entries.add(ModPickaxes.CELESTIAL_STRIKER);
+                    entries.add(ModPickaxes.SINGULARITY_BREAKER);
+                    for (OreRegistry.OreDefinition ore : OreRegistry.getAll()) {
+                        entries.add(ore.block());
+                    }
                 })
                 .build();
 

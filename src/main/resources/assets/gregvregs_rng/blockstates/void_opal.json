@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/void_opal"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/void_opal"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/void_opal"
+    }
+  }
+}

@@ -8,12 +8,14 @@ import net.minecraft.world.PersistentState;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * Persistent per-player virtual ore inventory stored in the server's Overworld PersistentStateManager.
- * Uses long counters (no 64-stack limit) and persists cleanly across world reloads and multiplayer sessions.
+ * Persistent per-player virtual ore inventory stored in the Overworld's PersistentStateManager.
+ * Supports Normal, Ionized ("id#ionized"), and Spectral ("id#spectral") long counters
+ * as well as server-authoritative crafting consumption.
  */
 public class OreInventoryState extends PersistentState {
 
@@ -31,17 +33,45 @@ public class OreInventoryState extends PersistentState {
         );
     }
 
-    public void addOre(UUID playerId, String oreId, long amount) {
+    public void addOre(UUID playerId, String oreId, OreVariant variant, long amount) {
         if (amount <= 0) return;
+        String key = variant.storageKey(oreId);
         Map<String, Long> ores = playerOres.computeIfAbsent(playerId, k -> new LinkedHashMap<>());
-        ores.merge(oreId, amount, Long::sum);
+        ores.merge(key, amount, Long::sum);
         blocksMined.merge(playerId, amount, Long::sum);
         markDirty();
     }
 
-    public long getOreCount(UUID playerId, String oreId) {
+    public long getOreCount(UUID playerId, String oreId, OreVariant variant) {
         Map<String, Long> ores = playerOres.get(playerId);
-        return ores == null ? 0L : ores.getOrDefault(oreId, 0L);
+        return ores == null ? 0L : ores.getOrDefault(variant.storageKey(oreId), 0L);
+    }
+
+    public boolean hasIngredients(UUID playerId, List<ModPickaxes.RecipeIngredient> ingredients) {
+        for (ModPickaxes.RecipeIngredient ing : ingredients) {
+            if (getOreCount(playerId, ing.oreId(), ing.variant()) < ing.amount()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean consumeIngredients(UUID playerId, List<ModPickaxes.RecipeIngredient> ingredients) {
+        if (!hasIngredients(playerId, ingredients)) return false;
+        Map<String, Long> ores = playerOres.get(playerId);
+        if (ores == null) return false;
+
+        for (ModPickaxes.RecipeIngredient ing : ingredients) {
+            String key = ing.storageKey();
+            long remaining = ores.getOrDefault(key, 0L) - ing.amount();
+            if (remaining <= 0) {
+                ores.remove(key);
+            } else {
+                ores.put(key, remaining);
+            }
+        }
+        markDirty();
+        return true;
     }
 
     public Map<String, Long> getPlayerOres(UUID playerId) {
@@ -83,8 +113,8 @@ public class OreInventoryState extends PersistentState {
 
                 NbtCompound oresTag = playerTag.getCompound("ores");
                 Map<String, Long> ores = new LinkedHashMap<>();
-                for (String oreId : oresTag.getKeys()) {
-                    ores.put(oreId, oresTag.getLong(oreId));
+                for (String oreKey : oresTag.getKeys()) {
+                    ores.put(oreKey, oresTag.getLong(oreKey));
                 }
                 state.playerOres.put(uuid, ores);
             } catch (IllegalArgumentException ignored) {

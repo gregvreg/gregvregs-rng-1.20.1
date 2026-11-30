@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/moon_quartz"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/moon_quartz"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/moon_quartz"
+    }
+  }
+}

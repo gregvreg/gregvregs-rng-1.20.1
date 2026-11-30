@@ -1,5 +1,13 @@
 {
   "variants": {
-    "": { "model": "gregvregs_rng:block/moon_stone" }
+    "variant=normal": {
+      "model": "gregvregs_rng:block/moon_stone"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/moon_stone"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/moon_stone"
+    }
   }
 }

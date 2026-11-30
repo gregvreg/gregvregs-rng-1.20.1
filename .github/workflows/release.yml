@@ -23,7 +23,11 @@ jobs:
       - name: Build mod
         run: |
           chmod +x ./gradlew
-          ./gradlew build --no-daemon
+          for i in 1 2 3; do
+            ./gradlew build --no-daemon && break
+            echo "Gradle build failed (attempt $i), retrying in 15s..."
+            sleep 15
+          done
 
       - name: Upload mod JAR to Release
         env:

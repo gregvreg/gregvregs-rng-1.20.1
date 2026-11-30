@@ -3,7 +3,23 @@
   "values": [
     "gregvregs_rng:unrevealed_rock",
     "gregvregs_rng:moon_stone",
+    "gregvregs_rng:moon_mantle",
+    "gregvregs_rng:moon_core",
+    "gregvregs_rng:rocc",
     "gregvregs_rng:garnet",
-    "gregvregs_rng:ultranium"
+    "gregvregs_rng:ultranium",
+    "gregvregs_rng:lunarite",
+    "gregvregs_rng:selenite",
+    "gregvregs_rng:moon_quartz",
+    "gregvregs_rng:celestium",
+    "gregvregs_rng:eclipse_shard",
+    "gregvregs_rng:aetherium",
+    "gregvregs_rng:nebulite",
+    "gregvregs_rng:void_opal",
+    "gregvregs_rng:astral_prism",
+    "gregvregs_rng:lunaris",
+    "gregvregs_rng:singularity",
+    "gregvregs_rng:geode_crystal",
+    "gregvregs_rng:gilded_relic"
   ]
 }

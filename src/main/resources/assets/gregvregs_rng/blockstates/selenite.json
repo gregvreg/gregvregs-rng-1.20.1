@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/selenite"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/selenite"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/selenite"
+    }
+  }
+}

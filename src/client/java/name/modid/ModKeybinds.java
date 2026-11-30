@@ -16,9 +16,21 @@ public class ModKeybinds {
                 "Gregvregs RNG"
         ));
 
+        KeyBinding openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gregvregs_rng.open_menu",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_G,
+                "Gregvregs RNG"
+        ));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleHud.wasPressed()) {
                 HudOverlay.visible = !HudOverlay.visible;
+            }
+            while (openMenu.wasPressed()) {
+                if (client.player != null && client.currentScreen == null) {
+                    client.setScreen(new RngMenuScreen());
+                }
             }
         });
     }
