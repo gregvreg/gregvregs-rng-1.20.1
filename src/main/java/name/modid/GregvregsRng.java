@@ -11,10 +11,13 @@ public class GregvregsRng implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.registerBlocks();
+		OreRegistry.registerOres();
 		ModItems.registerItems();
+		ModPickaxes.registerPickaxes();
+		ModItems.registerItemGroup();
+		ModNetworking.registerServerEvents();
 		RngMiningListener.register();
 		LunaSpawnGenerator.register();
-		ModPickaxes.registerPickaxes();
 		LOGGER.info("GregvregsRng mod loaded !");
 	}
 }

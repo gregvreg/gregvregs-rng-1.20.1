@@ -1,25 +1,51 @@
 package name.modid;
 
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public class ModItems {
 
     public static final Item TEXT_ITEM = new Item(new Item.Settings());
-    public static final Item TELEPORT_ITEM = new ItemTeleport(new Item.Settings());
+    public static final Item TELEPORT_ITEM = new ItemTeleport(new Item.Settings().maxCount(1));
 
     public static void registerItems() {
         Registry.register(
                 Registries.ITEM,
-                new Identifier("gregvregs_rng", "text_item"),
+                new Identifier(GregvregsRng.MOD_ID, "text_item"),
                 TEXT_ITEM
         );
         Registry.register(
                 Registries.ITEM,
-                new Identifier("gregvregs_rng", "teleport_item"),
+                new Identifier(GregvregsRng.MOD_ID, "teleport_item"),
                 TELEPORT_ITEM
+        );
+    }
+
+    public static void registerItemGroup() {
+        ItemGroup group = FabricItemGroup.builder()
+                .icon(() -> new ItemStack(ModPickaxes.NILAXE))
+                .displayName(Text.translatable("itemGroup.gregvregs_rng.main"))
+                .entries((displayContext, entries) -> {
+                    entries.add(ModPickaxes.DEFAULT_PICKAXE);
+                    entries.add(ModPickaxes.NOSTALGIC_AXE);
+                    entries.add(ModPickaxes.NILAXE);
+                    entries.add(TELEPORT_ITEM);
+                    entries.add(ModBlocks.MOON_STONE);
+                    entries.add(ModBlocks.GARNET);
+                    entries.add(ModBlocks.ULTRANIUM);
+                })
+                .build();
+
+        Registry.register(
+                Registries.ITEM_GROUP,
+                new Identifier(GregvregsRng.MOD_ID, "main"),
+                group
         );
     }
 }

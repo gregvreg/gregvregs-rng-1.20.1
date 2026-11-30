@@ -3,7 +3,9 @@ package name.modid;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -11,20 +13,31 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.random.Random;
 
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Random;
+import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
+/**
+ * Handles REx-style On-Exposure mining, batch AoE pickaxe procs, Protected Ores,
+ * and persistent virtual ore crediting.
+ */
 public class RngMiningListener {
 
+    public static final int SURFACE_Y = 62;
+    private static final int MIN_MINE_Y = -63;
     private static final Direction[] DIRECTIONS = Direction.values();
-    private static final Random RANDOM = new Random();
-    public static final Set<BlockPos> EXCAVATED = new HashSet<>();
+
+    private static final int[][] EIGHT_DIRECTIONS = {
+            {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1},
+            {1, 0, 1}, {1, 0, -1}, {-1, 0, 1}, {-1, 0, -1}
+    };
 
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, entity) -> {
-
             if (world.isClient()) return;
             if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) return;
 
@@ -34,207 +47,172 @@ public class RngMiningListener {
             ItemStack tool = serverPlayer.getMainHandStack();
             if (!(tool.getItem() instanceof LunaPickaxe pickaxe)) return;
 
-            if (state.isOf(ModBlocks.MOON_STONE)) {
-                ModStats.increment("moon_stone");
-            } else if (state.isOf(ModBlocks.GARNET)) {
-                ModStats.increment("garnet");
-            } else if (state.isOf(ModBlocks.ULTRANIUM)) {
-                ModStats.increment("ultranium");
-            } else {
-                return;
-            }
+            Block brokenBlock = state.getBlock();
+            boolean wasUnrevealed = state.isOf(ModBlocks.UNREVEALED_ROCK);
+            OreRegistry.OreDefinition brokenOre = wasUnrevealed ? null : OreRegistry.getByBlock(brokenBlock);
+            if (!wasUnrevealed && brokenOre == null) return;
 
-            EXCAVATED.add(pos.toImmutable());
-
+            Random random = serverWorld.getRandom();
             float luckMultiplier = pickaxe.luckMultiplier;
+            OreInventoryState inventory = OreInventoryState.get(serverWorld.getServer());
+            UUID playerId = serverPlayer.getUuid();
 
-            // Explosion proc
-            if (pickaxe.explosionType > 0 && RANDOM.nextFloat() < pickaxe.procRate) {
-                if (pickaxe.explosionType == 1) {
-                    explodeCube(serverWorld, serverPlayer, pos, luckMultiplier);
-                } else if (pickaxe.explosionType == 2) {
-                    explodeBalls(serverWorld, serverPlayer, pos, luckMultiplier);
+            if (wasUnrevealed) {
+                brokenOre = OreRegistry.rollLayerOre(random, luckMultiplier);
+            }
+            inventory.addOre(playerId, brokenOre.id(), 1);
+
+            Set<BlockPos> minedPositions = new HashSet<>();
+            minedPositions.add(pos.toImmutable());
+
+            // Pickaxe AoE passive proc
+            if (pickaxe.explosionType > 0 && random.nextFloat() < pickaxe.procRate) {
+                List<BlockPos> targets = collectAoETargets(pickaxe.explosionType, pos);
+                if (!targets.isEmpty()) {
+                    executeBatchAoE(serverWorld, serverPlayer, inventory, targets, pos, luckMultiplier, minedPositions);
                 }
             }
 
-            // Régénération RNG autour du bloc miné par le joueur
-            for (Direction dir : DIRECTIONS) {
-                BlockPos neighbor = pos.offset(dir);
-                BlockState current = serverWorld.getBlockState(neighbor);
-
-                if (neighbor.getY() >= 62) continue;
-                if (EXCAVATED.contains(neighbor)) continue;
-                if (!current.isAir()) continue;
-
-                Block newBlock = rollRng(serverPlayer, luckMultiplier);
-                serverWorld.setBlockState(neighbor, newBlock.getDefaultState());
-            }
-        });
-    }
-
-    // Nostalgic Axe — mine tout le cube 3x3x3 d'abord, puis génère le RNG
-    private static void explodeCube(ServerWorld world, ServerPlayerEntity player,
-                                    BlockPos center, float luckMultiplier) {
-        // Étape 1 — miner tous les blocs
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    BlockPos target = center.add(x, y, z);
-                    if (target.equals(center)) continue;
-                    if (target.getY() > 62) continue;
-
-                    BlockState state = world.getBlockState(target);
-                    if (!state.isOf(ModBlocks.MOON_STONE)
-                            && !state.isOf(ModBlocks.GARNET)
-                            && !state.isOf(ModBlocks.ULTRANIUM)) continue;
-
-                    BlockPos feet = player.getBlockPos();
-                    if (target.equals(feet) || target.equals(feet.up())) continue;
-
-                    if (state.isOf(ModBlocks.MOON_STONE)) ModStats.increment("moon_stone");
-                    else if (state.isOf(ModBlocks.GARNET)) ModStats.increment("garnet");
-                    else if (state.isOf(ModBlocks.ULTRANIUM)) ModStats.increment("ultranium");
-
-                    world.breakBlock(target, true, player);
-                    EXCAVATED.add(target.toImmutable());
-                }
-            }
-        }
-
-        // Étape 2 — générer RNG autour de chaque bloc miné
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    BlockPos mined = center.add(x, y, z);
-                    if (!EXCAVATED.contains(mined.toImmutable())) continue;
-
-                    for (Direction dir : Direction.values()) {
-                        BlockPos neighbor = mined.offset(dir);
-                        BlockState current = world.getBlockState(neighbor);
-
-                        if (neighbor.getY() >= 62) continue;
-                        if (EXCAVATED.contains(neighbor)) continue;
-                        if (!current.isAir()) continue;
-
-                        world.setBlockState(neighbor, rollRng(player, luckMultiplier).getDefaultState());
+            // On-Exposure: collect unique unrevealed neighbors around all mined blocks
+            Set<BlockPos> toReveal = new HashSet<>();
+            for (BlockPos mined : minedPositions) {
+                for (Direction dir : DIRECTIONS) {
+                    BlockPos neighbor = mined.offset(dir);
+                    if (neighbor.getY() > SURFACE_Y || neighbor.getY() < MIN_MINE_Y) continue;
+                    if (serverWorld.getBlockState(neighbor).isOf(ModBlocks.UNREVEALED_ROCK)) {
+                        toReveal.add(neighbor.toImmutable());
                     }
                 }
             }
-        }
+
+            // Reveal each exposed unrevealed_rock block using the player's Layer Luck
+            for (BlockPos revealPos : toReveal) {
+                OreRegistry.OreDefinition rolled = OreRegistry.rollLayerOre(random, luckMultiplier);
+                serverWorld.setBlockState(revealPos, rolled.block().getDefaultState(), Block.NOTIFY_LISTENERS);
+                if (rolled.isProtected()) {
+                    announceProtectedOre(serverWorld, serverPlayer, rolled, revealPos);
+                }
+            }
+
+            // Sync updated virtual ore inventory once per break event
+            ModNetworking.syncPlayerOres(serverPlayer);
+        });
     }
 
-    // Nilaxe — 8 boules horizontales, mine tout d'abord puis génère RNG
-    private static void explodeBalls(ServerWorld world, ServerPlayerEntity player,
-                                     BlockPos center, float luckMultiplier) {
-        int[][] directions = {
-                {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1},
-                {1, 0, 1}, {1, 0, -1}, {-1, 0, 1}, {-1, 0, -1}
-        };
-
-        // Étape 1 — miner tous les blocs sur les 8 chemins
-        for (int[] dir : directions) {
-            for (int dist = 1; dist <= 5; dist++) {
-                BlockPos target = new BlockPos(
-                        center.getX() + dir[0] * dist,
-                        center.getY(),
-                        center.getZ() + dir[2] * dist
-                );
-                if (target.getY() >= 62) continue;
-
-                BlockState state = world.getBlockState(target);
-                if (!state.isOf(ModBlocks.MOON_STONE)
-                        && !state.isOf(ModBlocks.GARNET)
-                        && !state.isOf(ModBlocks.ULTRANIUM)) continue;
-
-                BlockPos feet = player.getBlockPos();
-                if (target.equals(feet) || target.equals(feet.up())) continue;
-
-                if (state.isOf(ModBlocks.MOON_STONE)) ModStats.increment("moon_stone");
-                else if (state.isOf(ModBlocks.GARNET)) ModStats.increment("garnet");
-                else if (state.isOf(ModBlocks.ULTRANIUM)) ModStats.increment("ultranium");
-
-                world.breakBlock(target, true, player);
-                EXCAVATED.add(target.toImmutable());
+    private static List<BlockPos> collectAoETargets(int explosionType, BlockPos center) {
+        List<BlockPos> targets = new ArrayList<>();
+        if (explosionType == 1) {
+            // Nostalgic Axe: 3x3x3 cube
+            for (int x = -1; x <= 1; x++) {
+                for (int y = -1; y <= 1; y++) {
+                    for (int z = -1; z <= 1; z++) {
+                        if (x == 0 && y == 0 && z == 0) continue;
+                        targets.add(center.add(x, y, z));
+                    }
+                }
             }
-        }
-
-        // Étape 2 — générer RNG autour de chaque bloc miné
-        for (int[] dir : directions) {
-            for (int dist = 1; dist <= 5; dist++) {
-                BlockPos mined = new BlockPos(
-                        center.getX() + dir[0] * dist,
-                        center.getY(),
-                        center.getZ() + dir[2] * dist
-                );
-                if (!EXCAVATED.contains(mined.toImmutable())) continue;
-
-                for (Direction d : Direction.values()) {
-                    BlockPos neighbor = mined.offset(d);
-                    BlockState current = world.getBlockState(neighbor);
-
-                    if (neighbor.getY() >= 62) continue;
-                    if (EXCAVATED.contains(neighbor)) continue;
-                    if (!current.isAir()) continue;
-
-                    world.setBlockState(neighbor, rollRng(player, luckMultiplier).getDefaultState());
+        } else if (explosionType == 2) {
+            // Nilaxe: 8 horizontal energy rays of length 5
+            for (int[] dir : EIGHT_DIRECTIONS) {
+                for (int dist = 1; dist <= 5; dist++) {
+                    targets.add(new BlockPos(
+                            center.getX() + dir[0] * dist,
+                            center.getY(),
+                            center.getZ() + dir[2] * dist
+                    ));
                 }
             }
         }
+        return targets;
     }
 
-    private static boolean mineBlock(ServerWorld world, ServerPlayerEntity player,
-                                     BlockPos pos, float luckMultiplier) {
-        BlockState state = world.getBlockState(pos);
-        if (!state.isOf(ModBlocks.MOON_STONE)
-                && !state.isOf(ModBlocks.GARNET)
-                && !state.isOf(ModBlocks.ULTRANIUM)) return false;
-
+    private static void executeBatchAoE(
+            ServerWorld world,
+            ServerPlayerEntity player,
+            OreInventoryState inventory,
+            List<BlockPos> targets,
+            BlockPos center,
+            float luckMultiplier,
+            Set<BlockPos> minedPositions
+    ) {
+        Random random = world.getRandom();
+        UUID playerId = player.getUuid();
         BlockPos feet = player.getBlockPos();
-        if (pos.equals(feet) || pos.equals(feet.up())) return false;
+        BlockPos head = feet.up();
+        int brokenCount = 0;
 
-        if (state.isOf(ModBlocks.MOON_STONE)) ModStats.increment("moon_stone");
-        else if (state.isOf(ModBlocks.GARNET)) ModStats.increment("garnet");
-        else if (state.isOf(ModBlocks.ULTRANIUM)) ModStats.increment("ultranium");
+        for (BlockPos target : targets) {
+            if (target.getY() > SURFACE_Y || target.getY() < MIN_MINE_Y) continue;
+            if (target.equals(feet) || target.equals(head)) continue;
 
-        world.breakBlock(pos, true, player);
-        EXCAVATED.add(pos.toImmutable());
+            BlockState state = world.getBlockState(target);
+            if (state.isAir()) continue;
 
-        for (Direction dir : Direction.values()) {
-            BlockPos neighbor = pos.offset(dir);
-            BlockState current = world.getBlockState(neighbor);
-
-            if (neighbor.getY() >= 62) continue;
-            if (EXCAVATED.contains(neighbor)) continue;
-            if (!current.isAir()) continue;
-
-            world.setBlockState(neighbor, rollRng(player, luckMultiplier).getDefaultState());
+            if (state.isOf(ModBlocks.UNREVEALED_ROCK)) {
+                OreRegistry.OreDefinition rolled = OreRegistry.rollLayerOre(random, luckMultiplier);
+                if (rolled.isProtected()) {
+                    // Protected ore: reveal it instead of destroying it in the blast
+                    world.setBlockState(target, rolled.block().getDefaultState(), Block.NOTIFY_LISTENERS);
+                    announceProtectedOre(world, player, rolled, target);
+                    continue;
+                }
+                world.setBlockState(target, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+                inventory.addOre(playerId, rolled.id(), 1);
+                minedPositions.add(target.toImmutable());
+                brokenCount++;
+            } else {
+                OreRegistry.OreDefinition ore = OreRegistry.getByBlock(state.getBlock());
+                if (ore == null) continue;
+                if (ore.isProtected()) {
+                    // Never destroy already-exposed protected ores with AoE
+                    continue;
+                }
+                world.setBlockState(target, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+                inventory.addOre(playerId, ore.id(), 1);
+                minedPositions.add(target.toImmutable());
+                brokenCount++;
+            }
         }
 
-        return true;
+        if (brokenCount > 0) {
+            world.playSound(
+                    null,
+                    center,
+                    SoundEvents.ENTITY_GENERIC_EXPLODE,
+                    SoundCategory.PLAYERS,
+                    0.5f,
+                    1.3f
+            );
+            world.spawnParticles(
+                    ParticleTypes.EXPLOSION,
+                    center.getX() + 0.5,
+                    center.getY() + 0.5,
+                    center.getZ() + 0.5,
+                    3, 0.4, 0.4, 0.4, 0.0
+            );
+        }
     }
 
-    private static Block rollRng(ServerPlayerEntity player, float luckMultiplier) {
-        float rareChance = luckMultiplier / 50.0f;
-        if (RANDOM.nextFloat() < rareChance) {
-            player.sendMessage(
-                    Text.literal("§d✦ §5ULTRANIUM §d✦ §fTu as trouvé de l'§5Ultranium§f !"),
-                    false
-            );
-            player.getWorld().playSound(
-                    null,
-                    player.getBlockPos(),
-                    SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP,
-                    SoundCategory.PLAYERS,
-                    1.0f, 0.5f
-            );
-            return ModBlocks.ULTRANIUM;
-        }
-
-        float commonChance = luckMultiplier / 3.0f;
-        if (RANDOM.nextFloat() < commonChance) {
-            return ModBlocks.GARNET;
-        }
-
-        return ModBlocks.MOON_STONE;
+    private static void announceProtectedOre(
+            ServerWorld world,
+            ServerPlayerEntity player,
+            OreRegistry.OreDefinition ore,
+            BlockPos pos
+    ) {
+        String code = "§" + ore.tier().getChatFormatting().getCode();
+        player.sendMessage(
+                Text.literal("§d✦ " + code + ore.displayName().toUpperCase()
+                        + " §d✦ §f[" + ore.tier().getDisplayName() + "] §7("
+                        + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ")"),
+                false
+        );
+        world.playSound(
+                null,
+                player.getBlockPos(),
+                SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP,
+                SoundCategory.PLAYERS,
+                1.0f,
+                0.5f
+        );
     }
 }

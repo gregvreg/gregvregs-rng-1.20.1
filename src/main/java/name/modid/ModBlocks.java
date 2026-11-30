@@ -11,6 +11,10 @@ import net.minecraft.util.Identifier;
 
 public class ModBlocks {
 
+    public static final Block UNREVEALED_ROCK = new Block(
+            FabricBlockSettings.copyOf(Blocks.STONE).strength(2.0f, 6.0f)
+    );
+
     public static final Block MOON_STONE = new Block(
             FabricBlockSettings.copyOf(Blocks.STONE).strength(2.0f, 6.0f)
     );
@@ -23,23 +27,16 @@ public class ModBlocks {
             FabricBlockSettings.copyOf(Blocks.AMETHYST_BLOCK).strength(3.0f, 8.0f)
     );
 
+    private static void registerBlock(String name, Block block) {
+        Identifier id = new Identifier(GregvregsRng.MOD_ID, name);
+        Registry.register(Registries.BLOCK, id, block);
+        Registry.register(Registries.ITEM, id, new BlockItem(block, new Item.Settings()));
+    }
+
     public static void registerBlocks() {
-        Registry.register(Registries.BLOCK,
-                new Identifier("gregvregs_rng", "moon_stone"), MOON_STONE);
-        Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "moon_stone"),
-                new BlockItem(MOON_STONE, new Item.Settings()));
-
-        Registry.register(Registries.BLOCK,
-                new Identifier("gregvregs_rng", "garnet"), GARNET);
-        Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "garnet"),
-                new BlockItem(GARNET, new Item.Settings()));
-
-        Registry.register(Registries.BLOCK,
-                new Identifier("gregvregs_rng", "ultranium"), ULTRANIUM);
-        Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "ultranium"),
-                new BlockItem(ULTRANIUM, new Item.Settings()));
+        registerBlock("unrevealed_rock", UNREVEALED_ROCK);
+        registerBlock("moon_stone", MOON_STONE);
+        registerBlock("garnet", GARNET);
+        registerBlock("ultranium", ULTRANIUM);
     }
 }

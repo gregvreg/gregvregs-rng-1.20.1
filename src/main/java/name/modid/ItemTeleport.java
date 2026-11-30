@@ -43,9 +43,10 @@ public class ItemTeleport extends Item {
 
         if (world.getRegistryKey().equals(LUNA_REFUGE_KEY)) {
             ServerWorld overworld = player.getServer().getOverworld();
+            var spawn = overworld.getSpawnPos();
             player.teleport(
                     overworld,
-                    player.getX(), player.getY(), player.getZ(),
+                    spawn.getX() + 0.5, spawn.getY() + 1.0, spawn.getZ() + 0.5,
                     player.getYaw(), player.getPitch()
             );
             player.sendMessage(Text.literal("§bRetour dans l'Overworld..."), false);

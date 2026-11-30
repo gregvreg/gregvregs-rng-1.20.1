@@ -1,20 +1,47 @@
 package name.modid;
 
-import net.minecraft.item.Item;
+import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.PickaxeItem;
 import net.minecraft.item.ToolMaterial;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class LunaPickaxe extends PickaxeItem {
 
     public final float luckMultiplier;
     public final int explosionType;
     public final float procRate;
+    public final String abilityDescription;
 
     public LunaPickaxe(ToolMaterial material, int attackDamage, float attackSpeed,
-                       Settings settings, float luckMultiplier, int explosionType, float procRate) {
+                       Settings settings, float luckMultiplier, int explosionType,
+                       float procRate, String abilityDescription) {
         super(material, attackDamage, attackSpeed, settings);
         this.luckMultiplier = luckMultiplier;
         this.explosionType = explosionType;
         this.procRate = procRate;
+        this.abilityDescription = abilityDescription;
+    }
+
+    @Override
+    public boolean isDamageable() {
+        return false;
+    }
+
+    @Override
+    public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
+        tooltip.add(Text.literal(String.format("Layer Luck: x%.1f", luckMultiplier))
+                .formatted(Formatting.AQUA));
+        if (explosionType > 0 && procRate > 0.0f) {
+            int denom = Math.max(1, Math.round(1.0f / procRate));
+            tooltip.add(Text.literal("Ability: " + abilityDescription + " (1/" + denom + ")")
+                    .formatted(Formatting.GOLD));
+        }
+        super.appendTooltip(stack, world, tooltip, context);
     }
 }

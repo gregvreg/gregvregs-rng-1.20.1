@@ -1,4 +1,5 @@
 {
+  "block.gregvregs_rng.unrevealed_rock": "Unrevealed Rock",
   "block.gregvregs_rng.moon_stone": "Moon Stone",
   "block.gregvregs_rng.garnet": "Garnet",
   "block.gregvregs_rng.ultranium": "Ultranium",
@@ -7,5 +8,6 @@
   "item.gregvregs_rng.default_pickaxe": "Default Pickaxe",
   "item.gregvregs_rng.nostalgic_axe": "Nostalgic Axe",
   "item.gregvregs_rng.nilaxe": "Nilaxe",
+  "itemGroup.gregvregs_rng.main": "Gregvregs RNG",
   "key.gregvregs_rng.toggle_hud": "Toggle RNG HUD"
 }

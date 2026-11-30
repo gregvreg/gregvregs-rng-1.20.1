@@ -27,7 +27,8 @@ public class ModPickaxes {
             new Item.Settings(),
             1.0f,   // luck x1
             0,      // pas d'explosion
-            0.0f
+            0.0f,
+            ""
     );
 
     public static final PickaxeItem NOSTALGIC_AXE = new LunaPickaxe(
@@ -35,7 +36,8 @@ public class ModPickaxes {
             new Item.Settings(),
             1.5f,   // luck x1.5
             1,      // explosion cube 3x3x3
-            1/25f   // 1 chance sur 25
+            1 / 25f, // 1 chance sur 25
+            "3x3x3 Cube Blast"
     );
 
     public static final PickaxeItem NILAXE = new LunaPickaxe(
@@ -43,15 +45,16 @@ public class ModPickaxes {
             new Item.Settings(),
             2.5f,   // luck x2.5
             2,      // explosion boules 8 directions
-            1/20f   // 1 chance sur 20
+            1 / 20f, // 1 chance sur 20
+            "8-Way Energy Rays"
     );
 
     public static void registerPickaxes() {
         Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "default_pickaxe"), DEFAULT_PICKAXE);
+                new Identifier(GregvregsRng.MOD_ID, "default_pickaxe"), DEFAULT_PICKAXE);
         Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "nostalgic_axe"), NOSTALGIC_AXE);
+                new Identifier(GregvregsRng.MOD_ID, "nostalgic_axe"), NOSTALGIC_AXE);
         Registry.register(Registries.ITEM,
-                new Identifier("gregvregs_rng", "nilaxe"), NILAXE);
+                new Identifier(GregvregsRng.MOD_ID, "nilaxe"), NILAXE);
     }
 }

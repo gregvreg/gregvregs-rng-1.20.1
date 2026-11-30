@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "gregvregs_rng:unrevealed_rock",
+    "gregvregs_rng:moon_stone",
+    "gregvregs_rng:garnet",
+    "gregvregs_rng:ultranium"
+  ]
+}
