@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/lunar_comet"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/lunar_comet"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/lunar_comet"
+    }
+  }
+}

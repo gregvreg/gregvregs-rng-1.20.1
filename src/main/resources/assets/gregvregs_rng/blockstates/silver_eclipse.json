@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/silver_eclipse"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/silver_eclipse"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/silver_eclipse"
+    }
+  }
+}

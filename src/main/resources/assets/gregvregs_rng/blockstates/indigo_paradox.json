@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/indigo_paradox"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/indigo_paradox"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/indigo_paradox"
+    }
+  }
+}

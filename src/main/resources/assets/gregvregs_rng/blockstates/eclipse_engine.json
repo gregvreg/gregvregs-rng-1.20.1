@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/eclipse_engine"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/eclipse_engine"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/eclipse_engine"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/helios_collapse"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/helios_collapse"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/helios_collapse"
+    }
+  }
+}

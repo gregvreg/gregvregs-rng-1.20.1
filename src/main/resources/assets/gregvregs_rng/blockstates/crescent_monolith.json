@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/crescent_monolith"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/crescent_monolith"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/crescent_monolith"
+    }
+  }
+}

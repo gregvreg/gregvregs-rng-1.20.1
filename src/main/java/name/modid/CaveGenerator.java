@@ -5,18 +5,19 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Carves organic 3D ellipsoidal caves into unrevealed_rock in batch and reveals all cave walls
- * with each CaveType's dedicated base wall block (e.g. Frozen Ice for Frozen Caves) and cave-exclusive ores.
+ * Carves organic 3D ellipsoidal caves strictly IN FRONT OF the player (along their look vector)
+ * so the cave opens cleanly ahead without swallowing the player's mining tunnel.
+ * Silent discovery (no cave spawn sound) + dedicated cave wall blocks & exclusives.
  */
 public class CaveGenerator {
 
@@ -33,16 +34,39 @@ public class CaveGenerator {
         Random random = world.getRandom();
         int rx = caveType.getMinRadius() + random.nextInt(caveType.getMaxRadius() - caveType.getMinRadius() + 1);
         int rz = caveType.getMinRadius() + random.nextInt(caveType.getMaxRadius() - caveType.getMinRadius() + 1);
-        int ry = Math.max(3, rx - 1);
+        int ry = Math.max(3, Math.min(rx, rz) - 1);
+
+        // Push the cave center IN FRONT OF the player along their look vector so it never engulfs their tunnel
+        Vec3d look = player.getRotationVec(1.0f).normalize();
+        int forwardDist = Math.max(rx, rz) + 1;
+        int rawCenterX = origin.getX() + (int) Math.round(look.x * forwardDist);
+        int rawCenterY = origin.getY() + (int) Math.round(look.y * (ry + 1));
+        int rawCenterZ = origin.getZ() + (int) Math.round(look.z * forwardDist);
 
         int centerY = Math.min(RngMiningListener.SURFACE_Y - ry - 2,
-                Math.max(RngMiningListener.MIN_MINE_Y + ry + 1, origin.getY() - 1));
-        BlockPos center = new BlockPos(origin.getX(), centerY, origin.getZ());
+                Math.max(RngMiningListener.MIN_MINE_Y + ry + 1, rawCenterY));
+        BlockPos center = new BlockPos(rawCenterX, centerY, rawCenterZ);
 
         Set<BlockPos> carved = new HashSet<>();
         BlockPos feet = player.getBlockPos();
         BlockPos head = feet.up();
 
+        // Carve a short 2-block entrance doorway from the mined block toward the cave center
+        for (int step = 1; step <= 2; step++) {
+            BlockPos door = new BlockPos(
+                    origin.getX() + (int) Math.round(look.x * step),
+                    origin.getY() + (int) Math.round(look.y * step),
+                    origin.getZ() + (int) Math.round(look.z * step)
+            );
+            if (door.getY() < RngMiningListener.SURFACE_Y && door.getY() >= RngMiningListener.MIN_MINE_Y
+                    && !door.equals(feet) && !door.equals(head)
+                    && world.getBlockState(door).isOf(ModBlocks.UNREVEALED_ROCK)) {
+                world.setBlockState(door, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
+                carved.add(door.toImmutable());
+            }
+        }
+
+        // Carve the organic 3D ellipsoid strictly into unrevealed_rock
         for (int dx = -rx; dx <= rx; dx++) {
             for (int dy = -ry; dy <= ry; dy++) {
                 for (int dz = -rz; dz <= rz; dz++) {
@@ -80,7 +104,7 @@ public class CaveGenerator {
             }
         }
 
-        // Reveal cave walls using the cave's dedicated base block & ore table
+        // Reveal cave walls using the cave's dedicated base block & cave-exclusive ore table
         for (BlockPos wallPos : shell) {
             int depth = MineLayer.depthFromY(wallPos.getY());
             OreRegistry.RolledOre rolled = OreRegistry.rollCaveOre(random, depth, caveType, caveOreLuck, variantLuckMult);
@@ -94,21 +118,9 @@ public class CaveGenerator {
         LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(world);
         lunaState.recordExcavated(world, center, carved.size());
 
-        // Subtle actionbar notification so Top-Center Bar stays reserved for Server Events & Exotic+ Spawn Messages
+        // Silent discovery (no cave spawn sound) — clean actionbar notice only
         String colorCode = "§" + caveType.getFormatting().getCode();
-        player.sendMessage(
-                net.minecraft.text.Text.literal(colorCode + "✦ Uncovered a " + caveType.getDisplayName() + "!"),
-                true
-        );
-
-        // Thematic cave sound
-        switch (caveType) {
-            case FROZEN -> world.playSound(null, center, SoundEvents.BLOCK_GLASS_BREAK, SoundCategory.PLAYERS, 1.0f, 0.7f);
-            case GEODE -> world.playSound(null, center, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 1.2f, 0.9f);
-            case PRISMATIC -> world.playSound(null, center, SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.4f);
-            case GILDED -> world.playSound(null, center, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.2f);
-            default -> world.playSound(null, center, SoundEvents.AMBIENT_CAVE.value(), SoundCategory.PLAYERS, 0.9f, 1.0f);
-        }
+        player.sendMessage(Text.literal(colorCode + "✦ Uncovered a " + caveType.getDisplayName() + "!"), true);
 
         return carved.size();
     }

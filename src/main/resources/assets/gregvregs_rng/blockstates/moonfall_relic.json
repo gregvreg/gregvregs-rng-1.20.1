@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/moonfall_relic"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/moonfall_relic"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/moonfall_relic"
+    }
+  }
+}

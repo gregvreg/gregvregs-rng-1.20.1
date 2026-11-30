@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/hyperion_core"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/hyperion_core"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/hyperion_core"
+    }
+  }
+}

@@ -16,14 +16,15 @@
 
 ## ✨ Features
 
-- 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **43 unique blocks & ores** spanning `Common` → `Zenith` (`1/6` up to `1/2,500,000`):
+- 🌌 **Deep 573m Multi-Layer Dimension (`Luna Refuge`)** — Extended vertical world (`Y = 62` down to `Y = -512`) with **4 deep layers**, smooth **20m transition zones**, and **68 unique blocks & ores** spanning `Common` → `Zenith` (`1/7` up to `1/12,000,000`):
   - **Moon Stone** (`0m–139m`) → **Moon Mantle** (`140m–279m`) → **Moon Core** (`280m–429m`) → **Rocc** (`430m–573m`)
-- ✨ **Oversized 3D Translucent Glowing Rare Ores** — Rare ores (`Surreal+` and rare Cave Exclusives) keep a crisp `1×1×1` hitbox while rendering rotating, translucent, glowing 3D crystal shells, counter-rotating energy halos, and vertical cosmic spires that pass right through adjacent blocks — plus tier-scaled ambient particles!
-- 🕳️ **Themed Dynamic Caves with Dedicated Wall Blocks & Exclusives** — Organic 3D ellipsoidal caves carved in batch with their own base wall blocks:
+  - Every layer features its **own unique ore roster** with **1 Exotic, 1 Exquisite, 2 Transcendent, 2 Enigmatic, and 1 Unfathomable** per layer (plus *Zenith Core* in *Rocc*)!
+- ✨ **Oversized 3D Translucent Glowing Rare Ores** — Rare ores keep a crisp `1×1×1` hitbox while rendering translucent 3D glowing geometry extending through adjacent blocks: sleek auras for `Exotic`, crystal halos for `Exquisite/Transcendent`, vertical spires for `Enigmatic`, and **dual intersecting orbital rings + 6 orbiting 3D crystal shards + cosmic beam spires** for `Unfathomable & Zenith`!
+- 🕳️ **Forward-Spawning Themed Caves** — Organic 3D ellipsoidal caves carve cleanly **in front of the player** (never swallowing your mining tunnel!) with silent discovery, dedicated cave wall blocks, and strict cave-exclusive pools:
   - **❄️ Frozen Cave** — `Frozen Ice` walls + exclusive *Frostbite* & *Glacier Heart*
   - **💎 Geode Cave** — `Geode Stone` walls + exclusive *Geode Crystal* & *Amethyst Core*
-  - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.75` variant chance) + exclusive *Chroma Shard* & *Prismara*
-  - **👑 Gilded Cave** — `Gilded Stone` walls (all-layer pool with `×2.5` luck) + exclusive *Gilded Relic* & *Aurelia*
+  - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.25` variant chance) + exclusive *Chroma Shard* & *Prismara*
+  - **👑 Gilded Cave** — `Gilded Stone` walls (cross-layer `Exotic+` pool) + exclusive *Gilded Relic* & *Aurelia*
 - ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, plus `1/15` for Spectral), persisted in-world with glowing luminance and electric/cosmic particles.
 - 🎇 **Authentic REx Exotic+ Spawn Messages, Sounds & 10-Second Top-Center Bar** — Spawn sounds, effects, and announcements trigger **strictly by Rarity Tier (`Exotic+` only, never by variants)** and display **only the mysterious bold-italic spawn message** (never revealing the ore name!) for 10 seconds in the unified top-center bar:
   - **Exotic**: *"A chill goes down your spine..."*

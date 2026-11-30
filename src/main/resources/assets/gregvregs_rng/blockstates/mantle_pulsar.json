@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/mantle_pulsar"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/mantle_pulsar"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/mantle_pulsar"
+    }
+  }
+}

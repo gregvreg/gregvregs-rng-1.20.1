@@ -6,6 +6,7 @@ import net.minecraft.util.math.random.Random;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -14,10 +15,10 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Central registry of all 43 mineable blocks with:
- * - Truly rare Exotic+ tiers & unique custom spawn messages for Unfathomable+ ores
- * - Strict special cave isolation (Frozen/Geode/Prismatic spawn ONLY their cave base wall + cave exclusives)
- * - Harder-to-obtain Cave Exclusives
+ * Central registry of all 68 mineable blocks:
+ * - Each of the 4 layers has its OWN unique ores across all tiers, including at least
+ *   1 Exotic, 1 Exquisite, 2 Transcendent, 2 Enigmatic, and 1 Unfathomable (plus Zenith in Rocc).
+ * - Special caves (Frozen, Geode, Prismatic) spawn strictly their own base block + cave exclusives.
  */
 public class OreRegistry {
 
@@ -61,127 +62,126 @@ public class OreRegistry {
         BY_BLOCK.clear();
         ROLLABLE_ORES.clear();
 
-        // === ZENITH -> EXOTIC (Truly Rare Protected Ores with Official/Custom Spawn Messages) ===
-        register("zenith_core", "Zenith Core", ModBlocks.ZENITH_CORE, OreTier.ZENITH, 10_000_000.0, 0xFF41FFD7,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false,
-                "The fabric of the cosmos shatters in a blinding crescendo of eternal radiance...");
-        register("event_horizon", "Event Horizon", ModBlocks.EVENT_HORIZON, OreTier.UNFATHOMABLE, 3_500_000.0, 0xFFFF2D73,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false,
+        List<OreDefinition> staging = new ArrayList<>();
+
+        // === LAYER 1: MOON STONE (15 unique ores: Common -> Unfathomable) ===
+        add(staging, "garnet", "Garnet", ModBlocks.GARNET, OreTier.COMMON, 7.0, 0xFFCC4444, MineLayer.MOON_STONE, null);
+        add(staging, "lunarite", "Lunarite", ModBlocks.LUNARITE, OreTier.COMMON, 16.0, 0xFF87CEEB, MineLayer.MOON_STONE, null);
+        add(staging, "moon_iron", "Moon Iron", ModBlocks.MOON_IRON, OreTier.COMMON, 32.0, 0xFFC3C6D0, MineLayer.MOON_STONE, null);
+        add(staging, "selenite", "Selenite", ModBlocks.SELENITE, OreTier.UNCOMMON, 75.0, 0xFFDCEEF8, MineLayer.MOON_STONE, null);
+        add(staging, "crater_opal", "Crater Opal", ModBlocks.CRATER_OPAL, OreTier.RARE, 200.0, 0xFF91EBC3, MineLayer.MOON_STONE, null);
+        add(staging, "starlight_quartz", "Starlight Quartz", ModBlocks.STARLIGHT_QUARTZ, OreTier.MASTER, 850.0, 0xFFFFEE91, MineLayer.MOON_STONE, null);
+        add(staging, "moonbeam_crystal", "Moonbeam Crystal", ModBlocks.MOONBEAM_CRYSTAL, OreTier.SURREAL, 3_800.0, 0xFFBEEBFF, MineLayer.MOON_STONE, null);
+        add(staging, "silver_eclipse", "Silver Eclipse", ModBlocks.SILVER_ECLIPSE, OreTier.MYTHIC, 12_000.0, 0xFFE1DCFF, MineLayer.MOON_STONE, null);
+        add(staging, "ultranium", "Ultranium", ModBlocks.ULTRANIUM, OreTier.EXOTIC, 55_000.0, 0xFFAF41FF, MineLayer.MOON_STONE, null);
+        add(staging, "selenic_halo", "Selenic Halo", ModBlocks.SELENIC_HALO, OreTier.EXQUISITE, 150_000.0, 0xFFFFF0AF, MineLayer.MOON_STONE, null);
+        add(staging, "lunar_comet", "Lunar Comet", ModBlocks.LUNAR_COMET, OreTier.TRANSCENDENT, 380_000.0, 0xFF69E1FF, MineLayer.MOON_STONE, null);
+        add(staging, "crescent_monolith", "Crescent Monolith", ModBlocks.CRESCENT_MONOLITH, OreTier.TRANSCENDENT, 480_000.0, 0xFFD7C3FF, MineLayer.MOON_STONE, null);
+        add(staging, "pale_sovereign", "Pale Sovereign", ModBlocks.PALE_SOVEREIGN, OreTier.ENIGMATIC, 1_100_000.0, 0xFFEBF5FF, MineLayer.MOON_STONE, null);
+        add(staging, "silent_apogee", "Silent Apogee", ModBlocks.SILENT_APOGEE, OreTier.ENIGMATIC, 1_450_000.0, 0xFFA0FFEB, MineLayer.MOON_STONE, null);
+        add(staging, "moonfall_relic", "Moonfall Relic", ModBlocks.MOONFALL_RELIC, OreTier.UNFATHOMABLE, 3_200_000.0, 0xFF91D7FF, MineLayer.MOON_STONE,
+                "Silver dust suspends in mid-air as the pale moon fractures above the depths...");
+
+        // === LAYER 2: MOON MANTLE (13 unique ores: Common -> Unfathomable) ===
+        add(staging, "moon_quartz", "Moon Quartz", ModBlocks.MOON_QUARTZ, OreTier.COMMON, 18.0, 0xFFEBE1F5, MineLayer.MOON_MANTLE, null);
+        add(staging, "cobalt_dust", "Cobalt Dust", ModBlocks.COBALT_DUST, OreTier.UNCOMMON, 90.0, 0xFF3773F5, MineLayer.MOON_MANTLE, null);
+        add(staging, "celestium", "Celestium", ModBlocks.CELESTIUM, OreTier.RARE, 320.0, 0xFF46A5FF, MineLayer.MOON_MANTLE, null);
+        add(staging, "eclipse_shard", "Eclipse Shard", ModBlocks.ECLIPSE_SHARD, OreTier.MASTER, 1_200.0, 0xFFFF8723, MineLayer.MOON_MANTLE, null);
+        add(staging, "solaris", "Solaris", ModBlocks.SOLARIS, OreTier.SURREAL, 4_500.0, 0xFFFFC32D, MineLayer.MOON_MANTLE, null);
+        add(staging, "lunar_amethyst", "Lunar Amethyst", ModBlocks.LUNAR_AMETHYST, OreTier.MYTHIC, 15_000.0, 0xFFC35AFF, MineLayer.MOON_MANTLE, null);
+        add(staging, "twilight_opal", "Twilight Opal", ModBlocks.TWILIGHT_OPAL, OreTier.EXOTIC, 65_000.0, 0xFF7D5FFF, MineLayer.MOON_MANTLE, null);
+        add(staging, "umbrium_star", "Umbrium Star", ModBlocks.UMBRIUM_STAR, OreTier.EXQUISITE, 175_000.0, 0xFF5F9BFF, MineLayer.MOON_MANTLE, null);
+        add(staging, "mantle_pulsar", "Mantle Pulsar", ModBlocks.MANTLE_PULSAR, OreTier.TRANSCENDENT, 410_000.0, 0xFF41EBFF, MineLayer.MOON_MANTLE, null);
+        add(staging, "astral_conduit", "Astral Conduit", ModBlocks.ASTRAL_CONDUIT, OreTier.TRANSCENDENT, 520_000.0, 0xFFB973FF, MineLayer.MOON_MANTLE, null);
+        add(staging, "eclipse_engine", "Eclipse Engine", ModBlocks.ECLIPSE_ENGINE, OreTier.ENIGMATIC, 1_200_000.0, 0xFFFF912D, MineLayer.MOON_MANTLE, null);
+        add(staging, "indigo_paradox", "Indigo Paradox", ModBlocks.INDIGO_PARADOX, OreTier.ENIGMATIC, 1_550_000.0, 0xFF5F4BFF, MineLayer.MOON_MANTLE, null);
+        add(staging, "tectonic_aegis", "Tectonic Aegis", ModBlocks.TECTONIC_AEGIS, OreTier.UNFATHOMABLE, 3_600_000.0, 0xFF55B9FF, MineLayer.MOON_MANTLE,
+                "The mantle groans with ancient weight as radiant veins split the stone...");
+
+        // === LAYER 3: MOON CORE (12 unique ores: Uncommon -> Unfathomable) ===
+        add(staging, "magma_crystal", "Magma Crystal", ModBlocks.MAGMA_CRYSTAL, OreTier.UNCOMMON, 80.0, 0xFFFF5F28, MineLayer.MOON_CORE, null);
+        add(staging, "pyroclast", "Pyroclast", ModBlocks.PYROCLAST, OreTier.RARE, 350.0, 0xFFFF3755, MineLayer.MOON_CORE, null);
+        add(staging, "crimson_quartz", "Crimson Quartz", ModBlocks.CRIMSON_QUARTZ, OreTier.MASTER, 1_300.0, 0xFFEB2D4B, MineLayer.MOON_CORE, null);
+        add(staging, "aetherium", "Aetherium", ModBlocks.AETHERIUM, OreTier.SURREAL, 4_200.0, 0xFF4BF5DC, MineLayer.MOON_CORE, null);
+        add(staging, "nebulite", "Nebulite", ModBlocks.NEBULITE, OreTier.MYTHIC, 14_000.0, 0xFFEB4BE1, MineLayer.MOON_CORE, null);
+        add(staging, "solar_flare", "Solar Flare", ModBlocks.SOLAR_FLARE, OreTier.EXOTIC, 70_000.0, 0xFFFF7D23, MineLayer.MOON_CORE, null);
+        add(staging, "astral_prism", "Astral Prism", ModBlocks.ASTRAL_PRISM, OreTier.EXQUISITE, 180_000.0, 0xFFFF557D, MineLayer.MOON_CORE, null);
+        add(staging, "supernova", "Supernova", ModBlocks.SUPERNOVA, OreTier.TRANSCENDENT, 420_000.0, 0xFFFFA523, MineLayer.MOON_CORE, null);
+        add(staging, "hyperion_core", "Hyperion Core", ModBlocks.HYPERION_CORE, OreTier.TRANSCENDENT, 540_000.0, 0xFFFF5FB9, MineLayer.MOON_CORE, null);
+        add(staging, "corona_vortex", "Corona Vortex", ModBlocks.CORONA_VORTEX, OreTier.ENIGMATIC, 1_250_000.0, 0xFFFFD741, MineLayer.MOON_CORE, null);
+        add(staging, "crimson_quasar", "Crimson Quasar", ModBlocks.CRIMSON_QUASAR, OreTier.ENIGMATIC, 1_600_000.0, 0xFFFF2D5F, MineLayer.MOON_CORE, null);
+        add(staging, "helios_collapse", "Helios Collapse", ModBlocks.HELIOS_COLLAPSE, OreTier.UNFATHOMABLE, 3_800_000.0, 0xFFFF8719, MineLayer.MOON_CORE,
+                "A blinding furnace ignites beneath your feet as the core threatens to implode...");
+
+        // === LAYER 4: ROCC (12 unique ores: Rare -> Zenith) ===
+        add(staging, "dark_rocc_gem", "Dark Rocc Gem", ModBlocks.DARK_ROCC_GEM, OreTier.RARE, 240.0, 0xFF734BB9, MineLayer.ROCC, null);
+        add(staging, "abyssal_shard", "Abyssal Shard", ModBlocks.ABYSSAL_SHARD, OreTier.MASTER, 1_500.0, 0xFF23B9D7, MineLayer.ROCC, null);
+        add(staging, "void_crystal", "Void Crystal", ModBlocks.VOID_CRYSTAL, OreTier.SURREAL, 5_000.0, 0xFF9B41F5, MineLayer.ROCC, null);
+        add(staging, "void_opal", "Void Opal", ModBlocks.VOID_OPAL, OreTier.MYTHIC, 18_000.0, 0xFF9646FF, MineLayer.ROCC, null);
+        add(staging, "chrono_crystal", "Chrono Crystal", ModBlocks.CHRONO_CRYSTAL, OreTier.EXOTIC, 85_000.0, 0xFF5AFFAF, MineLayer.ROCC, null);
+        add(staging, "null_prism", "Null Prism", ModBlocks.NULL_PRISM, OreTier.EXQUISITE, 210_000.0, 0xFFC3A5FF, MineLayer.ROCC, null);
+        add(staging, "lunaris", "Lunaris", ModBlocks.LUNARIS, OreTier.TRANSCENDENT, 500_000.0, 0xFF64FFFF, MineLayer.ROCC, null);
+        add(staging, "oblivion_spire", "Oblivion Spire", ModBlocks.OBLIVION_SPIRE, OreTier.TRANSCENDENT, 620_000.0, 0xFFAF37FF, MineLayer.ROCC, null);
+        add(staging, "singularity", "Singularity", ModBlocks.SINGULARITY, OreTier.ENIGMATIC, 1_300_000.0, 0xFFFFD728, MineLayer.ROCC, null);
+        add(staging, "void_sovereign", "Void Sovereign", ModBlocks.VOID_SOVEREIGN, OreTier.ENIGMATIC, 1_750_000.0, 0xFF7D2DFF, MineLayer.ROCC, null);
+        add(staging, "event_horizon", "Event Horizon", ModBlocks.EVENT_HORIZON, OreTier.UNFATHOMABLE, 4_000_000.0, 0xFFFF2D73, MineLayer.ROCC,
                 "Gravity folds inward as all surrounding light is devoured by the abyss...");
-        register("singularity", "Singularity", ModBlocks.SINGULARITY, OreTier.ENIGMATIC, 1_200_000.0, 0xFFFFD728,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("lunaris", "Lunaris", ModBlocks.LUNARIS, OreTier.TRANSCENDENT, 500_000.0, 0xFF64FFFF,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("supernova", "Supernova", ModBlocks.SUPERNOVA, OreTier.TRANSCENDENT, 420_000.0, 0xFFFFA523,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("aurelia", "Aurelia", ModBlocks.AURELIA, OreTier.TRANSCENDENT, 85_000.0, 0xFFFFEB5F,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null);
-        register("astral_prism", "Astral Prism", ModBlocks.ASTRAL_PRISM, OreTier.EXQUISITE, 160_000.0, 0xFFFF557D,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("chrono_crystal", "Chrono Crystal", ModBlocks.CHRONO_CRYSTAL, OreTier.EXOTIC, 85_000.0, 0xFF5AFFAF,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("ultranium", "Ultranium", ModBlocks.ULTRANIUM, OreTier.EXOTIC, 55_000.0, 0xFFAA00FF,
-                EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("prismara", "Prismara", ModBlocks.PRISMARA, OreTier.EXOTIC, 24_000.0, 0xFF64FFDC,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null);
-        register("gilded_relic", "Gilded Relic", ModBlocks.GILDED_RELIC, OreTier.EXOTIC, 14_000.0, 0xFFFFCC33,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null);
+        add(staging, "zenith_core", "Zenith Core", ModBlocks.ZENITH_CORE, OreTier.ZENITH, 12_000_000.0, 0xFF41FFD7, MineLayer.ROCC,
+                "The fabric of the cosmos shatters in a blinding crescendo of eternal radiance...");
 
-        // === MYTHIC -> SURREAL ===
-        register("void_opal", "Void Opal", ModBlocks.VOID_OPAL, OreTier.MYTHIC, 18_000.0, 0xFF9646FF,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("lunar_amethyst", "Lunar Amethyst", ModBlocks.LUNAR_AMETHYST, OreTier.MYTHIC, 15_000.0, 0xFFC35AFF,
-                EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("nebulite", "Nebulite", ModBlocks.NEBULITE, OreTier.MYTHIC, 12_000.0, 0xFFEB4BE1,
-                EnumSet.of(MineLayer.MOON_CORE, MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("glacier_heart", "Glacier Heart", ModBlocks.GLACIER_HEART, OreTier.MYTHIC, 9_500.0, 0xFF19F5FF,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null);
-        register("solaris", "Solaris", ModBlocks.SOLARIS, OreTier.SURREAL, 4_500.0, 0xFFFFC32D,
-                EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("aetherium", "Aetherium", ModBlocks.AETHERIUM, OreTier.SURREAL, 3_200.0, 0xFF4BF5DC,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("amethyst_core", "Amethyst Core", ModBlocks.AMETHYST_CORE, OreTier.SURREAL, 3_200.0, 0xFFEB69FF,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE), false, null);
+        // === CAVE EXCLUSIVES (8) ===
+        staging.add(new OreDefinition("frostbite", "Frostbite", ModBlocks.FROSTBITE, OreTier.UNCOMMON, 180.0, 0xFF37B9FF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null));
+        staging.add(new OreDefinition("glacier_heart", "Glacier Heart", ModBlocks.GLACIER_HEART, OreTier.MYTHIC, 9_500.0, 0xFF19F5FF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null));
+        staging.add(new OreDefinition("geode_crystal", "Geode Crystal", ModBlocks.GEODE_CRYSTAL, OreTier.RARE, 420.0, 0xFFB95FFF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE, CaveType.PRISMATIC), false, null));
+        staging.add(new OreDefinition("amethyst_core", "Amethyst Core", ModBlocks.AMETHYST_CORE, OreTier.SURREAL, 3_200.0, 0xFFEB69FF,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE), false, null));
+        staging.add(new OreDefinition("chroma_shard", "Chroma Shard", ModBlocks.CHROMA_SHARD, OreTier.MASTER, 1_400.0, 0xFFFF5FD7,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null));
+        staging.add(new OreDefinition("prismara", "Prismara", ModBlocks.PRISMARA, OreTier.EXOTIC, 24_000.0, 0xFF64FFDC,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null));
+        staging.add(new OreDefinition("gilded_relic", "Gilded Relic", ModBlocks.GILDED_RELIC, OreTier.EXOTIC, 14_000.0, 0xFFFFCC33,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null));
+        staging.add(new OreDefinition("aurelia", "Aurelia", ModBlocks.AURELIA, OreTier.TRANSCENDENT, 85_000.0, 0xFFFFEB5F,
+                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false, null));
 
-        // === MASTER -> RARE ===
-        register("abyssal_shard", "Abyssal Shard", ModBlocks.ABYSSAL_SHARD, OreTier.MASTER, 1_500.0, 0xFF23B9D7,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("chroma_shard", "Chroma Shard", ModBlocks.CHROMA_SHARD, OreTier.MASTER, 1_400.0, 0xFFFF5FD7,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), false, null);
-        register("eclipse_shard", "Eclipse Shard", ModBlocks.ECLIPSE_SHARD, OreTier.MASTER, 1_200.0, 0xFFFF8723,
-                EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("starlight_quartz", "Starlight Quartz", ModBlocks.STARLIGHT_QUARTZ, OreTier.MASTER, 850.0, 0xFFFFEE91,
-                EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false, null);
-        register("geode_crystal", "Geode Crystal", ModBlocks.GEODE_CRYSTAL, OreTier.RARE, 420.0, 0xFFB95FFF,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE, CaveType.PRISMATIC), false, null);
-        register("pyroclast", "Pyroclast", ModBlocks.PYROCLAST, OreTier.RARE, 380.0, 0xFFFF3755,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("celestium", "Celestium", ModBlocks.CELESTIUM, OreTier.RARE, 320.0, 0xFF46A5FF,
-                EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("dark_rocc_gem", "Dark Rocc Gem", ModBlocks.DARK_ROCC_GEM, OreTier.RARE, 240.0, 0xFF734BB9,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-        register("crater_opal", "Crater Opal", ModBlocks.CRATER_OPAL, OreTier.RARE, 200.0, 0xFF91EBC3,
-                EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false, null);
-
-        // === UNCOMMON -> COMMON ===
-        register("frostbite", "Frostbite", ModBlocks.FROSTBITE, OreTier.UNCOMMON, 180.0, 0xFF37B9FF,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), false, null);
-        register("cobalt_dust", "Cobalt Dust", ModBlocks.COBALT_DUST, OreTier.UNCOMMON, 120.0, 0xFF3773F5,
-                EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("magma_crystal", "Magma Crystal", ModBlocks.MAGMA_CRYSTAL, OreTier.UNCOMMON, 110.0, 0xFFFF5F28,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("selenite", "Selenite", ModBlocks.SELENITE, OreTier.UNCOMMON, 75.0, 0xFFDCEEF8,
-                EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("moon_quartz", "Moon Quartz", ModBlocks.MOON_QUARTZ, OreTier.UNCOMMON, 60.0, 0xFFEBE1F5,
-                EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("moon_iron", "Moon Iron", ModBlocks.MOON_IRON, OreTier.COMMON, 32.0, 0xFFC3C6D0,
-                EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false, null);
-        register("lunarite", "Lunarite", ModBlocks.LUNARITE, OreTier.COMMON, 16.0, 0xFF87CEEB,
-                EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false, null);
-        register("garnet", "Garnet", ModBlocks.GARNET, OreTier.COMMON, 7.0, 0xFFCC4444,
-                EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-
-        // === CAVE BASE WALL BLOCKS ===
-        register("frozen_ice", "Frozen Ice", ModBlocks.FROZEN_ICE, OreTier.LAYER, 1.0, 0xFF9ECCE8,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), true, null);
-        register("geode_stone", "Geode Stone", ModBlocks.GEODE_STONE, OreTier.LAYER, 1.0, 0xFF7B52A8,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE), true, null);
-        register("prismatic_stone", "Prismatic Stone", ModBlocks.PRISMATIC_STONE, OreTier.LAYER, 1.0, 0xFF7870B8,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), true, null);
-        register("gilded_stone", "Gilded Stone", ModBlocks.GILDED_STONE, OreTier.LAYER, 1.0, 0xFFE0B44A,
-                EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), true, null);
-
-        // === LAYER BLOCKS ===
-        register("moon_stone", "Moon Stone", ModBlocks.MOON_STONE, OreTier.LAYER, 1.0, 0xFFCCCCCC,
-                EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false, null);
-        register("moon_mantle", "Moon Mantle", ModBlocks.MOON_MANTLE, OreTier.LAYER, 1.0, 0xFF7A88B8,
-                EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false, null);
-        register("moon_core", "Moon Core", ModBlocks.MOON_CORE, OreTier.LAYER, 1.0, 0xFFD06878,
-                EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false, null);
-        register("rocc", "Rocc", ModBlocks.ROCC, OreTier.LAYER, 1.0, 0xFF8866CC,
-                EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false, null);
-    }
-
-    private static void register(
-            String id,
-            String displayName,
-            RngOreBlock block,
-            OreTier tier,
-            double baseRarity,
-            int hudColor,
-            Set<MineLayer> layers,
-            Set<CaveType> exclusiveCaves,
-            boolean caveBaseBlock,
-            String customSpawnMessage
-    ) {
-        OreDefinition def = new OreDefinition(
-                id, displayName, block, tier, baseRarity, hudColor, layers, exclusiveCaves, caveBaseBlock, customSpawnMessage
-        );
-        BY_ID.put(id, def);
-        BY_BLOCK.put(block, def);
-        if (tier != OreTier.LAYER) {
+        // Sort rollable ores rarest -> most common for Encyclopedia & HUD ordering
+        staging.sort(Comparator.comparingDouble(OreDefinition::baseRarity).reversed());
+        for (OreDefinition def : staging) {
+            BY_ID.put(def.id(), def);
+            BY_BLOCK.put(def.block(), def);
             ROLLABLE_ORES.add(def);
         }
+
+        // === CAVE BASE WALL BLOCKS (4) ===
+        registerBase("frozen_ice", "Frozen Ice", ModBlocks.FROZEN_ICE, 0xFF9ECCE8, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.FROZEN), true);
+        registerBase("geode_stone", "Geode Stone", ModBlocks.GEODE_STONE, 0xFF7B52A8, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GEODE), true);
+        registerBase("prismatic_stone", "Prismatic Stone", ModBlocks.PRISMATIC_STONE, 0xFF7870B8, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), true);
+        registerBase("gilded_stone", "Gilded Stone", ModBlocks.GILDED_STONE, 0xFFE0B44A, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), true);
+
+        // === LAYER BLOCKS (4) ===
+        registerBase("moon_stone", "Moon Stone", ModBlocks.MOON_STONE, 0xFFCCCCCC, EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false);
+        registerBase("moon_mantle", "Moon Mantle", ModBlocks.MOON_MANTLE, 0xFF7A88B8, EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false);
+        registerBase("moon_core", "Moon Core", ModBlocks.MOON_CORE, 0xFFD06878, EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false);
+        registerBase("rocc", "Rocc", ModBlocks.ROCC, 0xFF8866CC, EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false);
+    }
+
+    private static void add(
+            List<OreDefinition> list, String id, String name, RngOreBlock block,
+            OreTier tier, double rarity, int color, MineLayer layer, String customMsg
+    ) {
+        list.add(new OreDefinition(id, name, block, tier, rarity, color, EnumSet.of(layer), EnumSet.noneOf(CaveType.class), false, customMsg));
+    }
+
+    private static void registerBase(
+            String id, String name, RngOreBlock block, int color,
+            Set<MineLayer> layers, Set<CaveType> caves, boolean caveBase
+    ) {
+        OreDefinition def = new OreDefinition(id, name, block, OreTier.LAYER, 1.0, color, layers, caves, caveBase, null);
+        BY_ID.put(id, def);
+        BY_BLOCK.put(block, def);
     }
 
     public static OreDefinition getById(String id) { return BY_ID.get(id); }
@@ -223,14 +223,6 @@ public class OreRegistry {
         return new RolledOre(best, variant);
     }
 
-    /**
-     * Rolls an ore for a cave wall block:
-     * - Normal Cave: rolls current layer ores + layer base block.
-     * - Special Caves (Frozen, Geode, Prismatic): STRICTLY rolls ONLY that cave's exclusive ores,
-     *   otherwise places the cave's dedicated base wall block (NO normal layer ores!).
-     * - Gilded Cave: rolls Gilded exclusives + rare Exotic+ from any layer (at 2.5x reduced rarity),
-     *   otherwise places Gilded Stone.
-     */
     public static RolledOre rollCaveOre(
             Random random,
             int depth,

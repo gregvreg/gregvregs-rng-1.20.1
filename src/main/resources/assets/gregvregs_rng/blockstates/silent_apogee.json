@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=normal": {
+      "model": "gregvregs_rng:block/silent_apogee"
+    },
+    "variant=ionized": {
+      "model": "gregvregs_rng:block/silent_apogee"
+    },
+    "variant=spectral": {
+      "model": "gregvregs_rng:block/silent_apogee"
+    }
+  }
+}
