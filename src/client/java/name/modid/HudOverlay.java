@@ -163,16 +163,13 @@ public class HudOverlay {
         int pad = 5;
         int panelW = 172;
 
-        boolean hasSpeed = LunaPlayerQoL.hasGear(client.player, ModItems.SPEED_COIL);
-        boolean hasJump = LunaPlayerQoL.hasGear(client.player, ModItems.GRAVITY_COIL);
-        boolean hasMagnet = LunaPlayerQoL.hasGear(client.player, ModItems.MAGNET_CORE);
-        boolean hasVariant = LunaPlayerQoL.hasGear(client.player, ModItems.VARIANT_CHARM);
-        boolean hasCave = LunaPlayerQoL.hasGear(client.player, ModItems.CAVE_COIL);
-        boolean anyGear = hasSpeed || hasJump || hasMagnet || hasVariant || hasCave;
+        String offhandGear = LunaPlayerQoL.getActiveOffhandGearLabel(client.player);
+        boolean anyGear = offhandGear != null;
 
         MiningMastery mastery = MiningMastery.forBlocks(totalMined);
         int luckSecs = ClientOreCache.getLuckBoostSeconds();
-        int extraLuckH = (luckSecs > 0 ? lineH : 0) + (anyGear ? lineH : 0);
+        boolean holdingPick = client.player.getMainHandStack().getItem() instanceof LunaPickaxe;
+        int extraLuckH = (luckSecs > 0 ? lineH : 0) + (anyGear ? lineH : 0) + (holdingPick ? lineH : 0);
         int contentH = lineH * 4 + 12 + extraLuckH + (visibleOres.size() * lineH) + 12;
         int panelH = pad + contentH + pad;
 
@@ -213,6 +210,21 @@ public class HudOverlay {
                 x + panelW - client.textRenderer.getWidth(rankBonus), y, 0xFFFFDD66);
         y += lineH;
 
+        // Live Effective Layer Luck when holding a mod pickaxe
+        if (client.player.getMainHandStack().getItem() instanceof LunaPickaxe heldPick) {
+            float evMult = ClientOreCache.getActiveEvent().getLayerLuckMult();
+            float elixMult = luckSecs > 0 ? 2.0f : 1.0f;
+            float effLuck = heldPick.layerLuck * mastery.layerLuckMult
+                    * LunaPlayerQoL.getGearLayerLuckBonus(client.player) * evMult * elixMult;
+            String luckVal = effLuck >= 1000f
+                    ? String.format("§d§lx%,.0f", effLuck)
+                    : String.format("§bx%.2f", effLuck);
+            drawContext.drawTextWithShadow(client.textRenderer, "§7Layer Luck:", x + 2, y, COLOR_SUB);
+            drawContext.drawTextWithShadow(client.textRenderer, luckVal,
+                    x + panelW - client.textRenderer.getWidth(luckVal), y, 0xFF66EEFF);
+            y += lineH;
+        }
+
         // Active Cosmic Luck Elixir timer
         if (luckSecs > 0) {
             String boostTimer = String.format("%02d:%02d", luckSecs / 60, luckSecs % 60);
@@ -222,15 +234,9 @@ public class HudOverlay {
             y += lineH;
         }
 
-        // Active Passive Gears row
+        // Active Offhand Passive Gear (Left Hand Only)
         if (anyGear) {
-            StringBuilder gears = new StringBuilder("§7Gears:");
-            if (hasSpeed) gears.append(" §e⚡Spd");
-            if (hasJump) gears.append(" §b🪽Jmp");
-            if (hasMagnet) gears.append(" §d🧲25");
-            if (hasVariant) gears.append(" §b✦50");
-            if (hasCave) gears.append(" §6⛰40");
-            drawContext.drawTextWithShadow(client.textRenderer, gears.toString(), x + 2, y, 0xFFFFFFFF);
+            drawContext.drawTextWithShadow(client.textRenderer, offhandGear, x + 2, y, 0xFFFFFFFF);
             y += lineH;
         }
 

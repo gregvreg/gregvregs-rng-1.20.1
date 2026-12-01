@@ -38,16 +38,19 @@ public class ModItems {
     public static final Item LUCK_ELIXIR = new ItemLuckElixir(new Item.Settings().maxCount(16));
     public static final Item EVENT_CATALYST = new ItemEventCatalyst(new Item.Settings().maxCount(8));
     public static final Item SPEED_COIL = new ItemGear(new Item.Settings().maxCount(1),
-            "§ePassive: §fGrants §bSpeed II §f& §eHaste I", "§fwhile mining inside Natura or Luna Refuge.");
+            "§eOffhand Passive: §fGrants §bSpeed II §f& §eHaste I", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
     public static final Item GRAVITY_COIL = new ItemGear(new Item.Settings().maxCount(1),
-            "§bPassive: §fGrants §aJump Boost III", "§ffor effortless vertical cavern exploration.");
+            "§bOffhand Passive: §fGrants §aJump Boost III", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
     public static final Item ORE_RADAR = new ItemOreRadar(new Item.Settings().maxCount(1));
     public static final Item MAGNET_CORE = new ItemGear(new Item.Settings().maxCount(1),
-            "§dPassive: §fGrants §e+25% Layer Luck §f&", "§b+25% Ionized/Spectral Variant Luck§f!");
+            "§dOffhand Passive: §f+25% Layer & Variant Luck!", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
     public static final Item VARIANT_CHARM = new ItemGear(new Item.Settings().maxCount(1),
-            "§bPassive: §fGrants §d+50% Ionized & Spectral", "§fVariant Luck while carried in hotbar/offhand!");
+            "§bOffhand Passive: §f+50% Ionized & Spectral Luck!", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
     public static final Item CAVE_COIL = new ItemGear(new Item.Settings().maxCount(1),
-            "§6Passive: §fGrants §e+40% Cave Spawn Rate §f&", "§d+35% Cave Ore Luck §fin mining worlds!");
+            "§6Offhand Passive: §f+40% Caves & +35% Cave Ore Luck!", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
+    public static final Item OVERCLOCK_CORE = new ItemGear(new Item.Settings().maxCount(1),
+            "§cOffhand Passive: §fHaste II & +35% Pickaxe AoE Proc Rate!", "§7Equip in Left Hand (Offhand) — 1 passive gear active.");
+    public static final Item ORE_TRANSMUTER = new ItemOreTransmuter(new Item.Settings().maxCount(16));
 
     private static final Map<String, CraftableItemRecipe> ITEM_RECIPES = new LinkedHashMap<>();
 
@@ -68,6 +71,8 @@ public class ModItems {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "magnet_core"), MAGNET_CORE);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "variant_charm"), VARIANT_CHARM);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cave_coil"), CAVE_COIL);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "overclock_core"), OVERCLOCK_CORE);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "ore_transmuter"), ORE_TRANSMUTER);
 
         registerCraftableRecipes();
     }
@@ -187,7 +192,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "speed_coil",
                 "Hyper Speed Coil",
-                "[Gear] Keep in hotbar/offhand for passive Speed II & Haste I in Luna Refuge.",
+                "[Offhand Gear] Equip in Left Hand for passive Speed II & Haste I.",
                 SPEED_COIL,
                 1,
                 List.of(
@@ -202,7 +207,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "gravity_coil",
                 "Lunar Gravity Coil",
-                "[Gear] Keep in hotbar/offhand for passive Jump Boost III in Luna Refuge.",
+                "[Offhand Gear] Equip in Left Hand for passive Jump Boost III.",
                 GRAVITY_COIL,
                 1,
                 List.of(
@@ -217,7 +222,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "ore_radar",
                 "Exotic+ Ore Radar",
-                "[Gear] Right-click to scan 24m for exposed Exotic+ ores with a guide trail.",
+                "[Active Gear] Right-click to scan 24m for exposed Exotic+ ores with a trail.",
                 ORE_RADAR,
                 1,
                 List.of(
@@ -232,7 +237,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "magnet_core",
                 "Singularity Magnet",
-                "[Gear] Keep in hotbar/offhand for passive +25% Layer & Variant Luck!",
+                "[Offhand Gear] Equip in Left Hand for passive +25% Layer & Variant Luck!",
                 MAGNET_CORE,
                 1,
                 List.of(
@@ -247,7 +252,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "variant_charm",
                 "Astral Variant Charm",
-                "[Gear] Keep in hotbar/offhand for passive +50% Ionized & Spectral Variant Luck!",
+                "[Offhand Gear] Equip in Left Hand for passive +50% Ionized & Spectral Luck!",
                 VARIANT_CHARM,
                 1,
                 List.of(
@@ -262,7 +267,7 @@ public class ModItems {
         addRecipe(new CraftableItemRecipe(
                 "cave_coil",
                 "Cave Resonator Coil",
-                "[Gear] Keep in hotbar/offhand for +40% Cave Spawn Rate & +35% Cave Ore Luck!",
+                "[Offhand Gear] Equip in Left Hand for +40% Cave Spawn Rate & +35% Cave Luck!",
                 CAVE_COIL,
                 1,
                 List.of(
@@ -273,7 +278,37 @@ public class ModItems {
                 )
         ));
 
-        // 14. Utility: REx Ponder Guidebook
+        // 14. Passive Gear: Overclock Core
+        addRecipe(new CraftableItemRecipe(
+                "overclock_core",
+                "Overclock Core",
+                "[Offhand Gear] Equip in Left Hand for Haste II & +35% Pickaxe AoE Proc Rate!",
+                OVERCLOCK_CORE,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("pyroclast", OreVariant.NORMAL, 16),
+                        new ModPickaxes.RecipeIngredient("obsidian_heart", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("aetherium", OreVariant.NORMAL, 4),
+                        new ModPickaxes.RecipeIngredient("magma_titan", OreVariant.NORMAL, 2)
+                )
+        ));
+
+        // 15. Active Consumable: Alchemical Ore Transmuter
+        addRecipe(new CraftableItemRecipe(
+                "ore_transmuter",
+                "Ore Transmuter",
+                "Right-click an exposed Common->Mythic ore for 35% Ionized or 15% Spectral!",
+                ORE_TRANSMUTER,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("selenite", OreVariant.NORMAL, 12),
+                        new ModPickaxes.RecipeIngredient("jade_lotus", OreVariant.NORMAL, 6),
+                        new ModPickaxes.RecipeIngredient("amethyst_core", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("garnet", OreVariant.IONIZED, 1)
+                )
+        ));
+
+        // 16. Utility: REx Ponder Guidebook
         addRecipe(new CraftableItemRecipe(
                 "guidebook",
                 "REx Ponder Guidebook",
@@ -318,6 +353,8 @@ public class ModItems {
                     entries.add(MAGNET_CORE);
                     entries.add(VARIANT_CHARM);
                     entries.add(CAVE_COIL);
+                    entries.add(OVERCLOCK_CORE);
+                    entries.add(ORE_TRANSMUTER);
                     entries.add(ModPickaxes.DEFAULT_PICKAXE);
                     entries.add(ModPickaxes.VERDANT_PICK);
                     entries.add(ModPickaxes.LUNAR_CARVER);

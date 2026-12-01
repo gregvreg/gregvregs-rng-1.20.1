@@ -450,9 +450,9 @@ public class RngMenuScreen extends Screen {
         y += 13;
 
         context.fill(boxX + 6, y, boxX + boxW - 6, y + 1, 0x44FFFFFF);
-        y += 4;
+        y += 3;
         context.drawTextWithShadow(textRenderer, "§7Required Ores:", x, y, 0xFFAAAAAA);
-        y += 11;
+        y += 10;
 
         for (ModPickaxes.RecipeIngredient ing : recipe.ingredients()) {
             OreRegistry.OreDefinition def = OreRegistry.getById(ing.oreId());
@@ -468,7 +468,7 @@ public class RngMenuScreen extends Screen {
             context.drawTextWithShadow(textRenderer, status, x, y, 0xFFFFFFFF);
             context.drawTextWithShadow(textRenderer, progress,
                     boxX + boxW - textRenderer.getWidth(progress) - 8, y, 0xFFFFFFFF);
-            y += 11;
+            y += 10;
         }
     }
 

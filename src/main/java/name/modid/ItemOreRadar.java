@@ -123,7 +123,7 @@ public class ItemOreRadar extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        tooltip.add(Text.literal("§dRight-click §7in Luna Refuge to scan §b24m §7for"));
+        tooltip.add(Text.literal("§dRight-click §7in Natura or Luna Refuge to scan §b24m §7for"));
         tooltip.add(Text.literal("§7exposed §eExotic+ §7ores with a glowing guide trail."));
         tooltip.add(Text.literal("§8Reusable Gear • 3s Cooldown"));
     }

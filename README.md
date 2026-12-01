@@ -36,30 +36,30 @@
   - **Unfathomable+**: Unique custom spawn message per ore!
 - 🔍 **WAILA-Style Target Block HUD** — Look at any block to instantly see its 3D icon, name, variant (`⚡ Ionized` / `🌌 Spectral`), tier, and rarity.
 - 📖 **Create-Style Interactive REx Ponder Guidebook (`[K]` or Right-Click)** — A dark blueprint & brass interactive tutorial system featuring **8 illustrated chapters**, a **live 60 FPS animated Ponder diorama stage** with Play/Pause & 3-step timeline scrubbing, live Mastery progress tracking, and one-click access from the `[G]` Menu!
-- 🏆 **Mining Mastery Ranks & Active Hot Streak** — Climb through **7 Permanent Mastery Ranks** (`Novice Miner` → `Prospector` → `Deep Geologist` → `Relic Excavator` → `Abyssal Voidwalker` → `Cosmic Sovereign` → `Zenith Ascendant`) granting up to **+125% Layer Luck, +80% Cave Luck & +50% Variant Luck** permanently, plus an **Active Mining Hot Streak** (up to `+25%` bonus Layer Luck while continuously mining)!
-- ⛏️ **14 Unbreakable Dual-World Progression Pickaxes (Tier 0 → Tier 13)** weaving together **World 1 • Natura** & **Subworld 1 • Luna Refuge**:
+- 🏆 **Mining Mastery Ranks & Active Hot Streak** — Climb through **7 Permanent Mastery Ranks** (`500` → `250,000` blocks mined) granting up to **+50% Layer Luck, +35% Cave Luck & +25% Variant Luck** permanently, plus an **Active Mining Hot Streak** (up to `+15%` bonus Layer Luck while continuously mining)!
+- ⛏️ **14 Unbreakable Dual-World Progression Pickaxes (Tier 0 → Tier 13)** with **13 unique, varied AoE mining patterns** (Crescent Arcs, Forward & Sideways Twin Cones, Hollow Ice Ring Novas, Sky-Burst Orbs, Double Spiral Vortexes, Branching World Roots, and 6+1 Cosmic Starburst Orbs!):
 
 | Tier | Pickaxe | World | Layer Luck | Cave Ore / Type | Passive Ability | Proc Rate |
 | :---: | :--- | :---: | :---: | :---: | :--- | :---: |
 | `0` | **Default Pickaxe** | Starter | `×1.0` | `×1.0 / ×1.0` | — | — |
-| `1` | **Verdant Pick** | Natura | `×1.25` | `×1.15 / ×1.08` | 🌿 `3×1` Horizontal Slice | `1 / 30` |
-| `2` | **Lunar Carver** | Luna | `×1.6` | `×1.3 / ×1.15` | ✚ `3×3` Cross Slash | `1 / 27` |
-| `3` | **Basalt Crusher** | Natura | `×2.1` | `×1.7 / ×1.3` | 🔥 5-Block Forward Drill | `1 / 24` |
-| `4` | **Nostalgic Axe** | Luna | `×2.8` | `×2.1 / ×1.45` | 💥 `3×3×3` Cube Blast | `1 / 22` |
-| `5` | **Jade Excavator** | Natura | `×3.8` | `×2.8 / ×1.7` | 💠 Diamond Burst (`r=3`) | `1 / 20` |
-| `6` | **Nilaxe** | Luna | `×5.0` | `×3.6 / ×2.0` | ⚡ 8-Way Energy Rays | `1 / 19` |
-| `7` | **Obsidian Reaver** | Natura | `×6.8` | `×4.6 / ×2.4` | ⚔️ Twin X-Cross Cleave | `1 / 17` |
-| `8` | **Frostbite Maul** | Luna | `×9.0` | `×6.0 / ×2.9` | ❄️ Ice Ring Nova (`r=3`) | `1 / 16` |
-| `9` | **Marble Sovereign** | Natura | `×12.5` | `×8.0 / ×3.6` | 🌟 Vertical Light Pillar (`3×14×3`) | `1 / 15` |
-| `10` | **Celestial Striker** | Luna | `×17.0` | `×10.5 / ×4.4` | 🌀 Void Implosion Sphere (`r=4`) | `1 / 14` |
-| `11` | **Singularity Breaker** | Luna | `×24.0` | `×14.0 / ×5.4` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 13` |
-| `12` | **Gaia Worldbreaker** | Natura | `×34.0` | `×19.0 / ×6.8` | 🌳 World Root Quake Sphere (`r=6`) | `1 / 12` |
-| `13` | **Zenith Annihilator** | Dual-World | `×50.0` | `×28.0 / ×9.0` | ✨ Zenith Cataclysm Sphere (`r=7`) | `1 / 10` |
+| `1` | **Verdant Pick** | Natura | `×1.15` | `×1.1 / ×1.05` | 🌿 `3×1` Horizontal Slice | `1 / 26` |
+| `2` | **Lunar Carver** | Luna | `×1.35` | `×1.25 / ×1.12` | 🌙 Crescent Moon Arc | `1 / 24` |
+| `3` | **Basalt Crusher** | Natura | `×1.6` | `×1.45 / ×1.2` | 🔥 Forward Cone Blast | `1 / 22` |
+| `4` | **Nostalgic Axe** | Luna | `×1.9` | `×1.7 / ×1.3` | 🪓 Sideways Twin Cones | `1 / 20` |
+| `5` | **Jade Excavator** | Natura | `×2.3` | `×2.0 / ×1.42` | 💠 Diamond Octahedron (`r=3`) | `1 / 19` |
+| `6` | **Nilaxe** | Luna | `×2.8` | `×2.4 / ×1.58` | ⚡ 8-Way Energy Rays (`6m`) | `1 / 18` |
+| `7` | **Obsidian Reaver** | Natura | `×3.5` | `×2.9 / ×1.78` | ⚔️ Twin 3D X-Cross Cleave | `1 / 17` |
+| `8` | **Frostbite Maul** | Luna | `×4.4` | `×3.5 / ×2.0` | ❄️ Hollow Ice Ring Nova (`r=4`) | `1 / 16` |
+| `9` | **Marble Sovereign** | Natura | `×5.5` | `×4.2 / ×2.3` | 🌟 Twin Vertical Pillars (Up+Down) | `1 / 15` |
+| `10` | **Celestial Striker** | Luna | `×7.0` | `×5.1 / ×2.65` | ☄️ Sky-Burst Orbs (Up + 4 Sides) | `1 / 14` |
+| `11` | **Singularity Breaker** | Luna | `×9.0` | `×6.2 / ×3.0` | 🌀 Double Spiral Vortex | `1 / 13` |
+| `12` | **Gaia Worldbreaker** | Natura | `×11.5` | `×7.3 / ×3.4` | 🌳 Branching World Roots (5 Tendrils) | `1 / 12` |
+| `13` | **Zenith Annihilator** | Dual-World | `×15.0` | `×8.5 / ×3.8` | ✨ Cosmic Starburst Orbs (6+1 Spheres) | `1 / 11` |
 | `★` | **Creative Luck Pickaxe** *(Creative Only)* | Any | `×500,000` | `×250,000 / ×0.0` | None *(Not craftable, NO cave spawning)* | — |
 
 - 🖥️ **Polished In-Game Menu (`[G]`): Encyclopedia, Scrollable 14-Tier Pickaxe Forge, Items & Gears + Ore Placer** — Live discovered ore counter, **Ore Placer** (withdraw placeable Trophy Blocks), 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, `[K] Guide` button, scrollable **`Items & Gears`** tab with `Craft x1` / `Craft x5`, and **Pin Recipes**:
-  - **Passive & Reusable Gears** *(carry in hotbar or offhand)*: **Hyper Speed Coil** (`Speed II` + `Haste I`), **Lunar Gravity Coil** (`Jump Boost III`), **Exotic+ Ore Radar** (`24m` radar ping + glowing guide trail), **Singularity Magnet** (`+25%` Layer & Variant Luck), **Astral Variant Charm** (`+50%` Ionized & Spectral Variant Luck), and **Cave Resonator Coil** (`+40%` Cave Spawn Rate & `+35%` Cave Ore Luck).
-  - **Craftable Utility Consumables**: **REx Ponder Guidebook**, **Surface Recall**, **Depth Warp Core**, **Cluster Bomb** (`r=4`), **Hypernova Bomb** (`r=7`), **Cave Locator**, **Cosmic Luck Elixir** (`×2.0` Luck for 3m), and **Event Catalyst**.
+  - **Offhand Passive Gears** *(strictly Left Hand / Offhand only — 1 passive gear active at a time!)*: **Hyper Speed Coil** (`Speed II` + `Haste I`), **Lunar Gravity Coil** (`Jump Boost III`), **Singularity Magnet** (`+25%` Layer & Variant Luck), **Astral Variant Charm** (`+50%` Ionized & Spectral Luck), **Cave Resonator Coil** (`+40%` Cave Spawn Rate & `+35%` Cave Luck), and **Overclock Core** (`Haste II` + `+35%` Pickaxe AoE Proc Rate).
+  - **Active Tools & Consumables**: **Exotic+ Ore Radar** (`24m` radar ping + guide trail), **Ore Transmuter** (`35%` Ionized / `15%` Spectral in-world upgrade!), **REx Ponder Guidebook**, **Surface Recall**, **Depth Warp Core**, **Cluster Bomb** (`r=4`), **Hypernova Bomb** (`r=7`), **Cave Locator**, **Cosmic Luck Elixir** (`×2.0` Luck for 3m), and **Event Catalyst**.
 - 🏃 **Luna Refuge Mining QoL & Milestones** — Automatic **1-block player height** inside *Luna Refuge* for effortless `1×1` tunneling, **automatic ambient Night Vision**, **No Fall Damage**, **auto-saturation**, **Rarity-Priority Spawn Banners**, active Gear HUD badges, and **Mining Milestones** (`100` → `100,000` blocks mined!).
 - 🌠 **5 Topbar Server Events & Automatic Mine Reset** — Timed **Meteor Shower**, **Ion Storm**, **Cave Surge**, **Cosmic Eclipse** (`×3.0` Layer & `×2.0` Cave Luck), and **Prismatic Bloom** (`×4.0` Variant Chance & `×1.5` Layer Luck), plus automatic Mine Reset at `100%` capacity.
 

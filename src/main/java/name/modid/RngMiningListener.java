@@ -54,8 +54,8 @@ public class RngMiningListener {
         int streak = (now - prev <= 4000L) ? Math.min(50, STREAK_COUNT.getOrDefault(playerId, 0) + 1) : 1;
         STREAK_COUNT.put(playerId, streak);
         STREAK_LAST_MS.put(playerId, now);
-        // Up to +25% Layer Luck at 50x streak
-        return 1.0f + (streak * 0.005f);
+        // Up to +15% Layer Luck at 50x streak
+        return 1.0f + (streak * 0.003f);
     }
 
     public static void register() {
@@ -107,8 +107,9 @@ public class RngMiningListener {
             Set<BlockPos> minedPositions = new HashSet<>();
             minedPositions.add(pos.toImmutable());
 
-            // Pickaxe AoE passive proc
-            if (pickaxe.explosionType > 0 && random.nextFloat() < pickaxe.procRate) {
+            // Pickaxe AoE passive proc (boosted by Offhand Overclock Core!)
+            float effectiveProc = pickaxe.procRate * LunaPlayerQoL.getGearProcRateBonus(serverPlayer);
+            if (pickaxe.explosionType > 0 && random.nextFloat() < effectiveProc) {
                 List<BlockPos> targets = collectAoETargets(pickaxe.explosionType, pos, serverPlayer.getHorizontalFacing());
                 if (!targets.isEmpty()) {
                     executeBatchAoE(
@@ -226,20 +227,30 @@ public class RngMiningListener {
 
     private static List<BlockPos> collectAoETargets(int explosionType, BlockPos center, Direction facing) {
         List<BlockPos> targets = new ArrayList<>();
+        Direction left = facing.rotateYCounterclockwise();
+        Direction right = facing.rotateYClockwise();
         switch (explosionType) {
             case 1 -> {
-                for (int x = -1; x <= 1; x++) {
-                    for (int y = -1; y <= 1; y++) {
-                        for (int z = -1; z <= 1; z++) {
-                            if (x == 0 && y == 0 && z == 0) continue;
-                            targets.add(center.add(x, y, z));
+                // T4 Nostalgic Axe: Sideways Twin Cones (blasting left & right cones!)
+                for (int side : new int[]{-1, 1}) {
+                    Direction dir = side < 0 ? left : right;
+                    for (int dist = 1; dist <= 4; dist++) {
+                        int r = Math.min(2, dist / 2);
+                        BlockPos base = center.offset(dir, dist);
+                        for (int dy = -r; dy <= r; dy++) {
+                            for (int df = -r; df <= r; df++) {
+                                if (dy * dy + df * df <= r * r + 1) {
+                                    targets.add(base.offset(facing, df).up(dy));
+                                }
+                            }
                         }
                     }
                 }
             }
             case 2 -> {
+                // T6 Nilaxe: 8-Way Horizontal Energy Rays (6 blocks outward)
                 for (int[] dir : EIGHT_DIRECTIONS) {
-                    for (int dist = 1; dist <= 5; dist++) {
+                    for (int dist = 1; dist <= 6; dist++) {
                         targets.add(new BlockPos(
                                 center.getX() + dir[0] * dist,
                                 center.getY(),
@@ -249,40 +260,77 @@ public class RngMiningListener {
                 }
             }
             case 3 -> {
-                for (int x = -1; x <= 1; x++) {
-                    for (int z = -1; z <= 1; z++) {
-                        for (int y = 0; y >= -13; y--) {
-                            if (x == 0 && y == 0 && z == 0) continue;
-                            targets.add(center.add(x, y, z));
+                // T9 Marble Sovereign: Twin Vertical Pillars (Up +6 & Down -10)
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        for (int dy = -10; dy <= 6; dy++) {
+                            if (dx == 0 && dy == 0 && dz == 0) continue;
+                            if (Math.abs(dx) + Math.abs(dz) <= 1 || dy % 2 == 0) {
+                                targets.add(center.add(dx, dy, dz));
+                            }
                         }
                     }
                 }
             }
-            case 4 -> addSphere(targets, center, 4);
+            case 4 -> {
+                // T10 Celestial Striker: Sky-Burst Orbs (5 mini-spheres firing UP + 4 horizontal sides!)
+                addSphere(targets, center.up(4), 2);
+                addSphere(targets, center.north(4), 2);
+                addSphere(targets, center.south(4), 2);
+                addSphere(targets, center.east(4), 2);
+                addSphere(targets, center.west(4), 2);
+                // Connecting energy trails
+                for (int d = 1; d <= 3; d++) {
+                    targets.add(center.up(d));
+                    targets.add(center.north(d));
+                    targets.add(center.south(d));
+                    targets.add(center.east(d));
+                    targets.add(center.west(d));
+                }
+            }
             case 5 -> {
-                for (int d = -2; d <= 2; d++) {
-                    if (d == 0) continue;
-                    targets.add(center.add(d, 0, 0));
-                    targets.add(center.add(0, 0, d));
-                    targets.add(center.add(0, d, 0));
+                // T2 Lunar Carver: Crescent Moon Arc (curved sweep in front of player)
+                for (int i = -3; i <= 3; i++) {
+                    int fwd = 2 - (i * i) / 4;
+                    BlockPos p = center.offset(facing, fwd).offset(right, i);
+                    if (!p.equals(center)) targets.add(p);
+                    if (Math.abs(i) <= 2) {
+                        targets.add(p.up());
+                    }
                 }
             }
             case 6 -> {
-                for (int x = -3; x <= 3; x++) {
-                    for (int z = -3; z <= 3; z++) {
-                        if (x * x + z * z > 10) continue;
-                        for (int y = -1; y <= 1; y++) {
-                            if (x == 0 && y == 0 && z == 0) continue;
-                            targets.add(center.add(x, y, z));
+                // T8 Frostbite Maul: Hollow Ice Ring Nova (r=4 shockwave ring!)
+                for (int x = -4; x <= 4; x++) {
+                    for (int z = -4; z <= 4; z++) {
+                        int dSq = x * x + z * z;
+                        if (dSq >= 6 && dSq <= 17) {
+                            for (int y = -1; y <= 1; y++) {
+                                targets.add(center.add(x, y, z));
+                            }
                         }
                     }
                 }
             }
-            case 7 -> addSphere(targets, center, 5);
+            case 7 -> {
+                // T11 Singularity Breaker: Double Spiral Vortex (twin twisting helices!)
+                for (int step = 1; step <= 14; step++) {
+                    double angle1 = step * 0.65;
+                    double angle2 = angle1 + Math.PI;
+                    double rad = 1.4 + step * 0.16;
+                    int y = -(step / 2) + 2;
+                    for (double ang : new double[]{angle1, angle2}) {
+                        int ox = (int) Math.round(Math.cos(ang) * rad);
+                        int oz = (int) Math.round(Math.sin(ang) * rad);
+                        BlockPos bp = center.add(ox, y, oz);
+                        targets.add(bp);
+                        targets.add(bp.up());
+                    }
+                }
+                addSphere(targets, center, 2);
+            }
             case 8 -> {
-                // 3x1 Horizontal Slice (Verdant Pick)
-                Direction left = facing.rotateYCounterclockwise();
-                Direction right = facing.rotateYClockwise();
+                // T1 Verdant Pick: 3x1 Horizontal Slice
                 targets.add(center.offset(left));
                 targets.add(center.offset(right));
                 targets.add(center.offset(facing));
@@ -290,15 +338,21 @@ public class RngMiningListener {
                 targets.add(center.offset(facing).offset(right));
             }
             case 9 -> {
-                // 5-Block Forward Drill (Basalt Crusher)
-                for (int d = 1; d <= 5; d++) {
-                    BlockPos step = center.offset(facing, d);
-                    targets.add(step);
-                    targets.add(step.down());
+                // T3 Basalt Crusher: Forward Cone Blast (widens forward along player look!)
+                for (int dist = 1; dist <= 4; dist++) {
+                    int r = (dist <= 1) ? 0 : (dist <= 3 ? 1 : 2);
+                    BlockPos base = center.offset(facing, dist);
+                    for (int side = -r; side <= r; side++) {
+                        for (int dy = -r; dy <= r; dy++) {
+                            if (side * side + dy * dy <= r * r + 1) {
+                                targets.add(base.offset(right, side).up(dy));
+                            }
+                        }
+                    }
                 }
             }
             case 10 -> {
-                // Diamond Burst r=3 (Jade Excavator — Manhattan distance <= 3)
+                // T5 Jade Excavator: Diamond Octahedron (Manhattan r=3)
                 for (int x = -3; x <= 3; x++) {
                     for (int y = -3; y <= 3; y++) {
                         for (int z = -3; z <= 3; z++) {
@@ -311,8 +365,8 @@ public class RngMiningListener {
                 }
             }
             case 11 -> {
-                // Twin X-Cross Cleave (Obsidian Reaver — 3D diagonal arms)
-                for (int d = -3; d <= 3; d++) {
+                // T7 Obsidian Reaver: Twin 3D X-Cross Cleave
+                for (int d = -4; d <= 4; d++) {
                     if (d == 0) continue;
                     targets.add(center.add(d, 0, d));
                     targets.add(center.add(d, 0, -d));
@@ -322,8 +376,41 @@ public class RngMiningListener {
                     targets.add(center.add(0, d, -d));
                 }
             }
-            case 12 -> addSphere(targets, center, 6); // Gaia Worldbreaker (r=6)
-            case 13 -> addSphere(targets, center, 7); // Zenith Annihilator (r=7)
+            case 12 -> {
+                // T12 Gaia Worldbreaker: Branching World Roots (5 winding root tendrils!)
+                for (int root = 0; root < 5; root++) {
+                    double baseAng = root * (Math.PI * 2.0 / 5.0);
+                    for (int step = 1; step <= 8; step++) {
+                        double ang = baseAng + Math.sin(step * 0.7) * 0.35;
+                        int ox = (int) Math.round(Math.cos(ang) * step);
+                        int oz = (int) Math.round(Math.sin(ang) * step);
+                        int oy = (step % 3 == 0 ? -1 : 0) - (step / 4);
+                        BlockPos bp = center.add(ox, oy, oz);
+                        targets.add(bp);
+                        targets.add(bp.up());
+                        targets.add(bp.down());
+                    }
+                }
+                addSphere(targets, center, 2);
+            }
+            case 13 -> {
+                // T13 Zenith Annihilator: Cosmic Starburst Orbs (Center + 6 Floating Spheres: Up, Down, N, S, E, W!)
+                addSphere(targets, center, 2);
+                addSphere(targets, center.up(5), 2);
+                addSphere(targets, center.down(5), 2);
+                addSphere(targets, center.north(5), 2);
+                addSphere(targets, center.south(5), 2);
+                addSphere(targets, center.east(5), 2);
+                addSphere(targets, center.west(5), 2);
+                for (int d = 1; d <= 4; d++) {
+                    targets.add(center.up(d));
+                    targets.add(center.down(d));
+                    targets.add(center.north(d));
+                    targets.add(center.south(d));
+                    targets.add(center.east(d));
+                    targets.add(center.west(d));
+                }
+            }
             default -> {
             }
         }
@@ -411,7 +498,7 @@ public class RngMiningListener {
         float bestLayerLuck = 1.5f;
         for (int i = 0; i < 9; i++) {
             ItemStack s = player.getInventory().getStack(i);
-            if (s.getItem() instanceof LunaPickaxe pick) {
+            if (s.getItem() instanceof LunaPickaxe pick && pick.tier < 99) {
                 bestLayerLuck = Math.max(bestLayerLuck, pick.layerLuck);
             }
         }

@@ -102,12 +102,17 @@ public class ItemDepthWarp extends Item {
                 }
             }
         }
-        // Ensure a solid floor block beneath the player
+        // Ensure a solid floor block beneath the player matching the current dimension's layer!
         BlockPos floor = dest.down();
         if (sw.getBlockState(floor).isAir()) {
-            sw.setBlockState(floor, MineLayer.atDepth(MineLayer.depthFromY(targetY)).getDefaultOreId() != null
-                    ? OreRegistry.getLayerDefault(MineLayer.atDepth(MineLayer.depthFromY(targetY))).block().getDefaultState()
-                    : ModBlocks.MOON_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+            int destDepth = MineLayer.depthFromY(targetY);
+            OreRegistry.OreDefinition floorDef = inNatura
+                    ? OreRegistry.getById(NaturaLayer.atDepth(destDepth).getDefaultOreId())
+                    : OreRegistry.getLayerDefault(MineLayer.atDepth(destDepth));
+            BlockState floorState = floorDef != null
+                    ? floorDef.block().getDefaultState()
+                    : (inNatura ? ModBlocks.NATURA_STONE.getDefaultState() : ModBlocks.MOON_STONE.getDefaultState());
+            sw.setBlockState(floor, floorState, Block.NOTIFY_LISTENERS);
         }
 
         player.teleport(sw, tx + 0.5, targetY + 0.1, tz + 0.5, player.getYaw(), player.getPitch());
@@ -125,7 +130,7 @@ public class ItemDepthWarp extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        tooltip.add(Text.literal("§bRight-click §7in Luna Refuge to warp directly"));
+        tooltip.add(Text.literal("§bRight-click §7in Natura or Luna Refuge to warp directly"));
         tooltip.add(Text.literal("§7to the next deeper layer (carves safe chamber). §8(Consumable)"));
     }
 }

@@ -70,7 +70,7 @@ public class ItemSurfaceRecall extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        tooltip.add(Text.literal("§bRight-click §7inside Luna Refuge to teleport"));
+        tooltip.add(Text.literal("§bRight-click §7in Natura or Luna Refuge to teleport"));
         tooltip.add(Text.literal("§7instantly back to the surface. §8(Consumable)"));
     }
 }

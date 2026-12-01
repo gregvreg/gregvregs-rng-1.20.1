@@ -18,8 +18,8 @@ import java.util.Locale;
  */
 public class GuidebookScreen extends Screen {
 
-    private static final int PANEL_W = 416;
-    private static final int PANEL_H = 246;
+    private static final int PANEL_W = 432;
+    private static final int PANEL_H = 254;
     private static final int STEP_DURATION_TICKS = 110; // 5.5s per Ponder step
     private static final NumberFormat NUM_FMT = NumberFormat.getIntegerInstance(Locale.US);
 
@@ -103,14 +103,12 @@ public class GuidebookScreen extends Screen {
                                         "§7Open §e[G] → Pickaxes §7and scroll to inspect every tier & Pin Recipes."
                                 )),
                                 new PonderStep("2. Unique AoE Mining Abilities", List.of(
-                                        "§fHigher pickaxes trigger §613 distinct AoE shapes§f: Horizontal Slices,",
-                                        "§fForward Drills, Cross Slashes, Diamond Bursts, Ice Novas & Spheres!",
+                                        "§fHigher pickaxes trigger §613 distinct AoE shapes§f: Crescent Arcs, Forward & Sideways Cones, Sky-Burst Orbs, Double Spirals & World Roots!",
                                         "§7AoE blasts auto-collect ores and §aNEVER destroy Exotic+ blocks§7."
                                 )),
                                 new PonderStep("3. Endgame Scaling", List.of(
-                                        "§fTier 12 §aGaia Worldbreaker §7(x34 Luck, r=6 Quake) §fand Tier 13",
-                                        "§dZenith Annihilator §7(x50 Luck, r=7 Cataclysm) §funlock Zenith hunting!",
-                                        "§7Combine with Mastery Ranks & Elixirs for massive stacked Luck."
+                                        "§fT12 §aGaia Worldbreaker §7(x11.5 Luck) §f& T13 §dZenith Annihilator §7(x15 Luck, 6+1 Cosmic Orbs) §fpush your hunt for Zenith ores!",
+                                        "§7Stack with Mastery, Offhand Gear, Events & Elixirs."
                                 ))
                         )
                 ),
@@ -121,19 +119,15 @@ public class GuidebookScreen extends Screen {
                         0xFFD873FF,
                         List.of(
                                 new PonderStep("1. Permanent Mining Mastery Ranks", List.of(
-                                        "§fEvery block you mine counts toward §e7 Permanent Mastery Ranks§f:",
-                                        "§7Novice → §aProspector §7→ §bGeologist §7→ §9Excavator §7→ §5Voidwalker",
-                                        "§7→ §6Cosmic Sovereign §7→ §d§lZenith Ascendant §7(up to §e+125% Layer Luck§7)!"
+                                        "§fEvery mined block climbs §e7 Permanent Mastery Ranks §7(500 → 250,000 blocks)§f up to §d§lZenith Ascendant §7(+50% Layer, +35% Cave, +25% Variant)!"
                                 )),
                                 new PonderStep("2. Active Mining Hot Streak", List.of(
-                                        "§fMining continuously builds a §6🔥 Hot Streak §f(up to §e50x§f)!",
-                                        "§fAt max streak you gain an extra §a+25% Layer Luck §fwhile digging.",
+                                        "§fMining continuously builds a §6🔥 Hot Streak §f(up to §e50x§f) granting an extra §a+15% Layer Luck §fwhile digging!",
                                         "§7Pause for more than 4 seconds and the streak cools down."
                                 )),
                                 new PonderStep("3. Multiplicative Stacking", List.of(
-                                        "§fFinal Layer Luck = §bPickaxe §7× §dEvent §7× §eMastery §7× §aStreak",
-                                        "§7× §5Gears §7× §bCosmic Luck Elixir§f!",
-                                        "§7Check your live rank & next milestone right on the Mining HUD."
+                                        "§fLayer Luck = §bPickaxe §7× §dEvent §7× §eMastery §7× §aStreak §7× §5Offhand Gear §7× §bLuck Elixir§f!",
+                                        "§7Check your live Effective Luck right on the Mining HUD."
                                 ))
                         )
                 ),
@@ -144,41 +138,38 @@ public class GuidebookScreen extends Screen {
                         0xFF55E6FF,
                         List.of(
                                 new PonderStep("1. Forward-Carving Caverns", List.of(
-                                        "§fAs you mine deeper, caves carve §eforward along your look direction§f",
-                                        "§fwith a clean 2-block doorway—never swallowing your tunnel!",
+                                        "§fAs you mine deeper, caves carve §eforward along your look vector §fwith a clean 2-block doorway—never swallowing your tunnel!",
                                         "§7Discovery is silent with a clean actionbar alert."
                                 )),
                                 new PonderStep("2. Strict Cave Isolation", List.of(
-                                        "§b• Frozen Cave: §fFrozen Ice + Frostbite, Glacier Heart & §bCryo Monarch§f.",
-                                        "§d• Geode Cave: §fGeode Stone + Geode Crystal, Amethyst & §dGeode Leviathan§f.",
-                                        "§5• Prismatic Cave: §fChroma Shard, Prismara & §dChromatic Nexus§f."
+                                        "§b• Frozen: §fFrostbite, Glacier Heart & §bCryo Monarch",
+                                        "§d• Geode: §fGeode Crystal, Amethyst & §dGeode Leviathan",
+                                        "§5• Prismatic: §fChroma Shard, Prismara & §dChromatic Nexus"
                                 )),
                                 new PonderStep("3. Gilded Vaults & Cave Hunting", List.of(
-                                        "§6• Gilded Cave: §fGilded Relic, Aurelia, §eSovereign Aurora §f+ cross-layer",
-                                        "§fExotic+ ores at §e2.5x reduced rarity§f!",
-                                        "§7Use §bCave Locator §7and §6Cave Resonator Coil §7to spawn more caves."
+                                        "§6• Gilded Cave: §fGilded Relic, Aurelia, §eSovereign Aurora §f+ cross-layer Exotic+ ores at §e2.5x reduced rarity§f!",
+                                        "§7Equip §6Cave Coil §7in your Left Hand to boost caves!"
                                 ))
                         )
                 ),
                 new Chapter(
                         "Gears & Items",
-                        "Passive Coils, Bombs & Utilities",
+                        "Offhand Gears, Bombs & Utilities",
                         ModItems.ORE_RADAR,
                         0xFFFF8844,
                         List.of(
-                                new PonderStep("1. Passive Hotbar/Offhand Gears", List.of(
-                                        "§e• Hyper Speed Coil: §fSpeed II + Haste I   §b• Gravity Coil: §fJump III",
-                                        "§5• Singularity Magnet: §f+25% Layer & Variant Luck",
-                                        "§d• Astral Variant Charm: §f+50% Ionized/Spectral  §6• Cave Coil: §f+40% Caves"
+                                new PonderStep("1. Offhand Passive Gears (Left Hand Only!)", List.of(
+                                        "§fOnly §e1 Passive Gear §fworks at a time — equip it in your §bLeft Hand (Offhand)§f!",
+                                        "§eSpeed Coil§7, §bGravity Coil§7, §dMagnet§7, §bVariant Charm§7, §6Cave Coil §7or §cOverclock Core (+35% AoE)§7."
                                 )),
-                                new PonderStep("2. Active Tools & Radar", List.of(
-                                        "§b• Exotic+ Ore Radar: §fScans 24m for exposed Exotic+ ores with a trail.",
-                                        "§a• Surface Recall: §fInstant warp back to Natura or Luna surface.",
-                                        "§d• Depth Warp Core: §fJumps straight down to the next deeper layer!"
+                                new PonderStep("2. Active Tools & Alchemical Transmuter", List.of(
+                                        "§b• Ore Radar: §fScans 24m for exposed Exotic+ ores.",
+                                        "§d• Ore Transmuter: §fRight-click Common→Mythic ore for §b35% Ionized §for §d15% Spectral§f!",
+                                        "§a• Surface Recall §f& §dDepth Warp Core §ffor fast travel."
                                 )),
                                 new PonderStep("3. Bombs, Elixirs & Catalysts", List.of(
                                         "§c• Cluster Bomb (r=4) §f& §6Hypernova Bomb (r=7)§f: Huge safe blasts.",
-                                        "§b• Cosmic Luck Elixir: §f2x Layer & Cave Luck for 3m (stacks to 10m).",
+                                        "§b• Cosmic Luck Elixir: §f2x Layer & Cave Luck (stacks to 10m).",
                                         "§5• Event Catalyst: §fTriggers a random Topbar Server Event!"
                                 ))
                         )
@@ -351,18 +342,22 @@ public class GuidebookScreen extends Screen {
         int stageH = 98;
         renderBlueprintStage(ctx, stageX, stageY, stageW, stageH, ch, delta);
 
-        // Step tutorial card (bottom right)
+        // Step tutorial card (bottom right) — auto word-wrapped so text NEVER overflows the frame!
         int cardY = top + 157;
-        int cardH = 62;
+        int cardH = 70;
         ctx.fill(stageX, cardY, stageX + stageW, cardY + cardH, 0xCC0D121E);
         drawBorder(ctx, stageX, cardY, stageW, cardH, (ch.accentColor() & 0x00FFFFFF) | 0x88000000);
 
         PonderStep step = ch.steps().get(Math.min(activeStep, ch.steps().size() - 1));
-        ctx.drawTextWithShadow(textRenderer, "§e" + step.headline(), stageX + 8, cardY + 7, 0xFFFFFF);
-        int lineY = cardY + 21;
+        ctx.drawTextWithShadow(textRenderer, "§e" + step.headline(), stageX + 8, cardY + 6, 0xFFFFFF);
+        int lineY = cardY + 19;
+        int maxWrapW = stageW - 16;
         for (String line : step.lines()) {
-            ctx.drawTextWithShadow(textRenderer, line, stageX + 8, lineY, 0xDDDDDD);
-            lineY += 12;
+            for (net.minecraft.text.OrderedText wrapped : textRenderer.wrapLines(Text.literal(line), maxWrapW)) {
+                if (lineY > cardY + cardH - 11) break;
+                ctx.drawTextWithShadow(textRenderer, wrapped, stageX + 8, lineY, 0xDDDDDD);
+                lineY += 10;
+            }
         }
 
         super.render(ctx, mouseX, mouseY, delta);
@@ -527,16 +522,16 @@ public class GuidebookScreen extends Screen {
     private void renderPonderGears(DrawContext ctx, int x, int y, int w, int h, int cx, int cy, float t) {
         ItemConvertible[] gears = {
                 ModItems.SPEED_COIL, ModItems.GRAVITY_COIL, ModItems.MAGNET_CORE,
-                ModItems.VARIANT_CHARM, ModItems.CAVE_COIL, ModItems.ORE_RADAR
+                ModItems.VARIANT_CHARM, ModItems.CAVE_COIL, ModItems.OVERCLOCK_CORE
         };
         for (int i = 0; i < gears.length; i++) {
             double ang = t * 1.1 + i * (Math.PI * 2.0 / gears.length);
-            int gx = cx + (int) Math.round(Math.cos(ang) * 76.0) - 8;
+            int gx = cx + (int) Math.round(Math.cos(ang) * 78.0) - 8;
             int gy = cy + (int) Math.round(Math.sin(ang) * 24.0) - 8;
             ctx.drawItem(new ItemStack(gears[i]), gx, gy);
         }
-        ctx.drawCenteredTextWithShadow(textRenderer, "§6Hotbar / Offhand", cx, cy - 5, 0xFFFFFF);
-        ctx.drawCenteredTextWithShadow(textRenderer, "§7Passive Synergy", cx, cy + 5, 0xAAAAAA);
+        ctx.drawCenteredTextWithShadow(textRenderer, "§6Left Hand (Offhand)", cx, cy - 5, 0xFFFFFF);
+        ctx.drawCenteredTextWithShadow(textRenderer, "§71 Active Gear Only", cx, cy + 5, 0xAAAAAA);
     }
 
     private void renderPonderEventsExotic(DrawContext ctx, int x, int y, int w, int h, int cx, int cy, float t) {

@@ -48,10 +48,10 @@ public class ItemCaveLocator extends Item {
         ServerWorld sw = (ServerWorld) world;
         float caveTypeLuck = 1.5f;
         float caveOreLuck = 1.5f;
-        // Check offhand or hotbar for best LunaPickaxe
+        // Check hotbar for best non-Creative LunaPickaxe
         for (int i = 0; i < 9; i++) {
             ItemStack s = player.getInventory().getStack(i);
-            if (s.getItem() instanceof LunaPickaxe pick) {
+            if (s.getItem() instanceof LunaPickaxe pick && pick.tier < 99) {
                 caveTypeLuck = Math.max(caveTypeLuck, pick.caveTypeLuck);
                 caveOreLuck = Math.max(caveOreLuck, pick.caveOreLuck);
             }
@@ -75,7 +75,7 @@ public class ItemCaveLocator extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-        tooltip.add(Text.literal("§dRight-click §7underground in Luna Refuge to uncover"));
-        tooltip.add(Text.literal("§7a themed cave ahead of you (boosted Cave Type Luck). §8(Consumable)"));
+        tooltip.add(Text.literal("§dRight-click §7underground in Natura or Luna Refuge to"));
+        tooltip.add(Text.literal("§7uncover a themed cave ahead of you. §8(Consumable)"));
     }
 }

@@ -58,104 +58,104 @@ public class ModPickaxes {
     public static final LunaPickaxe VERDANT_PICK = new LunaPickaxe(
             "verdant_pick", 1, createMaterial(11.5f), 1, -2.8f,
             new Item.Settings(),
-            1.25f, 1.15f, 1.08f,
-            8, 1 / 30f, "3x1 Horizontal Slice"
+            1.15f, 1.1f, 1.05f,
+            8, 1 / 26f, "3x1 Horizontal Slice"
     );
 
     // Tier 2 — Luna Early (Moon Stone)
     public static final LunaPickaxe LUNAR_CARVER = new LunaPickaxe(
             "lunar_carver", 2, createMaterial(13.0f), 1, -2.8f,
             new Item.Settings(),
-            1.6f, 1.3f, 1.15f,
-            5, 1 / 27f, "3x3 Cross Slash"
+            1.35f, 1.25f, 1.12f,
+            5, 1 / 24f, "Crescent Moon Arc"
     );
 
     // Tier 3 — Natura Mid-Early (Basalt / Granite)
     public static final LunaPickaxe BASALT_CRUSHER = new LunaPickaxe(
             "basalt_crusher", 3, createMaterial(15.0f), 1, -2.75f,
             new Item.Settings(),
-            2.1f, 1.7f, 1.3f,
-            9, 1 / 24f, "5-Block Forward Drill"
+            1.6f, 1.45f, 1.2f,
+            9, 1 / 22f, "Forward Cone Blast"
     );
 
     // Tier 4 — Luna Mid-Early (Moon Stone)
     public static final LunaPickaxe NOSTALGIC_AXE = new LunaPickaxe(
             "nostalgic_axe", 4, createMaterial(17.0f), 1, -2.75f,
             new Item.Settings(),
-            2.8f, 2.1f, 1.45f,
-            1, 1 / 22f, "3x3x3 Cube Blast"
+            1.9f, 1.7f, 1.3f,
+            1, 1 / 20f, "Sideways Twin Cones"
     );
 
     // Tier 5 — Natura Mid (Granite / Diorite)
     public static final LunaPickaxe JADE_EXCAVATOR = new LunaPickaxe(
             "jade_excavator", 5, createMaterial(19.5f), 2, -2.7f,
             new Item.Settings(),
-            3.8f, 2.8f, 1.7f,
-            10, 1 / 20f, "Diamond Burst (r=3)"
+            2.3f, 2.0f, 1.42f,
+            10, 1 / 19f, "Diamond Octahedron (r=3)"
     );
 
     // Tier 6 — Luna Mid (Moon Mantle)
     public static final LunaPickaxe NILAXE = new LunaPickaxe(
             "nilaxe", 6, createMaterial(22.0f), 2, -2.65f,
             new Item.Settings(),
-            5.0f, 3.6f, 2.0f,
-            2, 1 / 19f, "8-Way Energy Rays"
+            2.8f, 2.4f, 1.58f,
+            2, 1 / 18f, "8-Way Energy Rays (6m)"
     );
 
     // Tier 7 — Natura Deep (Obsidian)
     public static final LunaPickaxe OBSIDIAN_REAVER = new LunaPickaxe(
             "obsidian_reaver", 7, createMaterial(25.0f), 2, -2.6f,
             new Item.Settings(),
-            6.8f, 4.6f, 2.4f,
-            11, 1 / 17f, "Twin X-Cross Cleave"
+            3.5f, 2.9f, 1.78f,
+            11, 1 / 17f, "Twin 3D X-Cross Cleave"
     );
 
     // Tier 8 — Luna Frozen / Mantle
     public static final LunaPickaxe FROSTBITE_MAUL = new LunaPickaxe(
             "frostbite_maul", 8, createMaterial(28.0f), 2, -2.55f,
             new Item.Settings(),
-            9.0f, 6.0f, 2.9f,
-            6, 1 / 16f, "Ice Ring Nova (r=3)"
+            4.4f, 3.5f, 2.0f,
+            6, 1 / 16f, "Hollow Ice Ring Nova (r=4)"
     );
 
     // Tier 9 — Natura Deep (Marble / Mantle)
     public static final LunaPickaxe MARBLE_SOVEREIGN = new LunaPickaxe(
             "marble_sovereign", 9, createMaterial(32.0f), 3, -2.5f,
             new Item.Settings(),
-            12.5f, 8.0f, 3.6f,
-            3, 1 / 15f, "Vertical Light Pillar (3x14x3)"
+            5.5f, 4.2f, 2.3f,
+            3, 1 / 15f, "Twin Vertical Pillars (Up+Down)"
     );
 
     // Tier 10 — Luna Deep (Moon Core)
     public static final LunaPickaxe CELESTIAL_STRIKER = new LunaPickaxe(
             "celestial_striker", 10, createMaterial(36.0f), 3, -2.45f,
             new Item.Settings(),
-            17.0f, 10.5f, 4.4f,
-            4, 1 / 14f, "Void Implosion Sphere (r=4)"
+            7.0f, 5.1f, 2.65f,
+            4, 1 / 14f, "Sky-Burst Orbs (Up + 4 Sides)"
     );
 
     // Tier 11 — Luna Abyss (Rocc)
     public static final LunaPickaxe SINGULARITY_BREAKER = new LunaPickaxe(
             "singularity_breaker", 11, createMaterial(41.0f), 3, -2.35f,
             new Item.Settings(),
-            24.0f, 14.0f, 5.4f,
-            7, 1 / 13f, "Cosmic Supernova Sphere (r=5)"
+            9.0f, 6.2f, 3.0f,
+            7, 1 / 13f, "Double Spiral Vortex"
     );
 
     // Tier 12 — Natura Core Endgame (Outer / Inner Core)
     public static final LunaPickaxe GAIA_WORLDBREAKER = new LunaPickaxe(
             "gaia_worldbreaker", 12, createMaterial(47.0f), 4, -2.25f,
             new Item.Settings(),
-            34.0f, 19.0f, 6.8f,
-            12, 1 / 12f, "World Root Quake Sphere (r=6)"
+            11.5f, 7.3f, 3.4f,
+            12, 1 / 12f, "Branching World Roots (5 Tendrils)"
     );
 
     // Tier 13 — Ultimate Dual-World Endgame
     public static final LunaPickaxe ZENITH_ANNIHILATOR = new LunaPickaxe(
             "zenith_annihilator", 13, createMaterial(55.0f), 4, -2.15f,
             new Item.Settings(),
-            50.0f, 28.0f, 9.0f,
-            13, 1 / 10f, "Zenith Cataclysm Sphere (r=7)"
+            15.0f, 8.5f, 3.8f,
+            13, 1 / 11f, "Cosmic Starburst Orbs (6+1 Spheres)"
     );
 
     // Creative-only ultra-luck pickaxe (NOT craftable, NO AoE ability, NO cave spawning)
