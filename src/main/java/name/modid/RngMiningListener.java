@@ -147,8 +147,8 @@ public class RngMiningListener {
                 }
             }
 
-            // Cave generation roll
-            if (pos.getY() <= SURFACE_Y - 3) {
+            // Cave generation roll (Creative Luck Pickaxe NEVER spawns caves to avoid flooding 20,000+ rare blocks!)
+            if (pos.getY() <= SURFACE_Y - 3 && pickaxe != ModPickaxes.CREATIVE_PICKAXE && pickaxe.tier < 99) {
                 float caveChance = BASE_CAVE_CHANCE * activeEvent.getCaveSpawnMult()
                         * LunaPlayerQoL.getGearCaveSpawnBonus(serverPlayer);
                 if (random.nextFloat() < caveChance) {
@@ -479,48 +479,55 @@ public class RngMiningListener {
         double cy = pos.getY() + 0.5;
         double cz = pos.getZ() + 0.5;
 
-        // Escalating tier-specific WOW spawn particles & sounds
+        // Escalating tier-specific WOW spawn particles & authentic REx: Reincarnated tier spawn sounds
         switch (tier) {
             case EXOTIC -> {
-                // Exotic ("chill"): faint deep boom + subtle icy-blue/gold sparkle ring
                 world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 16, 0.7, 0.7, 0.7, 0.04);
                 world.spawnParticles(ParticleTypes.SNOWFLAKE, cx, cy, cz, 14, 0.8, 0.8, 0.8, 0.02);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_AMBIENT, SoundCategory.PLAYERS, 0.9f, 0.6f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, SoundCategory.PLAYERS, 0.8f, 0.75f);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_EXOTIC, SoundCategory.PLAYERS, 1.0f, 1.0f);
             }
             case EXQUISITE -> {
-                // Exquisite ("heartbeat"): deep double pulse + glowing beacon ring
                 world.spawnParticles(ParticleTypes.END_ROD, cx, cy, cz, 26, 0.9, 0.9, 0.9, 0.06);
                 world.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME, cx, cy, cz, 20, 0.7, 0.7, 0.7, 0.04);
-                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_WARDEN_HEARTBEAT, SoundCategory.PLAYERS, 1.0f, 0.9f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.9f, 1.15f);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_EXQUISITE, SoundCategory.PLAYERS, 1.0f, 1.0f);
             }
             case TRANSCENDENT -> {
-                // Transcendent ("ringing"): resonant high chime + tall vertical light pillar
                 world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.2, cz, 36, 0.35, 1.8, 0.35, 0.07);
                 world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 24, 0.7, 1.0, 0.7, 0.12);
                 world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, cx, cy, cz, 24, 0.9, 0.9, 0.9, 0.12);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_BELL_RESONATE, SoundCategory.PLAYERS, 1.0f, 1.45f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.95f, 1.1f);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_TRANSCENDENT, SoundCategory.PLAYERS, 1.0f, 1.0f);
             }
             case ENIGMATIC -> {
-                // Enigmatic ("blur"): sudden loud resonant ring + thunder + cosmic vortex
                 world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 45, 1.1, 1.1, 1.1, 0.06);
                 world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 35, 0.8, 1.4, 0.8, 0.15);
                 world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.5, cz, 40, 0.4, 2.2, 0.4, 0.08);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.PLAYERS, 0.95f, 1.2f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.75f, 1.2f);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_ENIGMATIC, SoundCategory.PLAYERS, 1.0f, 1.0f);
             }
-            default -> {
-                // Unfathomable / Otherworldly / Imaginary / Zenith: cataclysmic cosmic spectacle!
+            case UNFATHOMABLE -> {
+                world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 65, 1.3, 1.3, 1.3, 0.25);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 45, 1.0, 1.6, 1.0, 0.16);
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 1.8, cz, 50, 0.45, 2.5, 0.45, 0.09);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_UNFATHOMABLE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+            }
+            case OTHERWORLDLY -> {
                 world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 75, 1.4, 1.4, 1.4, 0.3);
-                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 50, 1.0, 1.8, 1.0, 0.18);
                 world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 55, 1.3, 1.3, 1.3, 0.07);
                 world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 2.0, cz, 55, 0.45, 2.8, 0.45, 0.1);
-                world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_END_PORTAL_SPAWN, SoundCategory.PLAYERS, 1.0f, 0.8f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.PLAYERS, 0.75f, 0.9f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 0.9f, 1.0f);
-                world.playSound(null, player.getBlockPos(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.3f);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_OTHERWORLDLY, SoundCategory.PLAYERS, 1.0f, 1.0f);
+            }
+            case IMAGINARY -> {
+                world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 85, 1.5, 1.5, 1.5, 0.32);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 60, 1.2, 2.0, 1.2, 0.2);
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 2.2, cz, 65, 0.5, 3.0, 0.5, 0.12);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_IMAGINARY, SoundCategory.PLAYERS, 1.0f, 1.0f);
+            }
+            default -> {
+                // Zenith: cataclysmic cosmic spectacle!
+                world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy, cz, 95, 1.6, 1.6, 1.6, 0.35);
+                world.spawnParticles(ParticleTypes.FIREWORK, cx, cy, cz, 70, 1.3, 2.2, 1.3, 0.22);
+                world.spawnParticles(ParticleTypes.DRAGON_BREATH, cx, cy, cz, 65, 1.4, 1.4, 1.4, 0.08);
+                world.spawnParticles(ParticleTypes.END_ROD, cx, cy + 2.5, cz, 75, 0.55, 3.2, 0.55, 0.14);
+                world.playSound(null, player.getBlockPos(), ModSounds.SPAWN_ZENITH, SoundCategory.PLAYERS, 1.0f, 1.0f);
             }
         }
 

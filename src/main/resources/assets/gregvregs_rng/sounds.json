@@ -1,0 +1,42 @@
+{
+  "spawn_exotic": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_exotic", "stream": false }
+    ]
+  },
+  "spawn_exquisite": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_exquisite", "stream": false }
+    ]
+  },
+  "spawn_transcendent": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_transcendent", "stream": false }
+    ]
+  },
+  "spawn_enigmatic": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_enigmatic", "stream": false }
+    ]
+  },
+  "spawn_unfathomable": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_unfathomable", "stream": false }
+    ]
+  },
+  "spawn_otherworldly": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_otherworldly", "stream": false }
+    ]
+  },
+  "spawn_imaginary": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_imaginary", "stream": false }
+    ]
+  },
+  "spawn_zenith": {
+    "sounds": [
+      { "name": "gregvregs_rng:spawn_zenith", "stream": false }
+    ]
+  }
+}

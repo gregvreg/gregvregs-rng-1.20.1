@@ -7,12 +7,12 @@ package name.modid;
  */
 public enum MiningMastery {
     NOVICE("Novice Miner", "§7", 0L, 1.00f, 1.00f, 1.00f),
-    PROSPECTOR("Prospector", "§a", 250L, 1.10f, 1.00f, 1.00f),
-    GEOLOGIST("Deep Geologist", "§b", 1_500L, 1.20f, 1.10f, 1.00f),
-    EXCAVATOR("Relic Excavator", "§9", 5_000L, 1.35f, 1.20f, 1.10f),
-    VOIDWALKER("Abyssal Voidwalker", "§5", 15_000L, 1.55f, 1.35f, 1.20f),
-    SOVEREIGN("Cosmic Sovereign", "§6", 40_000L, 1.85f, 1.55f, 1.35f),
-    ZENITH("Zenith Ascendant", "§d§l", 100_000L, 2.25f, 1.80f, 1.50f);
+    PROSPECTOR("Prospector", "§a", 500L, 1.10f, 1.00f, 1.00f),
+    GEOLOGIST("Deep Geologist", "§b", 2_500L, 1.20f, 1.10f, 1.00f),
+    EXCAVATOR("Relic Excavator", "§9", 10_000L, 1.35f, 1.20f, 1.10f),
+    VOIDWALKER("Abyssal Voidwalker", "§5", 35_000L, 1.55f, 1.35f, 1.20f),
+    SOVEREIGN("Cosmic Sovereign", "§6", 100_000L, 1.85f, 1.55f, 1.35f),
+    ZENITH("Zenith Ascendant", "§d§l", 250_000L, 2.25f, 1.80f, 1.50f);
 
     public final String title;
     public final String colorCode;

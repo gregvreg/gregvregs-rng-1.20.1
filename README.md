@@ -28,7 +28,7 @@
   - **🌈 Prismatic Cave** — `Prismatic Stone` walls (`×2.25` variant chance) + exclusive *Chroma Shard*, *Prismara* & *Chromatic Nexus* (`Otherworldly`)
   - **👑 Gilded Cave** — `Gilded Stone` walls (cross-layer `Exotic+` pool) + exclusive *Gilded Relic*, *Aurelia* & *Sovereign Aurora* (`Otherworldly`)
 - ⚡ **Ionized & 🌌 Spectral Ore Variants** — Official REx tier multipliers (`1/110` down to `1/10` for Ionized, plus `1/15` for Spectral), persisted in-world with glowing luminance and electric/cosmic particles.
-- 🎇 **Authentic REx Exotic+ Spawn Messages, Sounds & 10-Second Top-Center Bar** — Spawn sounds, effects, and announcements trigger **strictly by Rarity Tier (`Exotic+` only, never by variants)** and display **only the mysterious bold-italic spawn message** (never revealing the ore name!) for 10 seconds in the unified top-center bar:
+- 🎇 **Authentic REx Exotic+ Spawn Messages, Official Wiki Tier Sounds & 10-Second Top-Center Bar** — Features **8 dedicated Ogg Vorbis spawn sound effects** straight from the *REx: Reincarnated* wiki (`Exotic`, `Exquisite`, `Transcendent`, `Enigmatic`, `Unfathomable`, `Otherworldly`, `Imaginary`, `Zenith`), triggered **strictly by Rarity Tier (`Exotic+` only, never by variants)**, displaying **only the mysterious bold-italic spawn message** for 10 seconds in the priority top-center bar:
   - **Exotic**: *"A chill goes down your spine..."*
   - **Exquisite**: *"Your heart skips a beat..."*
   - **Transcendent**: *"You hear a ringing in your ears..."*
@@ -55,7 +55,7 @@
 | `11` | **Singularity Breaker** | Luna | `×24.0` | `×14.0 / ×5.4` | ☄️ Cosmic Supernova Sphere (`r=5`) | `1 / 13` |
 | `12` | **Gaia Worldbreaker** | Natura | `×34.0` | `×19.0 / ×6.8` | 🌳 World Root Quake Sphere (`r=6`) | `1 / 12` |
 | `13` | **Zenith Annihilator** | Dual-World | `×50.0` | `×28.0 / ×9.0` | ✨ Zenith Cataclysm Sphere (`r=7`) | `1 / 10` |
-| `★` | **Creative Luck Pickaxe** *(Creative Only)* | Any | `×500,000` | `×250,000 / ×50.0` | None *(Not craftable — for showcasing rare ores)* | — |
+| `★` | **Creative Luck Pickaxe** *(Creative Only)* | Any | `×500,000` | `×250,000 / ×0.0` | None *(Not craftable, NO cave spawning)* | — |
 
 - 🖥️ **Polished In-Game Menu (`[G]`): Encyclopedia, Scrollable 14-Tier Pickaxe Forge, Items & Gears + Ore Placer** — Live discovered ore counter, **Ore Placer** (withdraw placeable Trophy Blocks), 3D item icons, `All / Normal / ⚡ Ionized / 🌌 Spectral` filters, `[K] Guide` button, scrollable **`Items & Gears`** tab with `Craft x1` / `Craft x5`, and **Pin Recipes**:
   - **Passive & Reusable Gears** *(carry in hotbar or offhand)*: **Hyper Speed Coil** (`Speed II` + `Haste I`), **Lunar Gravity Coil** (`Jump Boost III`), **Exotic+ Ore Radar** (`24m` radar ping + glowing guide trail), **Singularity Magnet** (`+25%` Layer & Variant Luck), **Astral Variant Charm** (`+50%` Ionized & Spectral Variant Luck), and **Cave Resonator Coil** (`+40%` Cave Spawn Rate & `+35%` Cave Ore Luck).

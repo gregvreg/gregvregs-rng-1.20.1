@@ -158,12 +158,12 @@ public class ModPickaxes {
             13, 1 / 10f, "Zenith Cataclysm Sphere (r=7)"
     );
 
-    // Creative-only ultra-luck pickaxe (NOT craftable, NO AoE ability) for inspecting rare ores
+    // Creative-only ultra-luck pickaxe (NOT craftable, NO AoE ability, NO cave spawning)
     public static final LunaPickaxe CREATIVE_PICKAXE = new LunaPickaxe(
             "creative_pickaxe", 99, createMaterial(28.0f), 4, -2.0f,
             new Item.Settings(),
-            500_000.0f, 250_000.0f, 50.0f,
-            0, 0.0f, "None (Creative Only)"
+            500_000.0f, 250_000.0f, 0.0f,
+            0, 0.0f, "None (Creative Only — No Caves)"
     );
 
     private static final Map<String, PickaxeRecipe> RECIPES = new LinkedHashMap<>();
@@ -189,129 +189,139 @@ public class ModPickaxes {
 
         // T0: Starter
         addRecipe("default_pickaxe", "Default Pickaxe", DEFAULT_PICKAXE, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 15)
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 25)
         ));
 
         // T1: Natura Stone
         addRecipe("verdant_pick", "Verdant Pick", VERDANT_PICK, List.of(
-                new RecipeIngredient("natura_stone", OreVariant.NORMAL, 90),
-                new RecipeIngredient("copper_quartz", OreVariant.NORMAL, 22),
-                new RecipeIngredient("amber_shard", OreVariant.NORMAL, 12),
-                new RecipeIngredient("moss_agate", OreVariant.NORMAL, 4)
+                new RecipeIngredient("natura_stone", OreVariant.NORMAL, 180),
+                new RecipeIngredient("copper_quartz", OreVariant.NORMAL, 45),
+                new RecipeIngredient("amber_shard", OreVariant.NORMAL, 25),
+                new RecipeIngredient("moss_agate", OreVariant.NORMAL, 10)
         ));
 
         // T2: Luna Moon Stone
         addRecipe("lunar_carver", "Lunar Carver", LUNAR_CARVER, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 160),
-                new RecipeIngredient("garnet", OreVariant.NORMAL, 35),
-                new RecipeIngredient("lunarite", OreVariant.NORMAL, 20),
-                new RecipeIngredient("moon_iron", OreVariant.NORMAL, 8)
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 350),
+                new RecipeIngredient("garnet", OreVariant.NORMAL, 75),
+                new RecipeIngredient("lunarite", OreVariant.NORMAL, 45),
+                new RecipeIngredient("moon_iron", OreVariant.NORMAL, 20),
+                new RecipeIngredient("selenite", OreVariant.NORMAL, 8)
         ));
 
         // T3: Natura Basalt / Granite
         addRecipe("basalt_crusher", "Basalt Crusher", BASALT_CRUSHER, List.of(
-                new RecipeIngredient("natura_basalt", OreVariant.NORMAL, 260),
-                new RecipeIngredient("basalt_ruby", OreVariant.NORMAL, 20),
-                new RecipeIngredient("emerald_vein", OreVariant.NORMAL, 10),
-                new RecipeIngredient("cinder_topaz", OreVariant.NORMAL, 5)
+                new RecipeIngredient("natura_basalt", OreVariant.NORMAL, 550),
+                new RecipeIngredient("basalt_ruby", OreVariant.NORMAL, 48),
+                new RecipeIngredient("emerald_vein", OreVariant.NORMAL, 24),
+                new RecipeIngredient("cinder_topaz", OreVariant.NORMAL, 12),
+                new RecipeIngredient("amber_shard", OreVariant.IONIZED, 1)
         ));
 
         // T4: Luna Moon Stone Deep
         addRecipe("nostalgic_axe", "Nostalgic Axe", NOSTALGIC_AXE, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 420),
-                new RecipeIngredient("selenite", OreVariant.NORMAL, 16),
-                new RecipeIngredient("crater_opal", OreVariant.NORMAL, 6),
-                new RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 2)
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 900),
+                new RecipeIngredient("selenite", OreVariant.NORMAL, 36),
+                new RecipeIngredient("crater_opal", OreVariant.NORMAL, 16),
+                new RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 6),
+                new RecipeIngredient("moonbeam_crystal", OreVariant.NORMAL, 2)
         ));
 
         // T5: Natura Granite / Diorite
         addRecipe("jade_excavator", "Jade Excavator", JADE_EXCAVATOR, List.of(
-                new RecipeIngredient("natura_granite", OreVariant.NORMAL, 400),
-                new RecipeIngredient("rose_beryl", OreVariant.NORMAL, 16),
-                new RecipeIngredient("jade_lotus", OreVariant.NORMAL, 8),
-                new RecipeIngredient("granite_garnet", OreVariant.NORMAL, 3),
-                new RecipeIngredient("ivory_opal", OreVariant.NORMAL, 4)
+                new RecipeIngredient("natura_granite", OreVariant.NORMAL, 1_100),
+                new RecipeIngredient("rose_beryl", OreVariant.NORMAL, 40),
+                new RecipeIngredient("jade_lotus", OreVariant.NORMAL, 20),
+                new RecipeIngredient("granite_garnet", OreVariant.NORMAL, 8),
+                new RecipeIngredient("ivory_opal", OreVariant.NORMAL, 12),
+                new RecipeIngredient("copper_quartz", OreVariant.IONIZED, 2)
         ));
 
         // T6: Luna Mantle
         addRecipe("nilaxe", "Nilaxe", NILAXE, List.of(
-                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 580),
-                new RecipeIngredient("moon_quartz", OreVariant.NORMAL, 25),
-                new RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 14),
-                new RecipeIngredient("celestium", OreVariant.NORMAL, 8),
-                new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 4)
+                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 1_500),
+                new RecipeIngredient("moon_quartz", OreVariant.NORMAL, 65),
+                new RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 35),
+                new RecipeIngredient("celestium", OreVariant.NORMAL, 20),
+                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 8),
+                new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 10)
         ));
 
         // T7: Natura Obsidian
         addRecipe("obsidian_reaver", "Obsidian Reaver", OBSIDIAN_REAVER, List.of(
-                new RecipeIngredient("natura_obsidian", OreVariant.NORMAL, 650),
-                new RecipeIngredient("amethyst_obsidian", OreVariant.NORMAL, 14),
-                new RecipeIngredient("obsidian_heart", OreVariant.NORMAL, 5),
-                new RecipeIngredient("alabaster_star", OreVariant.NORMAL, 2),
-                new RecipeIngredient("abyssal_amethyst", OreVariant.NORMAL, 1)
+                new RecipeIngredient("natura_obsidian", OreVariant.NORMAL, 1_900),
+                new RecipeIngredient("amethyst_obsidian", OreVariant.NORMAL, 32),
+                new RecipeIngredient("obsidian_heart", OreVariant.NORMAL, 14),
+                new RecipeIngredient("alabaster_star", OreVariant.NORMAL, 6),
+                new RecipeIngredient("abyssal_amethyst", OreVariant.NORMAL, 3),
+                new RecipeIngredient("basalt_ruby", OreVariant.IONIZED, 2)
         ));
 
         // T8: Luna Frozen / Mantle
         addRecipe("frostbite_maul", "Frostbite Maul", FROSTBITE_MAUL, List.of(
-                new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 220),
-                new RecipeIngredient("frostbite", OreVariant.NORMAL, 10),
-                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 6),
-                new RecipeIngredient("solaris", OreVariant.NORMAL, 2),
-                new RecipeIngredient("lunar_amethyst", OreVariant.NORMAL, 1)
+                new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 600),
+                new RecipeIngredient("frostbite", OreVariant.NORMAL, 28),
+                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 16),
+                new RecipeIngredient("solaris", OreVariant.NORMAL, 6),
+                new RecipeIngredient("lunar_amethyst", OreVariant.NORMAL, 4),
+                new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 2)
         ));
 
         // T9: Natura Marble / Mantle
         addRecipe("marble_sovereign", "Marble Sovereign", MARBLE_SOVEREIGN, List.of(
-                new RecipeIngredient("natura_marble", OreVariant.NORMAL, 850),
-                new RecipeIngredient("golden_marble", OreVariant.NORMAL, 8),
-                new RecipeIngredient("marble_seraph", OreVariant.NORMAL, 3),
-                new RecipeIngredient("magma_titan", OreVariant.NORMAL, 2),
-                new RecipeIngredient("copper_quartz", OreVariant.IONIZED, 2)
+                new RecipeIngredient("natura_marble", OreVariant.NORMAL, 2_400),
+                new RecipeIngredient("golden_marble", OreVariant.NORMAL, 22),
+                new RecipeIngredient("marble_seraph", OreVariant.NORMAL, 8),
+                new RecipeIngredient("magma_titan", OreVariant.NORMAL, 5),
+                new RecipeIngredient("verdant_crown", OreVariant.NORMAL, 1),
+                new RecipeIngredient("emerald_vein", OreVariant.IONIZED, 3)
         ));
 
         // T10: Luna Core
         addRecipe("celestial_striker", "Celestial Striker", CELESTIAL_STRIKER, List.of(
-                new RecipeIngredient("moon_core", OreVariant.NORMAL, 900),
-                new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 25),
-                new RecipeIngredient("pyroclast", OreVariant.NORMAL, 10),
-                new RecipeIngredient("aetherium", OreVariant.NORMAL, 4),
-                new RecipeIngredient("nebulite", OreVariant.NORMAL, 2),
-                new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 1),
-                new RecipeIngredient("garnet", OreVariant.IONIZED, 2)
+                new RecipeIngredient("moon_core", OreVariant.NORMAL, 2_800),
+                new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 65),
+                new RecipeIngredient("pyroclast", OreVariant.NORMAL, 28),
+                new RecipeIngredient("aetherium", OreVariant.NORMAL, 10),
+                new RecipeIngredient("nebulite", OreVariant.NORMAL, 6),
+                new RecipeIngredient("solar_flare", OreVariant.NORMAL, 1),
+                new RecipeIngredient("garnet", OreVariant.IONIZED, 5)
         ));
 
         // T11: Luna Rocc
         addRecipe("singularity_breaker", "Singularity Breaker", SINGULARITY_BREAKER, List.of(
-                new RecipeIngredient("rocc", OreVariant.NORMAL, 1_400),
-                new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 20),
-                new RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 8),
-                new RecipeIngredient("void_opal", OreVariant.NORMAL, 3),
-                new RecipeIngredient("ultranium", OreVariant.NORMAL, 1),
-                new RecipeIngredient("chroma_shard", OreVariant.NORMAL, 3),
-                new RecipeIngredient("celestium", OreVariant.IONIZED, 1)
+                new RecipeIngredient("rocc", OreVariant.NORMAL, 4_000),
+                new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 55),
+                new RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 22),
+                new RecipeIngredient("void_opal", OreVariant.NORMAL, 8),
+                new RecipeIngredient("ultranium", OreVariant.NORMAL, 2),
+                new RecipeIngredient("twilight_opal", OreVariant.NORMAL, 2),
+                new RecipeIngredient("chroma_shard", OreVariant.NORMAL, 10),
+                new RecipeIngredient("celestium", OreVariant.IONIZED, 3)
         ));
 
         // T12: Natura Core Endgame
         addRecipe("gaia_worldbreaker", "Gaia Worldbreaker", GAIA_WORLDBREAKER, List.of(
-                new RecipeIngredient("natura_outer_core", OreVariant.NORMAL, 1_800),
-                new RecipeIngredient("verdant_crown", OreVariant.NORMAL, 1),
-                new RecipeIngredient("crimson_lotus", OreVariant.NORMAL, 1),
+                new RecipeIngredient("natura_outer_core", OreVariant.NORMAL, 5_000),
+                new RecipeIngredient("verdant_crown", OreVariant.NORMAL, 2),
+                new RecipeIngredient("crimson_lotus", OreVariant.NORMAL, 2),
+                new RecipeIngredient("sylvan_prism", OreVariant.NORMAL, 1),
                 new RecipeIngredient("olympian_crown", OreVariant.NORMAL, 1),
                 new RecipeIngredient("volcanic_halo", OreVariant.NORMAL, 1),
-                new RecipeIngredient("magma_titan", OreVariant.NORMAL, 3),
-                new RecipeIngredient("jade_lotus", OreVariant.IONIZED, 1)
+                new RecipeIngredient("seraphic_spire", OreVariant.NORMAL, 1),
+                new RecipeIngredient("jade_lotus", OreVariant.IONIZED, 3)
         ));
 
         // T13: Dual-World Ultimate Endgame
         addRecipe("zenith_annihilator", "Zenith Annihilator", ZENITH_ANNIHILATOR, List.of(
-                new RecipeIngredient("rocc", OreVariant.NORMAL, 2_500),
-                new RecipeIngredient("natura_inner_core", OreVariant.NORMAL, 2_500),
-                new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 1),
-                new RecipeIngredient("astral_prism", OreVariant.NORMAL, 1),
-                new RecipeIngredient("prismara", OreVariant.NORMAL, 1),
-                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 1),
+                new RecipeIngredient("rocc", OreVariant.NORMAL, 6_500),
+                new RecipeIngredient("natura_inner_core", OreVariant.NORMAL, 6_500),
+                new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 2),
+                new RecipeIngredient("astral_prism", OreVariant.NORMAL, 2),
+                new RecipeIngredient("prismara", OreVariant.NORMAL, 2),
+                new RecipeIngredient("gilded_relic", OreVariant.NORMAL, 2),
                 new RecipeIngredient("lunaris", OreVariant.NORMAL, 1),
-                new RecipeIngredient("aetherium", OreVariant.IONIZED, 1)
+                new RecipeIngredient("singularity", OreVariant.NORMAL, 1)
         ));
     }
 
