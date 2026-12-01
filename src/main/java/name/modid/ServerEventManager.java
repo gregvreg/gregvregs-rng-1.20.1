@@ -90,15 +90,15 @@ public class ServerEventManager {
                     ModNetworking.syncEventToAll(server);
                 }
             } else if (tickCounter % ROLL_INTERVAL_TICKS == 0) {
-                // Only roll random events when at least one player is online in Luna Refuge
-                boolean anyInLuna = false;
+                // Only roll random events when at least one player is online in a mining world
+                boolean anyInMining = false;
                 for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-                    if (p.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
-                        anyInLuna = true;
+                    if (ItemTeleport.isMiningDimension(p.getWorld())) {
+                        anyInMining = true;
                         break;
                     }
                 }
-                if (anyInLuna && server.getOverworld().getRandom().nextInt(EVENT_CHANCE_PER_SECOND) == 0) {
+                if (anyInMining && server.getOverworld().getRandom().nextInt(EVENT_CHANCE_PER_SECOND) == 0) {
                     triggerRandomEvent(server);
                 }
             }

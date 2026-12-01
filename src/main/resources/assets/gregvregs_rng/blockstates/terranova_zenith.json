@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/terranova_zenith"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/terranova_zenith"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/terranova_zenith"
+                                          }
+                 }
+}

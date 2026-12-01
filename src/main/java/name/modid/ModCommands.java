@@ -24,6 +24,15 @@ public class ModCommands {
 
                     .then(CommandManager.literal("resetmine")
                             .executes(ctx -> {
+                                ServerPlayerEntity player = ctx.getSource().getPlayer();
+                                if (player != null && player.getWorld().getRegistryKey().equals(ItemTeleport.NATURA_KEY)) {
+                                    int chunks = NaturaSpawnGenerator.resetMine(player.getServerWorld());
+                                    ctx.getSource().sendFeedback(
+                                            () -> Text.literal("§aWorld 1 • Natura reset complete (" + chunks + " chunks regenerated)."),
+                                            true
+                                    );
+                                    return 1;
+                                }
                                 ServerWorld luna = ctx.getSource().getServer().getWorld(ItemTeleport.LUNA_REFUGE_KEY);
                                 if (luna == null) {
                                     ctx.getSource().sendError(Text.literal("Luna Refuge dimension not found."));
@@ -31,7 +40,7 @@ public class ModCommands {
                                 }
                                 int chunks = LunaSpawnGenerator.resetMine(luna);
                                 ctx.getSource().sendFeedback(
-                                        () -> Text.literal("§aMine reset complete (" + chunks + " chunks regenerated)."),
+                                        () -> Text.literal("§aLuna Refuge reset complete (" + chunks + " chunks regenerated)."),
                                         true
                                 );
                                 return 1;
@@ -51,8 +60,8 @@ public class ModCommands {
                                     .executes(ctx -> {
                                         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
                                         ServerWorld world = player.getServerWorld();
-                                        if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
-                                            ctx.getSource().sendError(Text.literal("You must be inside Luna Refuge."));
+                                        if (!ItemTeleport.isMiningDimension(world)) {
+                                            ctx.getSource().sendError(Text.literal("You must be inside a mining world (Natura or Luna Refuge)."));
                                             return 0;
                                         }
                                         String name = StringArgumentType.getString(ctx, "type").toUpperCase();

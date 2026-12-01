@@ -27,7 +27,7 @@ public abstract class PlayerDimensionsMixin {
     @Inject(method = "getDimensions", at = @At("HEAD"), cancellable = true)
     private void gregvregs$oneBlockDimensions(EntityPose pose, CallbackInfoReturnable<EntityDimensions> cir) {
         PlayerEntity self = (PlayerEntity) (Object) this;
-        if (self.getWorld() != null && self.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
+        if (ItemTeleport.isMiningDimension(self.getWorld())) {
             cir.setReturnValue(LUNA_ONE_BLOCK_SIZE);
         }
     }
@@ -35,7 +35,7 @@ public abstract class PlayerDimensionsMixin {
     @Inject(method = "getActiveEyeHeight", at = @At("HEAD"), cancellable = true)
     private void gregvregs$oneBlockEyeHeight(EntityPose pose, EntityDimensions dimensions, CallbackInfoReturnable<Float> cir) {
         PlayerEntity self = (PlayerEntity) (Object) this;
-        if (self.getWorld() != null && self.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
+        if (ItemTeleport.isMiningDimension(self.getWorld())) {
             cir.setReturnValue(pose == EntityPose.CROUCHING ? 0.62f : 0.74f);
         }
     }
@@ -44,9 +44,9 @@ public abstract class PlayerDimensionsMixin {
     private void gregvregs$syncDimensionsOnDimensionChange(CallbackInfo ci) {
         PlayerEntity self = (PlayerEntity) (Object) this;
         if (self.getWorld() == null) return;
-        boolean inLuna = self.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY);
-        if (inLuna != gregvregs$wasInLuna) {
-            gregvregs$wasInLuna = inLuna;
+        boolean inMining = ItemTeleport.isMiningDimension(self.getWorld());
+        if (inMining != gregvregs$wasInLuna) {
+            gregvregs$wasInLuna = inMining;
             self.calculateDimensions();
         }
     }

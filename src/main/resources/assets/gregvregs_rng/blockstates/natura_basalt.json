@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/natura_basalt"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/natura_basalt"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/natura_basalt"
+                                          }
+                 }
+}

@@ -43,10 +43,11 @@ public class RngMiningListener {
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, entity) -> {
             if (world.isClient()) return;
-            if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) return;
+            if (!ItemTeleport.isMiningDimension(world)) return;
 
             ServerWorld serverWorld = (ServerWorld) world;
             ServerPlayerEntity serverPlayer = (ServerPlayerEntity) player;
+            boolean isNatura = serverWorld.getRegistryKey().equals(ItemTeleport.NATURA_KEY);
 
             ItemStack tool = serverPlayer.getMainHandStack();
             if (!(tool.getItem() instanceof LunaPickaxe pickaxe)) return;
@@ -70,8 +71,8 @@ public class RngMiningListener {
 
             OreVariant brokenVariant;
             if (wasUnrevealed) {
-                OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(
-                        random, MineLayer.depthFromY(pos.getY()), effectiveLayerLuck, effectiveVariantLuck);
+                OreRegistry.RolledOre rolled = rollForDimension(
+                        isNatura, random, MineLayer.depthFromY(pos.getY()), effectiveLayerLuck, effectiveVariantLuck);
                 brokenOre = rolled.ore();
                 brokenVariant = rolled.variant();
             } else {
@@ -109,8 +110,8 @@ public class RngMiningListener {
             // Reveal each newly exposed block
             for (BlockPos revealPos : toReveal) {
                 int depth = MineLayer.depthFromY(revealPos.getY());
-                OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(
-                        random, depth, effectiveLayerLuck, effectiveVariantLuck);
+                OreRegistry.RolledOre rolled = rollForDimension(
+                        isNatura, random, depth, effectiveLayerLuck, effectiveVariantLuck);
                 serverWorld.setBlockState(
                         revealPos,
                         rolled.ore().block().withVariant(rolled.variant()),
@@ -136,15 +137,35 @@ public class RngMiningListener {
             }
 
             // Mine Capacity tracking & automatic Mine Reset
-            LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(serverWorld);
-            lunaState.recordExcavated(serverWorld, pos, minedPositions.size());
-            if (lunaState.mineExcavated >= LunaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
-                LunaSpawnGenerator.resetMine(serverWorld);
-            }
+            recordExcavation(serverWorld, pos, minedPositions.size());
 
             checkMiningMilestones(serverWorld, serverPlayer, minedBefore, inventory.getBlocksMined(playerId));
             ModNetworking.syncPlayerOres(serverPlayer);
         });
+    }
+
+    private static OreRegistry.RolledOre rollForDimension(
+            boolean isNatura, Random random, int depth, float layerLuck, float variantLuck
+    ) {
+        return isNatura
+                ? OreRegistry.rollNaturaLayerOre(random, depth, layerLuck, variantLuck)
+                : OreRegistry.rollLayerOre(random, depth, layerLuck, variantLuck);
+    }
+
+    private static void recordExcavation(ServerWorld world, BlockPos pos, int count) {
+        if (world.getRegistryKey().equals(ItemTeleport.NATURA_KEY)) {
+            NaturaSpawnGenerator.NaturaWorldState ns = NaturaSpawnGenerator.getState(world);
+            ns.recordExcavated(pos, count);
+            if (ns.mineExcavated >= NaturaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
+                NaturaSpawnGenerator.resetMine(world);
+            }
+        } else {
+            LunaSpawnGenerator.LunaWorldState ls = LunaSpawnGenerator.getState(world);
+            ls.recordExcavated(world, pos, count);
+            if (ls.mineExcavated >= LunaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
+                LunaSpawnGenerator.resetMine(world);
+            }
+        }
     }
 
     private static final long[] MILESTONES = {100L, 500L, 1_000L, 5_000L, 10_000L, 25_000L, 50_000L, 100_000L};
@@ -264,7 +285,8 @@ public class RngMiningListener {
 
             if (state.isOf(ModBlocks.UNREVEALED_ROCK)) {
                 int depth = MineLayer.depthFromY(target.getY());
-                OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(random, depth, layerLuck, variantLuckMult);
+                boolean isNatura = world.getRegistryKey().equals(ItemTeleport.NATURA_KEY);
+                OreRegistry.RolledOre rolled = rollForDimension(isNatura, random, depth, layerLuck, variantLuckMult);
                 if (rolled.ore().isProtected()) {
                     world.setBlockState(target, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
                     triggerTierSpawnEffects(world, player, rolled.ore(), target);
@@ -337,20 +359,17 @@ public class RngMiningListener {
                 }
             }
         }
+        boolean isNatura = world.getRegistryKey().equals(ItemTeleport.NATURA_KEY);
         for (BlockPos revealPos : toReveal) {
             int depth = MineLayer.depthFromY(revealPos.getY());
-            OreRegistry.RolledOre rolled = OreRegistry.rollLayerOre(random, depth, effectiveLayerLuck, effectiveVariantLuck);
+            OreRegistry.RolledOre rolled = rollForDimension(isNatura, random, depth, effectiveLayerLuck, effectiveVariantLuck);
             world.setBlockState(revealPos, rolled.ore().block().withVariant(rolled.variant()), Block.NOTIFY_LISTENERS);
             if (rolled.ore().tier().hasSpawnAnnouncement()) {
                 triggerTierSpawnEffects(world, player, rolled.ore(), revealPos);
             }
         }
 
-        LunaSpawnGenerator.LunaWorldState lunaState = LunaSpawnGenerator.getState(world);
-        lunaState.recordExcavated(world, center, minedPositions.size());
-        if (lunaState.mineExcavated >= LunaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
-            LunaSpawnGenerator.resetMine(world);
-        }
+        recordExcavation(world, center, minedPositions.size());
         checkMiningMilestones(world, player, minedBefore, inventory.getBlocksMined(player.getUuid()));
         ModNetworking.syncPlayerOres(player);
         return minedPositions.size();

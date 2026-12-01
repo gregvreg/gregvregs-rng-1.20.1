@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/jade_lotus"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/jade_lotus"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/jade_lotus"
+                                          }
+                 }
+}

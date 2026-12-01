@@ -119,6 +119,29 @@ public class ModBlocks {
     public static final RareOreBlock AURELIA = createExotic3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 15);
     public static final RareOreBlock SOVEREIGN_AURORA = createExotic3D(Blocks.GOLD_BLOCK, 4.1f, 15.0f, 15);
 
+    // === WORLD 1: NATURA — 9 LAYER BASE BLOCKS ===
+    public static final RngOreBlock NATURA_STONE = createStandard(Blocks.STONE, 1.8f, 5.0f, 0);
+    public static final RngOreBlock NATURA_BASALT = createStandard(Blocks.BASALT, 2.0f, 6.0f, 0);
+    public static final RngOreBlock NATURA_GRANITE = createStandard(Blocks.GRANITE, 2.1f, 6.0f, 0);
+    public static final RngOreBlock NATURA_DIORITE = createStandard(Blocks.DIORITE, 2.2f, 6.0f, 1);
+    public static final RngOreBlock NATURA_OBSIDIAN = createStandard(Blocks.OBSIDIAN, 2.8f, 8.0f, 2);
+    public static final RngOreBlock NATURA_MARBLE = createStandard(Blocks.QUARTZ_BLOCK, 2.4f, 6.0f, 3);
+    public static final RngOreBlock NATURA_MANTLE = createStandard(Blocks.NETHERRACK, 2.7f, 7.0f, 4);
+    public static final RngOreBlock NATURA_OUTER_CORE = createStandard(Blocks.MAGMA_BLOCK, 3.0f, 8.0f, 6);
+    public static final RngOreBlock NATURA_INNER_CORE = createStandard(Blocks.MAGMA_BLOCK, 3.3f, 9.0f, 9);
+
+    // === WORLD 1: NATURA — 10 SIGNATURE ORES ===
+    public static final RngOreBlock AMBER_SHARD = createStandard(Blocks.STONE, 1.8f, 4.0f, 3);
+    public static final RngOreBlock EMERALD_VEIN = createStandard(Blocks.EMERALD_ORE, 2.0f, 5.0f, 4);
+    public static final RngOreBlock JADE_LOTUS = createStandard(Blocks.AMETHYST_BLOCK, 2.3f, 6.0f, 6);
+    public static final RngOreBlock OBSIDIAN_HEART = createStandard(Blocks.OBSIDIAN, 2.8f, 8.0f, 8);
+    public static final RareOreBlock MARBLE_SERAPH = createRare3D(Blocks.QUARTZ_BLOCK, 2.9f, 8.0f, 10);
+    public static final RareOreBlock MAGMA_TITAN = createRare3D(Blocks.MAGMA_BLOCK, 3.2f, 9.0f, 12);
+    public static final RareOreBlock VERDANT_CROWN = createExotic3D(Blocks.EMERALD_BLOCK, 3.4f, 10.0f, 13);
+    public static final RareOreBlock GAIA_MONOLITH = createExotic3D(Blocks.EMERALD_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock WORLD_TREE_HEART = createExotic3D(Blocks.GOLD_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock TERRANOVA_ZENITH = createExotic3D(Blocks.GOLD_BLOCK, 4.3f, 16.0f, 15);
+
     private static FabricBlockSettings oreSettings(Block base, float hardness, float resistance, int luminance) {
         return FabricBlockSettings.copyOf(base)
                 .strength(hardness, resistance)
@@ -259,5 +282,26 @@ public class ModBlocks {
         registerBlock("gilded_relic", GILDED_RELIC);
         registerBlock("aurelia", AURELIA);
         registerBlock("sovereign_aurora", SOVEREIGN_AURORA);
+
+        // World 1: Natura layers & signature ores
+        registerBlock("natura_stone", NATURA_STONE);
+        registerBlock("natura_basalt", NATURA_BASALT);
+        registerBlock("natura_granite", NATURA_GRANITE);
+        registerBlock("natura_diorite", NATURA_DIORITE);
+        registerBlock("natura_obsidian", NATURA_OBSIDIAN);
+        registerBlock("natura_marble", NATURA_MARBLE);
+        registerBlock("natura_mantle", NATURA_MANTLE);
+        registerBlock("natura_outer_core", NATURA_OUTER_CORE);
+        registerBlock("natura_inner_core", NATURA_INNER_CORE);
+        registerBlock("amber_shard", AMBER_SHARD);
+        registerBlock("emerald_vein", EMERALD_VEIN);
+        registerBlock("jade_lotus", JADE_LOTUS);
+        registerBlock("obsidian_heart", OBSIDIAN_HEART);
+        registerBlock("marble_seraph", MARBLE_SERAPH);
+        registerBlock("magma_titan", MAGMA_TITAN);
+        registerBlock("verdant_crown", VERDANT_CROWN);
+        registerBlock("gaia_monolith", GAIA_MONOLITH);
+        registerBlock("world_tree_heart", WORLD_TREE_HEART);
+        registerBlock("terranova_zenith", TERRANOVA_ZENITH);
     }
 }

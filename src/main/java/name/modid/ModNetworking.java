@@ -27,6 +27,7 @@ public class ModNetworking {
     public static final Identifier CRAFT_PICKAXE_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_pickaxe");
     public static final Identifier CRAFT_ITEM_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_item");
     public static final Identifier WITHDRAW_ORE_PACKET = new Identifier(GregvregsRng.MOD_ID, "withdraw_ore");
+    public static final Identifier TELEPORT_WORLD_PACKET = new Identifier(GregvregsRng.MOD_ID, "teleport_world");
 
     public static void registerServerEvents() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -49,6 +50,45 @@ public class ModNetworking {
             String oreId = buf.readString(64);
             server.execute(() -> handleWithdrawOre(server, player, oreId));
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(TELEPORT_WORLD_PACKET, (server, player, handler, buf, responseSender) -> {
+            String worldId = buf.readString(32);
+            server.execute(() -> handleTeleportWorld(server, player, worldId));
+        });
+    }
+
+    private static void handleTeleportWorld(MinecraftServer server, ServerPlayerEntity player, String worldId) {
+        if ("natura".equalsIgnoreCase(worldId)) {
+            ServerWorld natura = server.getWorld(ItemTeleport.NATURA_KEY);
+            if (natura == null) {
+                player.sendMessage(Text.literal("§cError: World 1 • Natura dimension not found! Create a new world for Natura."), false);
+                return;
+            }
+            NaturaSpawnGenerator.ensureSpawnGenerated(natura);
+            player.teleport(natura, 0.5, 63.1, 23.5, 180.0f, 0.0f);
+            player.fallDistance = 0.0f;
+            natura.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.1f);
+            player.sendMessage(Text.literal("§a✦ Welcome to §eWorld 1 • Natura§a! Walk under the Great Tree to start mining!"), false);
+            syncEventToPlayer(server, player);
+        } else if ("luna_refuge".equalsIgnoreCase(worldId)) {
+            ServerWorld luna = server.getWorld(ItemTeleport.LUNA_REFUGE_KEY);
+            if (luna == null) {
+                player.sendMessage(Text.literal("§cError: Subworld 1 • Luna Refuge dimension not found!"), false);
+                return;
+            }
+            player.teleport(luna, 0.5, 66.0, 0.5, player.getYaw(), player.getPitch());
+            player.fallDistance = 0.0f;
+            luna.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.2f);
+            player.sendMessage(Text.literal("§b✦ Welcome to §eSubworld 1 • Luna Refuge§b!"), false);
+            syncEventToPlayer(server, player);
+        } else {
+            ServerWorld overworld = server.getOverworld();
+            var spawn = overworld.getSpawnPos();
+            player.teleport(overworld, spawn.getX() + 0.5, spawn.getY() + 1.0, spawn.getZ() + 0.5, player.getYaw(), player.getPitch());
+            player.fallDistance = 0.0f;
+            overworld.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.0f);
+            player.sendMessage(Text.literal("§fReturned to the Overworld."), false);
+        }
     }
 
     private static void handleWithdrawOre(MinecraftServer server, ServerPlayerEntity player, String oreId) {
@@ -168,9 +208,12 @@ public class ModNetworking {
 
     public static void syncEventToPlayer(MinecraftServer server, ServerPlayerEntity player) {
         float mineRatio = 0.0f;
-        ServerWorld lunaWorld = server.getWorld(ItemTeleport.LUNA_REFUGE_KEY);
-        if (lunaWorld != null) {
-            mineRatio = LunaSpawnGenerator.getState(lunaWorld).getCapacityRatio();
+        if (player.getWorld().getRegistryKey().equals(ItemTeleport.NATURA_KEY)) {
+            ServerWorld natura = server.getWorld(ItemTeleport.NATURA_KEY);
+            if (natura != null) mineRatio = NaturaSpawnGenerator.getState(natura).getCapacityRatio();
+        } else {
+            ServerWorld lunaWorld = server.getWorld(ItemTeleport.LUNA_REFUGE_KEY);
+            if (lunaWorld != null) mineRatio = LunaSpawnGenerator.getState(lunaWorld).getCapacityRatio();
         }
 
         PacketByteBuf buf = PacketByteBufs.create();

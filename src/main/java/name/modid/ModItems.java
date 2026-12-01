@@ -28,7 +28,7 @@ public class ModItems {
     }
 
     public static final Item TEXT_ITEM = new Item(new Item.Settings());
-    public static final Item TELEPORT_ITEM = new ItemTeleport(new Item.Settings().maxCount(1));
+    public static final Item REX_PORTAL = new ItemTeleport(new Item.Settings().maxCount(1));
     public static final Item SURFACE_RECALL = new ItemSurfaceRecall(new Item.Settings().maxCount(16));
     public static final Item DEPTH_WARP = new ItemDepthWarp(new Item.Settings().maxCount(16));
     public static final Item CLUSTER_BOMB = new ItemClusterBomb(new Item.Settings().maxCount(16));
@@ -48,7 +48,7 @@ public class ModItems {
 
     public static void registerItems() {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "text_item"), TEXT_ITEM);
-        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "teleport_item"), TELEPORT_ITEM);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "rex_portal"), REX_PORTAL);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "surface_recall"), SURFACE_RECALL);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "layer_warp_beacon"), DEPTH_WARP);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cluster_bomb"), CLUSTER_BOMB);
@@ -253,7 +253,7 @@ public class ModItems {
                 .icon(() -> new ItemStack(ModPickaxes.ZENITH_ANNIHILATOR))
                 .displayName(Text.translatable("itemGroup.gregvregs_rng.main"))
                 .entries((displayContext, entries) -> {
-                    entries.add(TELEPORT_ITEM);
+                    entries.add(REX_PORTAL);
                     entries.add(SURFACE_RECALL);
                     entries.add(DEPTH_WARP);
                     entries.add(CLUSTER_BOMB);

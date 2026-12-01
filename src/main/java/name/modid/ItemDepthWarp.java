@@ -38,8 +38,8 @@ public class ItemDepthWarp extends Item {
         if (world.isClient) return TypedActionResult.success(stack);
         if (!(user instanceof ServerPlayerEntity player)) return TypedActionResult.pass(stack);
 
-        if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
-            player.sendMessage(Text.literal("§cDepth Warp Core can only be used inside Luna Refuge!"), true);
+        if (!ItemTeleport.isMiningDimension(world)) {
+            player.sendMessage(Text.literal("§cDepth Warp Core can only be used inside a mining world!"), true);
             return TypedActionResult.fail(stack);
         }
 

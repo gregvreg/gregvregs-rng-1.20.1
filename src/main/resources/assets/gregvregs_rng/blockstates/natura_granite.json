@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/natura_granite"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/natura_granite"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/natura_granite"
+                                          }
+                 }
+}

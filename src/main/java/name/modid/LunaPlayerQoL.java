@@ -28,10 +28,10 @@ public class LunaPlayerQoL {
     private static int tickCounter = 0;
 
     public static void register() {
-        // Prevent fall damage in Luna Refuge
+        // Prevent fall damage in Luna Refuge & World 1: Natura
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             if (entity instanceof ServerPlayerEntity player
-                    && player.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)
+                    && ItemTeleport.isMiningDimension(player.getWorld())
                     && source.isOf(DamageTypes.FALL)) {
                 return false;
             }
@@ -66,10 +66,10 @@ public class LunaPlayerQoL {
                 }
             }
 
-            // Refresh Night Vision & Saturation every 40 ticks (2s) for players in Luna Refuge
+            // Refresh Night Vision, Saturation & Passive Gears every 40 ticks (2s) in mining dimensions
             if (tickCounter % 40 == 0) {
                 for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-                    if (player.getWorld().getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
+                    if (ItemTeleport.isMiningDimension(player.getWorld())) {
                         player.addStatusEffect(new StatusEffectInstance(
                                 StatusEffects.NIGHT_VISION, 400, 0, true, false, false
                         ));

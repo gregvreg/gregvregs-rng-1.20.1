@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/world_tree_heart"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/world_tree_heart"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/world_tree_heart"
+                                          }
+                 }
+}

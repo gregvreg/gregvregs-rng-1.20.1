@@ -35,8 +35,8 @@ public class ItemCaveLocator extends Item {
             return TypedActionResult.pass(stack);
         }
 
-        if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
-            player.sendMessage(Text.literal("§cYou can only use Cave Locator inside Luna Refuge!"), true);
+        if (!ItemTeleport.isMiningDimension(world)) {
+            player.sendMessage(Text.literal("§cYou can only use Cave Locator inside a mining world!"), true);
             return TypedActionResult.fail(stack);
         }
 

@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/emerald_vein"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/emerald_vein"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/emerald_vein"
+                                          }
+                 }
+}

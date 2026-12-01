@@ -84,6 +84,25 @@
     "gregvregs_rng:unstable_megacore",
     "gregvregs_rng:infinictrite",
     "gregvregs_rng:fiction",
-    "gregvregs_rng:geode_leviathan"
+    "gregvregs_rng:geode_leviathan",
+    "gregvregs_rng:natura_stone",
+    "gregvregs_rng:natura_basalt",
+    "gregvregs_rng:natura_granite",
+    "gregvregs_rng:natura_diorite",
+    "gregvregs_rng:natura_obsidian",
+    "gregvregs_rng:natura_marble",
+    "gregvregs_rng:natura_mantle",
+    "gregvregs_rng:natura_outer_core",
+    "gregvregs_rng:natura_inner_core",
+    "gregvregs_rng:amber_shard",
+    "gregvregs_rng:emerald_vein",
+    "gregvregs_rng:jade_lotus",
+    "gregvregs_rng:obsidian_heart",
+    "gregvregs_rng:marble_seraph",
+    "gregvregs_rng:magma_titan",
+    "gregvregs_rng:verdant_crown",
+    "gregvregs_rng:gaia_monolith",
+    "gregvregs_rng:world_tree_heart",
+    "gregvregs_rng:terranova_zenith"
   ]
 }

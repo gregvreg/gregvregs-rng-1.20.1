@@ -37,22 +37,29 @@ public class ItemSurfaceRecall extends Item {
             return TypedActionResult.pass(stack);
         }
 
-        if (!world.getRegistryKey().equals(ItemTeleport.LUNA_REFUGE_KEY)) {
-            player.sendMessage(Text.literal("§cYou can only use Surface Recall inside Luna Refuge!"), true);
+        if (!ItemTeleport.isMiningDimension(world)) {
+            player.sendMessage(Text.literal("§cYou can only use Surface Recall inside a mining world!"), true);
             return TypedActionResult.fail(stack);
         }
 
-        ServerWorld lunaWorld = (ServerWorld) world;
-        lunaWorld.spawnParticles(ParticleTypes.PORTAL,
+        ServerWorld sw = (ServerWorld) world;
+        boolean inNatura = world.getRegistryKey().equals(ItemTeleport.NATURA_KEY);
+        sw.spawnParticles(ParticleTypes.PORTAL,
                 player.getX(), player.getY() + 1.0, player.getZ(), 35, 0.5, 0.8, 0.5, 0.15);
 
-        player.teleport(lunaWorld, 0.5, 66.0, 0.5, player.getYaw(), player.getPitch());
+        if (inNatura) {
+            player.teleport(sw, 0.5, 63.1, 23.5, 180.0f, 0.0f);
+            sw.spawnParticles(ParticleTypes.END_ROD, 0.5, 64.5, 23.5, 25, 0.5, 0.8, 0.5, 0.08);
+            player.sendMessage(Text.literal("§a✦ Recalled to the World 1 • Natura surface!"), true);
+        } else {
+            player.teleport(sw, 0.5, 66.0, 0.5, player.getYaw(), player.getPitch());
+            sw.spawnParticles(ParticleTypes.END_ROD, 0.5, 67.0, 0.5, 25, 0.5, 0.8, 0.5, 0.08);
+            player.sendMessage(Text.literal("§b✦ Recalled to the Luna Refuge surface!"), true);
+        }
         player.fallDistance = 0.0f;
 
-        lunaWorld.spawnParticles(ParticleTypes.END_ROD, 0.5, 67.0, 0.5, 25, 0.5, 0.8, 0.5, 0.08);
-        lunaWorld.playSound(null, player.getBlockPos(),
+        sw.playSound(null, player.getBlockPos(),
                 SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.2f);
-        player.sendMessage(Text.literal("§b✦ Recalled to the Luna Refuge surface!"), true);
 
         if (!player.getAbilities().creativeMode) {
             stack.decrement(1);

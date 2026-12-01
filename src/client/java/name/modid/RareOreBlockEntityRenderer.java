@@ -160,6 +160,9 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "cryo_monarch" -> renderCryoMonarch(matrices, consumer, time, pulse);
             case "chromatic_nexus" -> renderChromaticNexus(matrices, consumer, time, pulse);
             case "sovereign_aurora" -> renderSovereignAurora(matrices, consumer, time, pulse);
+            case "gaia_monolith" -> renderGaiaMonolith(matrices, consumer, time, pulse);
+            case "world_tree_heart" -> renderWorldTreeHeart(matrices, consumer, time, pulse);
+            case "terranova_zenith" -> renderTerranovaZenith(matrices, consumer, time, pulse);
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
             default -> renderZenithCore(matrices, consumer, time, pulse);
         }
@@ -923,6 +926,82 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
         m.push();
         m.translate(0.0, 2.45, 0.0);
         drawOrbitalRingSeg(m, vc, t * 0.9f, 0.0f, 2.55f * pulse, 0.09f, 0.07f, 24, 1.0f, 0.92f, 0.42f, 0.60f);
+        m.pop();
+    }
+
+    // NATURA 1. GAIA MONOLITH (Unfathomable - Surging Emerald Root Pillars & Floating Earth Obelisk)
+    private static void renderGaiaMonolith(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.35f));
+        drawTranslucentBox(m, vc, 0.55f, 2.85f, 0.55f, 0.25f, 0.95f, 0.58f, 0.62f);
+        for (int i = 0; i < 6; i++) {
+            float a = (float) (i * Math.PI / 3.0);
+            for (int seg = 0; seg < 5; seg++) {
+                float r = 1.0f + seg * 0.55f;
+                float y = -2.2f + seg * 1.05f + 0.2f * (float) Math.sin(t * 2.0f + i + seg);
+                m.push();
+                m.multiply(RotationAxis.POSITIVE_Y.rotation(a + seg * 0.22f));
+                m.translate(r, y, 0.0);
+                m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-25.0f));
+                drawTranslucentBox(m, vc, 0.22f, 0.58f, 0.22f, 0.35f, 0.98f, 0.62f, 0.54f);
+                m.pop();
+            }
+        }
+        m.pop();
+    }
+
+    // NATURA 2. WORLD TREE HEART (Otherworldly - 15x15 Golden World Tree Crown & Falling Golden Leaves)
+    private static void renderWorldTreeHeart(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        drawTranslucentCube(m, vc, 0.85f * pulse, 1.0f, 0.92f, 0.42f, 0.72f);
+        // 6 sweeping golden-white world tree branches arching outward & upward
+        for (int b = 0; b < 6; b++) {
+            float yaw = t * 0.3f + (float) (b * Math.PI / 3.0);
+            for (int s = 1; s <= 5; s++) {
+                float f = s / 5.0f;
+                float r = 0.7f + f * 2.95f;
+                float y = (float) Math.sin(f * Math.PI * 0.85f) * 2.25f;
+                m.push();
+                m.multiply(RotationAxis.POSITIVE_Y.rotation(yaw + f * 0.35f));
+                m.translate(r, y, 0.0);
+                drawTranslucentBox(m, vc, 0.26f, 0.18f, 0.22f, 1.0f, 0.88f, 0.35f, 0.58f);
+                m.pop();
+            }
+        }
+        // 16 drifting golden leaves raining down around the tree heart
+        for (int i = 0; i < 16; i++) {
+            float a = t * 0.5f + (float) (i * Math.PI * 0.125);
+            float r = 1.6f + (i % 4) * 0.55f;
+            float y = 2.8f - ((t * 0.7f + i * 0.45f) % 5.6f);
+            m.push();
+            m.translate((float) Math.cos(a) * r, y, (float) Math.sin(a) * r);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 2.0f + i));
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(35.0f));
+            drawTranslucentBox(m, vc, 0.22f, 0.06f, 0.14f, 1.0f, 0.94f, 0.45f, 0.65f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // NATURA 3. TERRANOVA ZENITH (Zenith - 20x20 Blazing Planetary Core & Orbiting Molten Rings)
+    private static void renderTerranovaZenith(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        drawOrbitalRingSeg(m, vc, t * 1.1f, 20.0f, 2.35f * pulse, 0.12f, 0.07f, 24, 1.0f, 0.78f, 0.22f, 0.60f);
+        drawOrbitalRingSeg(m, vc, -t * 0.85f, -45.0f, 3.25f, 0.10f, 0.06f, 28, 1.0f, 0.42f, 0.12f, 0.50f);
+        drawOrbitalRingSeg(m, vc, t * 0.6f, 65.0f, 3.85f, 0.08f, 0.05f, 32, 0.45f, 1.0f, 0.65f, 0.40f);
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 1.2f));
+        drawTranslucentCube(m, vc, 1.15f * pulse, 1.0f, 0.92f, 0.55f, 0.75f);
+        for (int i = 0; i < 8; i++) {
+            float a = (float) (i * Math.PI * 0.25);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(2.9f, 0.0, 0.0);
+            drawTranslucentBox(m, vc, 0.18f, 2.25f, 0.18f, 1.0f, 0.68f, 0.18f, 0.55f);
+            m.pop();
+        }
         m.pop();
     }
 

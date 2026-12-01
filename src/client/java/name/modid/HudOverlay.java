@@ -45,9 +45,7 @@ public class HudOverlay {
             // WAILA-style Target Block HUD with 3D block icon
             renderTargetBlockInfo(drawContext, client);
 
-            boolean inLuna = client.player.getWorld().getRegistryKey()
-                    .equals(ItemTeleport.LUNA_REFUGE_KEY);
-            if (!inLuna) return;
+            if (!ItemTeleport.isMiningDimension(client.player.getWorld())) return;
 
             renderMiningPanel(drawContext, client);
             renderPinnedRecipe(drawContext, client);
@@ -136,8 +134,25 @@ public class HudOverlay {
             }
         }
 
+        boolean inNatura = client.player.getWorld().getRegistryKey().equals(ItemTeleport.NATURA_KEY);
         int depth = MineLayer.depthFromY(client.player.getBlockY());
-        MineLayer layer = MineLayer.atDepth(depth);
+        String layerName;
+        int layerColor;
+        int layerMinDepth;
+        int layerMaxDepth;
+        if (inNatura) {
+            NaturaLayer nl = NaturaLayer.atDepth(depth);
+            layerName = nl.getDisplayName();
+            layerColor = nl.getColor();
+            layerMinDepth = nl.getMinDepth();
+            layerMaxDepth = nl.getMaxDepth();
+        } else {
+            MineLayer ml = MineLayer.atDepth(depth);
+            layerName = ml.getDisplayName();
+            layerColor = ml.getColor();
+            layerMinDepth = ml.getMinDepth();
+            layerMaxDepth = ml.getMaxDepth();
+        }
         long totalMined = ClientOreCache.getTotalMined();
         float mineRatio = ClientOreCache.getMineCapacityRatio();
         int minePercent = Math.round(mineRatio * 100.0f);
@@ -161,10 +176,11 @@ public class HudOverlay {
         // Gradient card + border + colored left layer accent bar
         drawContext.fillGradient(x - pad, y - pad, x + panelW + pad, y + panelH - pad, COLOR_BG_TOP, COLOR_BG_BOTTOM);
         drawContext.drawBorder(x - pad, y - pad, panelW + pad * 2, panelH, COLOR_BORDER);
-        drawContext.fill(x - pad, y - pad, x - pad + 2, y + panelH - pad, layer.getColor());
+        drawContext.fill(x - pad, y - pad, x - pad + 2, y + panelH - pad, layerColor);
 
         // Header row
-        drawContext.drawTextWithShadow(client.textRenderer, "§f§lGregvregs RNG", x + 2, y, 0xFFFFFFFF);
+        String worldTitle = inNatura ? "§a§lWorld 1 • Natura" : "§b§lLuna Refuge";
+        drawContext.drawTextWithShadow(client.textRenderer, worldTitle, x + 2, y, 0xFFFFFFFF);
         String resetStr = "§7Mine §f" + minePercent + "%";
         drawContext.drawTextWithShadow(client.textRenderer, resetStr,
                 x + panelW - client.textRenderer.getWidth(resetStr), y, COLOR_SUB);
@@ -172,16 +188,16 @@ public class HudOverlay {
 
         // Layer & Depth row
         String depthStr = depth + "m";
-        drawContext.drawTextWithShadow(client.textRenderer, layer.getDisplayName(), x + 2, y, layer.getColor());
+        drawContext.drawTextWithShadow(client.textRenderer, layerName, x + 2, y, layerColor);
         drawContext.drawTextWithShadow(client.textRenderer, "§7Depth: §f" + depthStr,
                 x + panelW - client.textRenderer.getWidth("Depth: " + depthStr), y, COLOR_SUB);
         y += lineH;
 
         // Thin Layer Depth Progress Bar
-        int layerSpan = Math.max(1, layer.getMaxDepth() - layer.getMinDepth());
-        float layerProg = Math.max(0.0f, Math.min(1.0f, (float) (depth - layer.getMinDepth()) / layerSpan));
+        int layerSpan = Math.max(1, layerMaxDepth - layerMinDepth);
+        float layerProg = Math.max(0.0f, Math.min(1.0f, (float) (depth - layerMinDepth) / layerSpan));
         drawContext.fill(x + 2, y, x + panelW, y + 2, 0x55FFFFFF);
-        drawContext.fill(x + 2, y, x + 2 + Math.round((panelW - 2) * layerProg), y + 2, layer.getColor());
+        drawContext.fill(x + 2, y, x + 2 + Math.round((panelW - 2) * layerProg), y + 2, layerColor);
         y += 5;
 
         // Total Mined row

@@ -127,6 +127,12 @@ public class ClientOreCache {
         ClientPlayNetworking.send(ModNetworking.WITHDRAW_ORE_PACKET, buf);
     }
 
+    public static void sendTeleportWorldRequest(String worldId) {
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeString(worldId);
+        ClientPlayNetworking.send(ModNetworking.TELEPORT_WORLD_PACKET, buf);
+    }
+
     public static long getCount(String oreId, OreVariant variant) {
         return ores.getOrDefault(variant.storageKey(oreId), 0L);
     }

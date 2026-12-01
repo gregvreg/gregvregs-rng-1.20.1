@@ -181,6 +181,22 @@ public class OreRegistry {
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false,
                 "Blinding golden wings unfurl across the gilded vault as an ancient sovereign descends..."));
 
+        // === WORLD 1: NATURA SIGNATURE ORES (10) ===
+        // Mapped to equivalent depth bands so they roll in Natura (and show in Encyclopedia)
+        addNatura(staging, "amber_shard", "Amber Shard", ModBlocks.AMBER_SHARD, OreTier.COMMON, 12.0, 0xFFFFB833, EnumSet.of(MineLayer.MOON_STONE), null);
+        addNatura(staging, "emerald_vein", "Emerald Vein", ModBlocks.EMERALD_VEIN, OreTier.UNCOMMON, 65.0, 0xFF32E678, EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), null);
+        addNatura(staging, "jade_lotus", "Jade Lotus", ModBlocks.JADE_LOTUS, OreTier.RARE, 260.0, 0xFF55FFB8, EnumSet.of(MineLayer.MOON_MANTLE), null);
+        addNatura(staging, "obsidian_heart", "Obsidian Heart", ModBlocks.OBSIDIAN_HEART, OreTier.MASTER, 1_300.0, 0xFF8C47FF, EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE), null);
+        addNatura(staging, "marble_seraph", "Marble Seraph", ModBlocks.MARBLE_SERAPH, OreTier.SURREAL, 4_400.0, 0xFFF5F0FF, EnumSet.of(MineLayer.MOON_CORE), null);
+        addNatura(staging, "magma_titan", "Magma Titan", ModBlocks.MAGMA_TITAN, OreTier.MYTHIC, 16_000.0, 0xFFFF6622, EnumSet.of(MineLayer.MOON_CORE, MineLayer.ROCC), null);
+        addNatura(staging, "verdant_crown", "Verdant Crown", ModBlocks.VERDANT_CROWN, OreTier.EXOTIC, 58_000.0, 0xFF42FF85, EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), null);
+        addNatura(staging, "gaia_monolith", "Gaia Monolith", ModBlocks.GAIA_MONOLITH, OreTier.UNFATHOMABLE, 3_400_000.0, 0xFF4DFF9E, EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE),
+                "Ancient roots surge upward from the depths as the earth itself awakens...");
+        addNatura(staging, "world_tree_heart", "World Tree Heart", ModBlocks.WORLD_TREE_HEART, OreTier.OTHERWORLDLY, 8_600_000.0, 0xFFFFD84D, EnumSet.of(MineLayer.MOON_CORE, MineLayer.ROCC),
+                "Golden leaves rain through solid stone as the Heart of the World Tree pulses...");
+        addNatura(staging, "terranova_zenith", "Terranova Zenith", ModBlocks.TERRANOVA_ZENITH, OreTier.ZENITH, 22_000_000.0, 0xFFFF8C26, EnumSet.of(MineLayer.ROCC),
+                "The planetary core fractures into a blazing golden sun beneath the roots of Natura...");
+
         // Sort rollable ores rarest -> most common for Encyclopedia & HUD ordering
         staging.sort(Comparator.comparingDouble(OreDefinition::baseRarity).reversed());
         for (OreDefinition def : staging) {
@@ -195,11 +211,34 @@ public class OreRegistry {
         registerBase("prismatic_stone", "Prismatic Stone", ModBlocks.PRISMATIC_STONE, 0xFF7870B8, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.PRISMATIC), true);
         registerBase("gilded_stone", "Gilded Stone", ModBlocks.GILDED_STONE, 0xFFE0B44A, EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), true);
 
-        // === LAYER BLOCKS (4) ===
+        // === LUNA REFUGE LAYER BLOCKS (4) ===
         registerBase("moon_stone", "Moon Stone", ModBlocks.MOON_STONE, 0xFFCCCCCC, EnumSet.of(MineLayer.MOON_STONE), EnumSet.noneOf(CaveType.class), false);
         registerBase("moon_mantle", "Moon Mantle", ModBlocks.MOON_MANTLE, 0xFF7A88B8, EnumSet.of(MineLayer.MOON_MANTLE), EnumSet.noneOf(CaveType.class), false);
         registerBase("moon_core", "Moon Core", ModBlocks.MOON_CORE, 0xFFD06878, EnumSet.of(MineLayer.MOON_CORE), EnumSet.noneOf(CaveType.class), false);
         registerBase("rocc", "Rocc", ModBlocks.ROCC, 0xFF8866CC, EnumSet.of(MineLayer.ROCC), EnumSet.noneOf(CaveType.class), false);
+
+        // === WORLD 1: NATURA LAYER BLOCKS (9) ===
+        registerBase("natura_stone", "Stone", ModBlocks.NATURA_STONE, 0xFF9EA4AB, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_basalt", "Basalt", ModBlocks.NATURA_BASALT, 0xFF5D6370, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_granite", "Granite", ModBlocks.NATURA_GRANITE, 0xFFC2826E, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_diorite", "Diorite", ModBlocks.NATURA_DIORITE, 0xFFDCE0E8, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_obsidian", "Obsidian", ModBlocks.NATURA_OBSIDIAN, 0xFF6B4BA8, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_marble", "Marble", ModBlocks.NATURA_MARBLE, 0xFFF2F4FA, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_mantle", "Mantle", ModBlocks.NATURA_MANTLE, 0xFFD95F38, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_outer_core", "Outer Core", ModBlocks.NATURA_OUTER_CORE, 0xFFFF8833, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+        registerBase("natura_inner_core", "Inner Core", ModBlocks.NATURA_INNER_CORE, 0xFFFFCC44, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
+    }
+
+    private static final Set<String> NATURA_EXCLUSIVE_IDS = Set.of(
+            "amber_shard", "emerald_vein", "jade_lotus", "obsidian_heart", "marble_seraph",
+            "magma_titan", "verdant_crown", "gaia_monolith", "world_tree_heart", "terranova_zenith"
+    );
+
+    private static void addNatura(
+            List<OreDefinition> list, String id, String name, RngOreBlock block,
+            OreTier tier, double rarity, int color, Set<MineLayer> depthBands, String customMsg
+    ) {
+        list.add(new OreDefinition(id, name, block, tier, rarity, color, depthBands, EnumSet.noneOf(CaveType.class), false, customMsg));
     }
 
     private static void add(
@@ -240,6 +279,7 @@ public class OreRegistry {
 
         for (OreDefinition ore : ROLLABLE_ORES) {
             if (ore.isCaveExclusive()) continue;
+            if (NATURA_EXCLUSIVE_IDS.contains(ore.id())) continue;
             if (!ore.layers().contains(layer)) continue;
 
             double chance = Math.min(0.85, layerLuck / ore.baseRarity());
@@ -252,6 +292,35 @@ public class OreRegistry {
 
         if (best == null) {
             return new RolledOre(getLayerDefault(layer), OreVariant.NORMAL);
+        }
+        OreVariant variant = rollVariant(random, best.tier(), variantLuckMultiplier);
+        return new RolledOre(best, variant);
+    }
+
+    public static RolledOre rollNaturaLayerOre(Random random, int depth, float layerLuck, float variantLuckMultiplier) {
+        NaturaLayer nLayer = NaturaLayer.sampleLayerAtDepth(depth, random);
+        MineLayer depthBand = MineLayer.atDepth(depth);
+        OreDefinition best = null;
+
+        for (OreDefinition ore : ROLLABLE_ORES) {
+            if (ore.isCaveExclusive()) continue;
+            if (!ore.layers().contains(depthBand)) continue;
+            // In Natura: roll all Natura exclusives + Exotic+ cosmic ores for huge variety!
+            if (!NATURA_EXCLUSIVE_IDS.contains(ore.id()) && ore.tier().ordinal() < OreTier.EXOTIC.ordinal()) {
+                continue;
+            }
+
+            double chance = Math.min(0.85, layerLuck / ore.baseRarity());
+            if (random.nextDouble() < chance) {
+                if (best == null || ore.baseRarity() > best.baseRarity()) {
+                    best = ore;
+                }
+            }
+        }
+
+        if (best == null) {
+            OreDefinition base = BY_ID.get(nLayer.getDefaultOreId());
+            return new RolledOre(base != null ? base : BY_ID.get("natura_stone"), OreVariant.NORMAL);
         }
         OreVariant variant = rollVariant(random, best.tier(), variantLuckMultiplier);
         return new RolledOre(best, variant);
