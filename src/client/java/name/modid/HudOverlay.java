@@ -166,11 +166,14 @@ public class HudOverlay {
         boolean hasSpeed = LunaPlayerQoL.hasGear(client.player, ModItems.SPEED_COIL);
         boolean hasJump = LunaPlayerQoL.hasGear(client.player, ModItems.GRAVITY_COIL);
         boolean hasMagnet = LunaPlayerQoL.hasGear(client.player, ModItems.MAGNET_CORE);
-        boolean anyGear = hasSpeed || hasJump || hasMagnet;
+        boolean hasVariant = LunaPlayerQoL.hasGear(client.player, ModItems.VARIANT_CHARM);
+        boolean hasCave = LunaPlayerQoL.hasGear(client.player, ModItems.CAVE_COIL);
+        boolean anyGear = hasSpeed || hasJump || hasMagnet || hasVariant || hasCave;
 
+        MiningMastery mastery = MiningMastery.forBlocks(totalMined);
         int luckSecs = ClientOreCache.getLuckBoostSeconds();
         int extraLuckH = (luckSecs > 0 ? lineH : 0) + (anyGear ? lineH : 0);
-        int contentH = lineH * 3 + 12 + extraLuckH + (visibleOres.size() * lineH) + 12;
+        int contentH = lineH * 4 + 12 + extraLuckH + (visibleOres.size() * lineH) + 12;
         int panelH = pad + contentH + pad;
 
         // Gradient card + border + colored left layer accent bar
@@ -200,8 +203,14 @@ public class HudOverlay {
         drawContext.fill(x + 2, y, x + 2 + Math.round((panelW - 2) * layerProg), y + 2, layerColor);
         y += 5;
 
-        // Total Mined row
+        // Total Mined + Mastery Rank row
         drawContext.drawTextWithShadow(client.textRenderer, "§7Mined: §f" + NUM_FMT.format(totalMined), x + 2, y, COLOR_SUB);
+        y += lineH;
+        drawContext.drawTextWithShadow(client.textRenderer, mastery.colorCode + "★ " + mastery.title, x + 2, y, 0xFFFFFFFF);
+        int bonusPct = Math.round((mastery.layerLuckMult - 1.0f) * 100f);
+        String rankBonus = bonusPct > 0 ? "§e+" + bonusPct + "% Luck" : "§8Rank 0";
+        drawContext.drawTextWithShadow(client.textRenderer, rankBonus,
+                x + panelW - client.textRenderer.getWidth(rankBonus), y, 0xFFFFDD66);
         y += lineH;
 
         // Active Cosmic Luck Elixir timer
@@ -218,7 +227,9 @@ public class HudOverlay {
             StringBuilder gears = new StringBuilder("§7Gears:");
             if (hasSpeed) gears.append(" §e⚡Spd");
             if (hasJump) gears.append(" §b🪽Jmp");
-            if (hasMagnet) gears.append(" §d🧲+25%");
+            if (hasMagnet) gears.append(" §d🧲25");
+            if (hasVariant) gears.append(" §b✦50");
+            if (hasCave) gears.append(" §6⛰40");
             drawContext.drawTextWithShadow(client.textRenderer, gears.toString(), x + 2, y, 0xFFFFFFFF);
             y += lineH;
         }
@@ -241,7 +252,7 @@ public class HudOverlay {
             y += lineH;
         }
 
-        drawContext.drawTextWithShadow(client.textRenderer, "§8[G] Menu  [P] Portal  [H] HUD", x + 2, y + 2, 0xFF777777);
+        drawContext.drawTextWithShadow(client.textRenderer, "§8[G] Menu [P] Portal [K] Guide [H] HUD", x + 2, y + 2, 0xFF777777);
     }
 
     /**

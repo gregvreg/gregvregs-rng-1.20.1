@@ -109,7 +109,18 @@ public class LunaPlayerQoL {
     }
 
     public static float getGearVariantLuckBonus(PlayerEntity player) {
-        return hasGear(player, ModItems.MAGNET_CORE) ? 1.25f : 1.0f;
+        float mult = 1.0f;
+        if (hasGear(player, ModItems.MAGNET_CORE)) mult *= 1.25f;
+        if (hasGear(player, ModItems.VARIANT_CHARM)) mult *= 1.50f;
+        return mult;
+    }
+
+    public static float getGearCaveSpawnBonus(PlayerEntity player) {
+        return hasGear(player, ModItems.CAVE_COIL) ? 1.40f : 1.0f;
+    }
+
+    public static float getGearCaveOreLuckBonus(PlayerEntity player) {
+        return hasGear(player, ModItems.CAVE_COIL) ? 1.35f : 1.0f;
     }
 
     public static void activateLuckBoost(ServerPlayerEntity player, int durationTicks) {

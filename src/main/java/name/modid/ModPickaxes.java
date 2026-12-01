@@ -13,6 +13,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 14-Tier Dual-World Pickaxe Progression (T0 -> T13) weaving together
+ * World 1 • Natura and Subworld 1 • Luna Refuge, plus the Creative Luck Pickaxe.
+ */
 public class ModPickaxes {
 
     public record RecipeIngredient(String oreId, OreVariant variant, long amount) {
@@ -42,6 +46,7 @@ public class ModPickaxes {
         };
     }
 
+    // Tier 0 — Starter
     public static final LunaPickaxe DEFAULT_PICKAXE = new LunaPickaxe(
             "default_pickaxe", 0, createMaterial(10.0f), 1, -2.8f,
             new Item.Settings(),
@@ -49,53 +54,108 @@ public class ModPickaxes {
             0, 0.0f, "None"
     );
 
+    // Tier 1 — Natura Early (Stone / Basalt)
+    public static final LunaPickaxe VERDANT_PICK = new LunaPickaxe(
+            "verdant_pick", 1, createMaterial(11.5f), 1, -2.8f,
+            new Item.Settings(),
+            1.25f, 1.15f, 1.08f,
+            8, 1 / 30f, "3x1 Horizontal Slice"
+    );
+
+    // Tier 2 — Luna Early (Moon Stone)
     public static final LunaPickaxe LUNAR_CARVER = new LunaPickaxe(
-            "lunar_carver", 1, createMaterial(12.5f), 1, -2.8f,
+            "lunar_carver", 2, createMaterial(13.0f), 1, -2.8f,
             new Item.Settings(),
-            1.4f, 1.2f, 1.1f,
-            5, 1 / 28f, "3x3 Cross Slash"
+            1.6f, 1.3f, 1.15f,
+            5, 1 / 27f, "3x3 Cross Slash"
     );
 
+    // Tier 3 — Natura Mid-Early (Basalt / Granite)
+    public static final LunaPickaxe BASALT_CRUSHER = new LunaPickaxe(
+            "basalt_crusher", 3, createMaterial(15.0f), 1, -2.75f,
+            new Item.Settings(),
+            2.1f, 1.7f, 1.3f,
+            9, 1 / 24f, "5-Block Forward Drill"
+    );
+
+    // Tier 4 — Luna Mid-Early (Moon Stone)
     public static final LunaPickaxe NOSTALGIC_AXE = new LunaPickaxe(
-            "nostalgic_axe", 2, createMaterial(15.0f), 1, -2.8f,
+            "nostalgic_axe", 4, createMaterial(17.0f), 1, -2.75f,
             new Item.Settings(),
-            2.0f, 1.6f, 1.25f,
-            1, 1 / 25f, "3x3x3 Cube Blast"
+            2.8f, 2.1f, 1.45f,
+            1, 1 / 22f, "3x3x3 Cube Blast"
     );
 
+    // Tier 5 — Natura Mid (Granite / Diorite)
+    public static final LunaPickaxe JADE_EXCAVATOR = new LunaPickaxe(
+            "jade_excavator", 5, createMaterial(19.5f), 2, -2.7f,
+            new Item.Settings(),
+            3.8f, 2.8f, 1.7f,
+            10, 1 / 20f, "Diamond Burst (r=3)"
+    );
+
+    // Tier 6 — Luna Mid (Moon Mantle)
     public static final LunaPickaxe NILAXE = new LunaPickaxe(
-            "nilaxe", 3, createMaterial(18.5f), 1, -2.7f,
+            "nilaxe", 6, createMaterial(22.0f), 2, -2.65f,
             new Item.Settings(),
-            3.2f, 2.4f, 1.6f,
-            2, 1 / 20f, "8-Way Energy Rays"
+            5.0f, 3.6f, 2.0f,
+            2, 1 / 19f, "8-Way Energy Rays"
     );
 
+    // Tier 7 — Natura Deep (Obsidian)
+    public static final LunaPickaxe OBSIDIAN_REAVER = new LunaPickaxe(
+            "obsidian_reaver", 7, createMaterial(25.0f), 2, -2.6f,
+            new Item.Settings(),
+            6.8f, 4.6f, 2.4f,
+            11, 1 / 17f, "Twin X-Cross Cleave"
+    );
+
+    // Tier 8 — Luna Frozen / Mantle
     public static final LunaPickaxe FROSTBITE_MAUL = new LunaPickaxe(
-            "frostbite_maul", 4, createMaterial(22.0f), 2, -2.6f,
+            "frostbite_maul", 8, createMaterial(28.0f), 2, -2.55f,
             new Item.Settings(),
-            5.0f, 3.6f, 2.1f,
-            6, 1 / 18f, "Ice Ring Nova (r=3)"
+            9.0f, 6.0f, 2.9f,
+            6, 1 / 16f, "Ice Ring Nova (r=3)"
     );
 
+    // Tier 9 — Natura Deep (Marble / Mantle)
+    public static final LunaPickaxe MARBLE_SOVEREIGN = new LunaPickaxe(
+            "marble_sovereign", 9, createMaterial(32.0f), 3, -2.5f,
+            new Item.Settings(),
+            12.5f, 8.0f, 3.6f,
+            3, 1 / 15f, "Vertical Light Pillar (3x14x3)"
+    );
+
+    // Tier 10 — Luna Deep (Moon Core)
     public static final LunaPickaxe CELESTIAL_STRIKER = new LunaPickaxe(
-            "celestial_striker", 5, createMaterial(26.0f), 2, -2.5f,
+            "celestial_striker", 10, createMaterial(36.0f), 3, -2.45f,
             new Item.Settings(),
-            7.5f, 5.0f, 2.8f,
-            3, 1 / 16f, "Vertical Light Pillar (3x14x3)"
-    );
-
-    public static final LunaPickaxe SINGULARITY_BREAKER = new LunaPickaxe(
-            "singularity_breaker", 6, createMaterial(32.0f), 3, -2.4f,
-            new Item.Settings(),
-            12.0f, 7.5f, 3.8f,
+            17.0f, 10.5f, 4.4f,
             4, 1 / 14f, "Void Implosion Sphere (r=4)"
     );
 
-    public static final LunaPickaxe ZENITH_ANNIHILATOR = new LunaPickaxe(
-            "zenith_annihilator", 7, createMaterial(42.0f), 4, -2.2f,
+    // Tier 11 — Luna Abyss (Rocc)
+    public static final LunaPickaxe SINGULARITY_BREAKER = new LunaPickaxe(
+            "singularity_breaker", 11, createMaterial(41.0f), 3, -2.35f,
             new Item.Settings(),
-            20.0f, 12.0f, 5.5f,
-            7, 1 / 12f, "Cosmic Supernova Sphere (r=5)"
+            24.0f, 14.0f, 5.4f,
+            7, 1 / 13f, "Cosmic Supernova Sphere (r=5)"
+    );
+
+    // Tier 12 — Natura Core Endgame (Outer / Inner Core)
+    public static final LunaPickaxe GAIA_WORLDBREAKER = new LunaPickaxe(
+            "gaia_worldbreaker", 12, createMaterial(47.0f), 4, -2.25f,
+            new Item.Settings(),
+            34.0f, 19.0f, 6.8f,
+            12, 1 / 12f, "World Root Quake Sphere (r=6)"
+    );
+
+    // Tier 13 — Ultimate Dual-World Endgame
+    public static final LunaPickaxe ZENITH_ANNIHILATOR = new LunaPickaxe(
+            "zenith_annihilator", 13, createMaterial(55.0f), 4, -2.15f,
+            new Item.Settings(),
+            50.0f, 28.0f, 9.0f,
+            13, 1 / 10f, "Zenith Cataclysm Sphere (r=7)"
     );
 
     // Creative-only ultra-luck pickaxe (NOT craftable, NO AoE ability) for inspecting rare ores
@@ -110,44 +170,106 @@ public class ModPickaxes {
 
     public static void registerPickaxes() {
         register("default_pickaxe", DEFAULT_PICKAXE);
+        register("verdant_pick", VERDANT_PICK);
         register("lunar_carver", LUNAR_CARVER);
+        register("basalt_crusher", BASALT_CRUSHER);
         register("nostalgic_axe", NOSTALGIC_AXE);
+        register("jade_excavator", JADE_EXCAVATOR);
         register("nilaxe", NILAXE);
+        register("obsidian_reaver", OBSIDIAN_REAVER);
         register("frostbite_maul", FROSTBITE_MAUL);
+        register("marble_sovereign", MARBLE_SOVEREIGN);
         register("celestial_striker", CELESTIAL_STRIKER);
         register("singularity_breaker", SINGULARITY_BREAKER);
+        register("gaia_worldbreaker", GAIA_WORLDBREAKER);
         register("zenith_annihilator", ZENITH_ANNIHILATOR);
         register("creative_pickaxe", CREATIVE_PICKAXE);
 
         RECIPES.clear();
+
+        // T0: Starter
         addRecipe("default_pickaxe", "Default Pickaxe", DEFAULT_PICKAXE, List.of(
                 new RecipeIngredient("moon_stone", OreVariant.NORMAL, 15)
         ));
+
+        // T1: Natura Stone
+        addRecipe("verdant_pick", "Verdant Pick", VERDANT_PICK, List.of(
+                new RecipeIngredient("natura_stone", OreVariant.NORMAL, 90),
+                new RecipeIngredient("copper_quartz", OreVariant.NORMAL, 22),
+                new RecipeIngredient("amber_shard", OreVariant.NORMAL, 12),
+                new RecipeIngredient("moss_agate", OreVariant.NORMAL, 4)
+        ));
+
+        // T2: Luna Moon Stone
         addRecipe("lunar_carver", "Lunar Carver", LUNAR_CARVER, List.of(
                 new RecipeIngredient("moon_stone", OreVariant.NORMAL, 160),
                 new RecipeIngredient("garnet", OreVariant.NORMAL, 35),
                 new RecipeIngredient("lunarite", OreVariant.NORMAL, 20),
                 new RecipeIngredient("moon_iron", OreVariant.NORMAL, 8)
         ));
+
+        // T3: Natura Basalt / Granite
+        addRecipe("basalt_crusher", "Basalt Crusher", BASALT_CRUSHER, List.of(
+                new RecipeIngredient("natura_basalt", OreVariant.NORMAL, 260),
+                new RecipeIngredient("basalt_ruby", OreVariant.NORMAL, 20),
+                new RecipeIngredient("emerald_vein", OreVariant.NORMAL, 10),
+                new RecipeIngredient("cinder_topaz", OreVariant.NORMAL, 5)
+        ));
+
+        // T4: Luna Moon Stone Deep
         addRecipe("nostalgic_axe", "Nostalgic Axe", NOSTALGIC_AXE, List.of(
-                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 450),
+                new RecipeIngredient("moon_stone", OreVariant.NORMAL, 420),
                 new RecipeIngredient("selenite", OreVariant.NORMAL, 16),
                 new RecipeIngredient("crater_opal", OreVariant.NORMAL, 6),
                 new RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 2)
         ));
+
+        // T5: Natura Granite / Diorite
+        addRecipe("jade_excavator", "Jade Excavator", JADE_EXCAVATOR, List.of(
+                new RecipeIngredient("natura_granite", OreVariant.NORMAL, 400),
+                new RecipeIngredient("rose_beryl", OreVariant.NORMAL, 16),
+                new RecipeIngredient("jade_lotus", OreVariant.NORMAL, 8),
+                new RecipeIngredient("granite_garnet", OreVariant.NORMAL, 3),
+                new RecipeIngredient("ivory_opal", OreVariant.NORMAL, 4)
+        ));
+
+        // T6: Luna Mantle
         addRecipe("nilaxe", "Nilaxe", NILAXE, List.of(
-                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 600),
+                new RecipeIngredient("moon_mantle", OreVariant.NORMAL, 580),
                 new RecipeIngredient("moon_quartz", OreVariant.NORMAL, 25),
                 new RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 14),
                 new RecipeIngredient("celestium", OreVariant.NORMAL, 8),
                 new RecipeIngredient("geode_crystal", OreVariant.NORMAL, 4)
         ));
+
+        // T7: Natura Obsidian
+        addRecipe("obsidian_reaver", "Obsidian Reaver", OBSIDIAN_REAVER, List.of(
+                new RecipeIngredient("natura_obsidian", OreVariant.NORMAL, 650),
+                new RecipeIngredient("amethyst_obsidian", OreVariant.NORMAL, 14),
+                new RecipeIngredient("obsidian_heart", OreVariant.NORMAL, 5),
+                new RecipeIngredient("alabaster_star", OreVariant.NORMAL, 2),
+                new RecipeIngredient("abyssal_amethyst", OreVariant.NORMAL, 1)
+        ));
+
+        // T8: Luna Frozen / Mantle
         addRecipe("frostbite_maul", "Frostbite Maul", FROSTBITE_MAUL, List.of(
                 new RecipeIngredient("frozen_ice", OreVariant.NORMAL, 220),
-                new RecipeIngredient("frostbite", OreVariant.NORMAL, 8),
-                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 4),
-                new RecipeIngredient("solaris", OreVariant.NORMAL, 2)
+                new RecipeIngredient("frostbite", OreVariant.NORMAL, 10),
+                new RecipeIngredient("eclipse_shard", OreVariant.NORMAL, 6),
+                new RecipeIngredient("solaris", OreVariant.NORMAL, 2),
+                new RecipeIngredient("lunar_amethyst", OreVariant.NORMAL, 1)
         ));
+
+        // T9: Natura Marble / Mantle
+        addRecipe("marble_sovereign", "Marble Sovereign", MARBLE_SOVEREIGN, List.of(
+                new RecipeIngredient("natura_marble", OreVariant.NORMAL, 850),
+                new RecipeIngredient("golden_marble", OreVariant.NORMAL, 8),
+                new RecipeIngredient("marble_seraph", OreVariant.NORMAL, 3),
+                new RecipeIngredient("magma_titan", OreVariant.NORMAL, 2),
+                new RecipeIngredient("copper_quartz", OreVariant.IONIZED, 2)
+        ));
+
+        // T10: Luna Core
         addRecipe("celestial_striker", "Celestial Striker", CELESTIAL_STRIKER, List.of(
                 new RecipeIngredient("moon_core", OreVariant.NORMAL, 900),
                 new RecipeIngredient("magma_crystal", OreVariant.NORMAL, 25),
@@ -157,6 +279,8 @@ public class ModPickaxes {
                 new RecipeIngredient("glacier_heart", OreVariant.NORMAL, 1),
                 new RecipeIngredient("garnet", OreVariant.IONIZED, 2)
         ));
+
+        // T11: Luna Rocc
         addRecipe("singularity_breaker", "Singularity Breaker", SINGULARITY_BREAKER, List.of(
                 new RecipeIngredient("rocc", OreVariant.NORMAL, 1_400),
                 new RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 20),
@@ -166,8 +290,22 @@ public class ModPickaxes {
                 new RecipeIngredient("chroma_shard", OreVariant.NORMAL, 3),
                 new RecipeIngredient("celestium", OreVariant.IONIZED, 1)
         ));
+
+        // T12: Natura Core Endgame
+        addRecipe("gaia_worldbreaker", "Gaia Worldbreaker", GAIA_WORLDBREAKER, List.of(
+                new RecipeIngredient("natura_outer_core", OreVariant.NORMAL, 1_800),
+                new RecipeIngredient("verdant_crown", OreVariant.NORMAL, 1),
+                new RecipeIngredient("crimson_lotus", OreVariant.NORMAL, 1),
+                new RecipeIngredient("olympian_crown", OreVariant.NORMAL, 1),
+                new RecipeIngredient("volcanic_halo", OreVariant.NORMAL, 1),
+                new RecipeIngredient("magma_titan", OreVariant.NORMAL, 3),
+                new RecipeIngredient("jade_lotus", OreVariant.IONIZED, 1)
+        ));
+
+        // T13: Dual-World Ultimate Endgame
         addRecipe("zenith_annihilator", "Zenith Annihilator", ZENITH_ANNIHILATOR, List.of(
-                new RecipeIngredient("rocc", OreVariant.NORMAL, 3_000),
+                new RecipeIngredient("rocc", OreVariant.NORMAL, 2_500),
+                new RecipeIngredient("natura_inner_core", OreVariant.NORMAL, 2_500),
                 new RecipeIngredient("chrono_crystal", OreVariant.NORMAL, 1),
                 new RecipeIngredient("astral_prism", OreVariant.NORMAL, 1),
                 new RecipeIngredient("prismara", OreVariant.NORMAL, 1),

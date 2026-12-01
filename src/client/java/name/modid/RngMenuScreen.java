@@ -21,12 +21,14 @@ public class RngMenuScreen extends Screen {
     private static final int PANEL_W = 392;
     private static final int PANEL_H = 240;
     private static final int VISIBLE_ORE_ROWS = 7;
+    private static final int VISIBLE_PICK_ROWS = 8;
     private static final int VISIBLE_ITEM_ROWS = 7;
     private static final NumberFormat NUM_FMT = NumberFormat.getIntegerInstance(Locale.US);
 
     private int activeTab = 0; // 0 = Ores, 1 = Pickaxes, 2 = Items & Gears
     private int variantFilter = 0; // 0 = All, 1 = Normal, 2 = Ionized, 3 = Spectral
     private int oreScroll = 0;
+    private int pickScroll = 0;
     private int itemScroll = 0;
     private int selectedRecipeIdx = 1;
     private int selectedItemIdx = 0;
@@ -71,22 +73,27 @@ public class RngMenuScreen extends Screen {
                     activeTab = 0;
                     oreScroll = 0;
                     rebuildWidgets();
-                }).dimensions(left + 10, top + 26, 108, 18).build());
+                }).dimensions(left + 10, top + 26, 94, 18).build());
 
         addDrawableChild(ButtonWidget.builder(
                 Text.literal(activeTab == 1 ? "§e▶ Pickaxes" : "Pickaxes"), btn -> {
                     activeTab = 1;
                     rebuildWidgets();
-                }).dimensions(left + 122, top + 26, 100, 18).build());
+                }).dimensions(left + 108, top + 26, 76, 18).build());
 
         addDrawableChild(ButtonWidget.builder(
                 Text.literal(activeTab == 2 ? "§e▶ Items & Gears" : "Items & Gears"), btn -> {
                     activeTab = 2;
                     rebuildWidgets();
-                }).dimensions(left + 226, top + 26, 96, 18).build());
+                }).dimensions(left + 188, top + 26, 92, 18).build());
+
+        addDrawableChild(ButtonWidget.builder(
+                Text.literal("§6📖 Guide"), btn -> {
+                    if (client != null) client.setScreen(new GuidebookScreen());
+                }).dimensions(left + 284, top + 26, 54, 18).build());
 
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), btn -> close())
-                .dimensions(left + PANEL_W - 58, top + 26, 48, 18).build());
+                .dimensions(left + PANEL_W - 50, top + 26, 40, 18).build());
 
         if (activeTab == 0) {
             String[] labels = {"All", "Normal", "⚡ Ionized", "🌌 Spectral"};
@@ -109,15 +116,17 @@ public class RngMenuScreen extends Screen {
                     }).dimensions(left + 10, top + PANEL_H - 24, PANEL_W - 20, 18).build());
             withdrawButton.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
         } else if (activeTab == 1) {
-            // Left column: 8 progression pickaxes (leave 20px on left of each button for its 3D icon)
-            for (int i = 0; i < recipes.size(); i++) {
+            // Left column: scrollable 14-tier progression pickaxes (8 visible rows)
+            int endPick = Math.min(recipes.size(), pickScroll + VISIBLE_PICK_ROWS);
+            for (int i = pickScroll; i < endPick; i++) {
                 final int idx = i;
+                int row = i - pickScroll;
                 ModPickaxes.PickaxeRecipe recipe = recipes.get(i);
-                String prefix = (idx == selectedRecipeIdx) ? "§e▶ " : "";
+                String prefix = (idx == selectedRecipeIdx) ? "§e▶ " : "§7T" + recipe.pickaxe().tier + " ";
                 addDrawableChild(ButtonWidget.builder(Text.literal(prefix + recipe.displayName()), btn -> {
                     selectedRecipeIdx = idx;
                     rebuildWidgets();
-                }).dimensions(left + 30, top + 50 + i * 22, 124, 19).build());
+                }).dimensions(left + 30, top + 50 + row * 22, 124, 19).build());
             }
 
             ModPickaxes.PickaxeRecipe selected = recipes.get(selectedRecipeIdx);
@@ -218,6 +227,14 @@ public class RngMenuScreen extends Screen {
         if (activeTab == 0) {
             int maxScroll = Math.max(0, getFilteredOres().size() - VISIBLE_ORE_ROWS);
             oreScroll = Math.max(0, Math.min(maxScroll, oreScroll - (int) Math.signum(amount)));
+            return true;
+        } else if (activeTab == 1) {
+            int maxScroll = Math.max(0, recipes.size() - VISIBLE_PICK_ROWS);
+            int next = Math.max(0, Math.min(maxScroll, pickScroll - (int) Math.signum(amount)));
+            if (next != pickScroll) {
+                pickScroll = next;
+                rebuildWidgets();
+            }
             return true;
         } else if (activeTab == 2) {
             int maxScroll = Math.max(0, itemRecipes.size() - VISIBLE_ITEM_ROWS);
@@ -383,14 +400,26 @@ public class RngMenuScreen extends Screen {
     private void renderPickaxeForge(DrawContext context, int left, int top) {
         if (recipes.isEmpty()) return;
 
-        // Draw 3D pickaxe icon next to each left-column selector button
-        for (int i = 0; i < recipes.size(); i++) {
+        // Draw 3D pickaxe icon next to each visible left-column selector button
+        int endPick = Math.min(recipes.size(), pickScroll + VISIBLE_PICK_ROWS);
+        for (int i = pickScroll; i < endPick; i++) {
+            int row = i - pickScroll;
             ModPickaxes.PickaxeRecipe r = recipes.get(i);
-            int iconY = top + 51 + i * 22;
+            int iconY = top + 51 + row * 22;
             if (i == selectedRecipeIdx) {
                 context.fill(left + 9, iconY - 1, left + 27, iconY + 17, 0x55FFCC33);
             }
             context.drawItem(new ItemStack(r.pickaxe()), left + 10, iconY);
+        }
+        // Pickaxe list scrollbar
+        if (recipes.size() > VISIBLE_PICK_ROWS) {
+            int trackTop = top + 50;
+            int trackH = VISIBLE_PICK_ROWS * 22 - 3;
+            int thumbH = Math.max(18, trackH * VISIBLE_PICK_ROWS / recipes.size());
+            int maxScroll = recipes.size() - VISIBLE_PICK_ROWS;
+            int thumbY = trackTop + (trackH - thumbH) * pickScroll / maxScroll;
+            context.fill(left + 156, trackTop, left + 159, trackTop + trackH, 0x33FFFFFF);
+            context.fill(left + 156, thumbY, left + 159, thumbY + thumbH, 0xCCFFCC44);
         }
 
         ModPickaxes.PickaxeRecipe recipe = recipes.get(selectedRecipeIdx);

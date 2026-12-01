@@ -15,6 +15,7 @@ public class GregvregsRngClient implements ClientModInitializer {
 		HudOverlay.register();
 		ModKeybinds.register();
 		ItemTeleport.clientOpenWorldSelect = () -> MinecraftClient.getInstance().setScreen(new WorldSelectScreen());
+		ItemGuidebook.clientOpenGuidebook = () -> MinecraftClient.getInstance().setScreen(new GuidebookScreen());
 		for (Block block : ModBlocks.getExotic3DBlocks()) {
 			BlockRenderLayerMap.INSTANCE.putBlock(block, RenderLayer.getTranslucent());
 		}

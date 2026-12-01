@@ -45,6 +45,19 @@ public class RngMiningListener {
             {1, 0, 1}, {1, 0, -1}, {-1, 0, 1}, {-1, 0, -1}
     };
 
+    private static final java.util.Map<UUID, Integer> STREAK_COUNT = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<UUID, Long> STREAK_LAST_MS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static float updateAndGetStreakMult(UUID playerId) {
+        long now = System.currentTimeMillis();
+        long prev = STREAK_LAST_MS.getOrDefault(playerId, 0L);
+        int streak = (now - prev <= 4000L) ? Math.min(50, STREAK_COUNT.getOrDefault(playerId, 0) + 1) : 1;
+        STREAK_COUNT.put(playerId, streak);
+        STREAK_LAST_MS.put(playerId, now);
+        // Up to +25% Layer Luck at 50x streak
+        return 1.0f + (streak * 0.005f);
+    }
+
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, entity) -> {
             if (world.isClient()) return;
@@ -63,16 +76,21 @@ public class RngMiningListener {
             if (!wasUnrevealed && brokenOre == null) return;
 
             Random random = serverWorld.getRandom();
-            ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
-            float personalLuck = LunaPlayerQoL.getLuckMultiplier(serverPlayer.getUuid());
-            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult()
-                    * personalLuck * LunaPlayerQoL.getGearLayerLuckBonus(serverPlayer);
-            float effectiveVariantLuck = activeEvent.getVariantLuckMult()
-                    * LunaPlayerQoL.getGearVariantLuckBonus(serverPlayer);
-
             OreInventoryState inventory = OreInventoryState.get(serverWorld.getServer());
             UUID playerId = serverPlayer.getUuid();
             long minedBefore = inventory.getBlocksMined(playerId);
+
+            MiningMastery mastery = MiningMastery.forBlocks(minedBefore);
+            float streakMult = updateAndGetStreakMult(playerId);
+
+            ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
+            float personalLuck = LunaPlayerQoL.getLuckMultiplier(playerId);
+            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult()
+                    * personalLuck * LunaPlayerQoL.getGearLayerLuckBonus(serverPlayer)
+                    * mastery.layerLuckMult * streakMult;
+            float effectiveVariantLuck = activeEvent.getVariantLuckMult()
+                    * LunaPlayerQoL.getGearVariantLuckBonus(serverPlayer)
+                    * mastery.variantLuckMult;
 
             OreVariant brokenVariant;
             if (wasUnrevealed) {
@@ -91,7 +109,7 @@ public class RngMiningListener {
 
             // Pickaxe AoE passive proc
             if (pickaxe.explosionType > 0 && random.nextFloat() < pickaxe.procRate) {
-                List<BlockPos> targets = collectAoETargets(pickaxe.explosionType, pos);
+                List<BlockPos> targets = collectAoETargets(pickaxe.explosionType, pos, serverPlayer.getHorizontalFacing());
                 if (!targets.isEmpty()) {
                     executeBatchAoE(
                             serverWorld, serverPlayer, inventory, targets, pos,
@@ -131,13 +149,16 @@ public class RngMiningListener {
 
             // Cave generation roll
             if (pos.getY() <= SURFACE_Y - 3) {
-                float caveChance = BASE_CAVE_CHANCE * activeEvent.getCaveSpawnMult();
+                float caveChance = BASE_CAVE_CHANCE * activeEvent.getCaveSpawnMult()
+                        * LunaPlayerQoL.getGearCaveSpawnBonus(serverPlayer);
                 if (random.nextFloat() < caveChance) {
                     float effectiveCaveTypeLuck = pickaxe.caveTypeLuck * activeEvent.getCaveTypeMult();
+                    float effectiveCaveOreLuck = pickaxe.caveOreLuck * personalLuck
+                            * LunaPlayerQoL.getGearCaveOreLuckBonus(serverPlayer) * mastery.caveLuckMult;
                     CaveType caveType = CaveType.rollCaveType(random, effectiveCaveTypeLuck);
                     CaveGenerator.generateCave(
                             serverWorld, serverPlayer, pos, caveType,
-                            pickaxe.caveOreLuck * personalLuck, effectiveVariantLuck
+                            effectiveCaveOreLuck, effectiveVariantLuck
                     );
                 }
             }
@@ -178,11 +199,23 @@ public class RngMiningListener {
 
     private static void checkMiningMilestones(ServerWorld world, ServerPlayerEntity player, long before, long after) {
         if (after <= before) return;
+        MiningMastery rankBefore = MiningMastery.forBlocks(before);
+        MiningMastery rankAfter = MiningMastery.forBlocks(after);
+        if (rankAfter.ordinal() > rankBefore.ordinal()) {
+            world.getServer().getPlayerManager().broadcast(
+                    net.minecraft.text.Text.literal("§6★ [MASTERY RANK UP] §f" + player.getName().getString()
+                            + " §eascended to " + rankAfter.colorCode + rankAfter.title
+                            + " §7(" + rankAfter.formattedBonusSummary() + ")!"),
+                    false
+            );
+            world.playSound(null, player.getBlockPos(),
+                    SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.15f);
+        }
         for (long m : MILESTONES) {
             if (before < m && after >= m) {
                 world.getServer().getPlayerManager().broadcast(
                         net.minecraft.text.Text.literal("§6🏆 [MILESTONE] §f" + player.getName().getString()
-                                + " §ereached §b" + String.format("%,d", m) + " §eblocks mined in Luna Refuge!"),
+                                + " §ereached §b" + String.format("%,d", m) + " §eblocks mined!"),
                         false
                 );
                 world.playSound(null, player.getBlockPos(),
@@ -191,7 +224,7 @@ public class RngMiningListener {
         }
     }
 
-    private static List<BlockPos> collectAoETargets(int explosionType, BlockPos center) {
+    private static List<BlockPos> collectAoETargets(int explosionType, BlockPos center, Direction facing) {
         List<BlockPos> targets = new ArrayList<>();
         switch (explosionType) {
             case 1 -> {
@@ -246,6 +279,51 @@ public class RngMiningListener {
                 }
             }
             case 7 -> addSphere(targets, center, 5);
+            case 8 -> {
+                // 3x1 Horizontal Slice (Verdant Pick)
+                Direction left = facing.rotateYCounterclockwise();
+                Direction right = facing.rotateYClockwise();
+                targets.add(center.offset(left));
+                targets.add(center.offset(right));
+                targets.add(center.offset(facing));
+                targets.add(center.offset(facing).offset(left));
+                targets.add(center.offset(facing).offset(right));
+            }
+            case 9 -> {
+                // 5-Block Forward Drill (Basalt Crusher)
+                for (int d = 1; d <= 5; d++) {
+                    BlockPos step = center.offset(facing, d);
+                    targets.add(step);
+                    targets.add(step.down());
+                }
+            }
+            case 10 -> {
+                // Diamond Burst r=3 (Jade Excavator — Manhattan distance <= 3)
+                for (int x = -3; x <= 3; x++) {
+                    for (int y = -3; y <= 3; y++) {
+                        for (int z = -3; z <= 3; z++) {
+                            if (x == 0 && y == 0 && z == 0) continue;
+                            if (Math.abs(x) + Math.abs(y) + Math.abs(z) <= 3) {
+                                targets.add(center.add(x, y, z));
+                            }
+                        }
+                    }
+                }
+            }
+            case 11 -> {
+                // Twin X-Cross Cleave (Obsidian Reaver — 3D diagonal arms)
+                for (int d = -3; d <= 3; d++) {
+                    if (d == 0) continue;
+                    targets.add(center.add(d, 0, d));
+                    targets.add(center.add(d, 0, -d));
+                    targets.add(center.add(d, d, 0));
+                    targets.add(center.add(d, -d, 0));
+                    targets.add(center.add(0, d, d));
+                    targets.add(center.add(0, d, -d));
+                }
+            }
+            case 12 -> addSphere(targets, center, 6); // Gaia Worldbreaker (r=6)
+            case 13 -> addSphere(targets, center, 7); // Zenith Annihilator (r=7)
             default -> {
             }
         }

@@ -28,6 +28,7 @@ public class ModItems {
     }
 
     public static final Item TEXT_ITEM = new Item(new Item.Settings());
+    public static final Item GUIDEBOOK = new ItemGuidebook(new Item.Settings().maxCount(1));
     public static final Item REX_PORTAL = new ItemTeleport(new Item.Settings().maxCount(1));
     public static final Item SURFACE_RECALL = new ItemSurfaceRecall(new Item.Settings().maxCount(16));
     public static final Item DEPTH_WARP = new ItemDepthWarp(new Item.Settings().maxCount(16));
@@ -37,17 +38,22 @@ public class ModItems {
     public static final Item LUCK_ELIXIR = new ItemLuckElixir(new Item.Settings().maxCount(16));
     public static final Item EVENT_CATALYST = new ItemEventCatalyst(new Item.Settings().maxCount(8));
     public static final Item SPEED_COIL = new ItemGear(new Item.Settings().maxCount(1),
-            "§ePassive: §fGrants §bSpeed II §f& §eHaste I", "§fwhile mining inside Luna Refuge.");
+            "§ePassive: §fGrants §bSpeed II §f& §eHaste I", "§fwhile mining inside Natura or Luna Refuge.");
     public static final Item GRAVITY_COIL = new ItemGear(new Item.Settings().maxCount(1),
             "§bPassive: §fGrants §aJump Boost III", "§ffor effortless vertical cavern exploration.");
     public static final Item ORE_RADAR = new ItemOreRadar(new Item.Settings().maxCount(1));
     public static final Item MAGNET_CORE = new ItemGear(new Item.Settings().maxCount(1),
             "§dPassive: §fGrants §e+25% Layer Luck §f&", "§b+25% Ionized/Spectral Variant Luck§f!");
+    public static final Item VARIANT_CHARM = new ItemGear(new Item.Settings().maxCount(1),
+            "§bPassive: §fGrants §d+50% Ionized & Spectral", "§fVariant Luck while carried in hotbar/offhand!");
+    public static final Item CAVE_COIL = new ItemGear(new Item.Settings().maxCount(1),
+            "§6Passive: §fGrants §e+40% Cave Spawn Rate §f&", "§d+35% Cave Ore Luck §fin mining worlds!");
 
     private static final Map<String, CraftableItemRecipe> ITEM_RECIPES = new LinkedHashMap<>();
 
     public static void registerItems() {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "text_item"), TEXT_ITEM);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "guidebook"), GUIDEBOOK);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "rex_portal"), REX_PORTAL);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "surface_recall"), SURFACE_RECALL);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "layer_warp_beacon"), DEPTH_WARP);
@@ -60,6 +66,8 @@ public class ModItems {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "gravity_coil"), GRAVITY_COIL);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "ore_radar"), ORE_RADAR);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "magnet_core"), MAGNET_CORE);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "variant_charm"), VARIANT_CHARM);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cave_coil"), CAVE_COIL);
 
         registerCraftableRecipes();
     }
@@ -234,6 +242,48 @@ public class ModItems {
                         new ModPickaxes.RecipeIngredient("amethyst_core", OreVariant.NORMAL, 3)
                 )
         ));
+
+        // 12. Passive Gear: Astral Variant Charm
+        addRecipe(new CraftableItemRecipe(
+                "variant_charm",
+                "Astral Variant Charm",
+                "[Gear] Keep in hotbar/offhand for passive +50% Ionized & Spectral Variant Luck!",
+                VARIANT_CHARM,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("jade_lotus", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("obsidian_heart", OreVariant.NORMAL, 4),
+                        new ModPickaxes.RecipeIngredient("marble_seraph", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("garnet", OreVariant.IONIZED, 2)
+                )
+        ));
+
+        // 13. Passive Gear: Cave Resonator Coil
+        addRecipe(new CraftableItemRecipe(
+                "cave_coil",
+                "Cave Resonator Coil",
+                "[Gear] Keep in hotbar/offhand for +40% Cave Spawn Rate & +35% Cave Ore Luck!",
+                CAVE_COIL,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("basalt_ruby", OreVariant.NORMAL, 25),
+                        new ModPickaxes.RecipeIngredient("cinder_topaz", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("geode_crystal", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("chroma_shard", OreVariant.NORMAL, 4)
+                )
+        ));
+
+        // 14. Utility: REx Ponder Guidebook
+        addRecipe(new CraftableItemRecipe(
+                "guidebook",
+                "REx Ponder Guidebook",
+                "Create-style interactive guidebook! (You can also press [K] anytime.)",
+                GUIDEBOOK,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("moon_stone", OreVariant.NORMAL, 5)
+                )
+        ));
     }
 
     private static void addRecipe(CraftableItemRecipe recipe) {
@@ -253,6 +303,7 @@ public class ModItems {
                 .icon(() -> new ItemStack(ModPickaxes.ZENITH_ANNIHILATOR))
                 .displayName(Text.translatable("itemGroup.gregvregs_rng.main"))
                 .entries((displayContext, entries) -> {
+                    entries.add(GUIDEBOOK);
                     entries.add(REX_PORTAL);
                     entries.add(SURFACE_RECALL);
                     entries.add(DEPTH_WARP);
@@ -265,13 +316,21 @@ public class ModItems {
                     entries.add(GRAVITY_COIL);
                     entries.add(ORE_RADAR);
                     entries.add(MAGNET_CORE);
+                    entries.add(VARIANT_CHARM);
+                    entries.add(CAVE_COIL);
                     entries.add(ModPickaxes.DEFAULT_PICKAXE);
+                    entries.add(ModPickaxes.VERDANT_PICK);
                     entries.add(ModPickaxes.LUNAR_CARVER);
+                    entries.add(ModPickaxes.BASALT_CRUSHER);
                     entries.add(ModPickaxes.NOSTALGIC_AXE);
+                    entries.add(ModPickaxes.JADE_EXCAVATOR);
                     entries.add(ModPickaxes.NILAXE);
+                    entries.add(ModPickaxes.OBSIDIAN_REAVER);
                     entries.add(ModPickaxes.FROSTBITE_MAUL);
+                    entries.add(ModPickaxes.MARBLE_SOVEREIGN);
                     entries.add(ModPickaxes.CELESTIAL_STRIKER);
                     entries.add(ModPickaxes.SINGULARITY_BREAKER);
+                    entries.add(ModPickaxes.GAIA_WORLDBREAKER);
                     entries.add(ModPickaxes.ZENITH_ANNIHILATOR);
                     entries.add(ModPickaxes.CREATIVE_PICKAXE);
                     for (OreRegistry.OreDefinition ore : OreRegistry.getAll()) {
