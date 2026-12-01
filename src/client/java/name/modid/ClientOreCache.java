@@ -121,6 +121,12 @@ public class ClientOreCache {
         ClientPlayNetworking.send(ModNetworking.CRAFT_ITEM_PACKET, buf);
     }
 
+    public static void sendWithdrawOreRequest(String oreId) {
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeString(oreId);
+        ClientPlayNetworking.send(ModNetworking.WITHDRAW_ORE_PACKET, buf);
+    }
+
     public static long getCount(String oreId, OreVariant variant) {
         return ores.getOrDefault(variant.storageKey(oreId), 0L);
     }

@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 
@@ -73,10 +75,41 @@ public class LunaPlayerQoL {
                         ));
                         player.getHungerManager().setFoodLevel(20);
                         player.getHungerManager().setSaturationLevel(5.0f);
+
+                        // Passive Gears (active when carried in hotbar or offhand)
+                        if (hasGear(player, ModItems.SPEED_COIL)) {
+                            player.addStatusEffect(new StatusEffectInstance(
+                                    StatusEffects.SPEED, 100, 1, true, false, false
+                            ));
+                            player.addStatusEffect(new StatusEffectInstance(
+                                    StatusEffects.HASTE, 100, 0, true, false, false
+                            ));
+                        }
+                        if (hasGear(player, ModItems.GRAVITY_COIL)) {
+                            player.addStatusEffect(new StatusEffectInstance(
+                                    StatusEffects.JUMP_BOOST, 100, 2, true, false, false
+                            ));
+                        }
                     }
                 }
             }
         });
+    }
+
+    public static boolean hasGear(PlayerEntity player, Item gear) {
+        if (player.getOffHandStack().isOf(gear)) return true;
+        for (int i = 0; i < 9; i++) {
+            if (player.getInventory().getStack(i).isOf(gear)) return true;
+        }
+        return false;
+    }
+
+    public static float getGearLayerLuckBonus(PlayerEntity player) {
+        return hasGear(player, ModItems.MAGNET_CORE) ? 1.25f : 1.0f;
+    }
+
+    public static float getGearVariantLuckBonus(PlayerEntity player) {
+        return hasGear(player, ModItems.MAGNET_CORE) ? 1.25f : 1.0f;
     }
 
     public static void activateLuckBoost(ServerPlayerEntity player, int durationTicks) {

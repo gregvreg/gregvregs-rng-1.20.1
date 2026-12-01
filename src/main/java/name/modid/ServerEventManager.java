@@ -16,7 +16,9 @@ public class ServerEventManager {
         NONE("none", "None", "", 0xFFFFFFFF, 1.0f, 1.0f, 1.0f, 1.0f),
         METEOR_SHOWER("meteor_shower", "Meteor Shower", "x2.0 Layer Luck", 0xFFFFAA33, 2.0f, 1.0f, 1.0f, 1.0f),
         ION_STORM("ion_storm", "Ion Storm", "x3.0 Ionized & Spectral Chance", 0xFF55FFFF, 1.0f, 3.0f, 1.0f, 1.0f),
-        CAVE_SURGE("cave_surge", "Cave Surge", "x2.5 Cave Spawn & Cave Type Luck", 0xFFDD77FF, 1.0f, 1.0f, 2.5f, 2.5f);
+        CAVE_SURGE("cave_surge", "Cave Surge", "x2.5 Cave Spawn & Cave Type Luck", 0xFFDD77FF, 1.0f, 1.0f, 2.5f, 2.5f),
+        COSMIC_ECLIPSE("cosmic_eclipse", "Cosmic Eclipse", "x3.0 Layer Luck & x2.0 Cave Luck", 0xFFFF55AA, 3.0f, 1.25f, 1.5f, 2.0f),
+        PRISMATIC_BLOOM("prismatic_bloom", "Prismatic Bloom", "x4.0 Variant Chance & x1.5 Layer Luck", 0xFF55FFAA, 1.5f, 4.0f, 1.25f, 1.25f);
 
         private final String id;
         private final String displayName;
@@ -97,13 +99,7 @@ public class ServerEventManager {
                     }
                 }
                 if (anyInLuna && server.getOverworld().getRandom().nextInt(EVENT_CHANCE_PER_SECOND) == 0) {
-                    ServerEventType[] pool = {
-                            ServerEventType.METEOR_SHOWER,
-                            ServerEventType.ION_STORM,
-                            ServerEventType.CAVE_SURGE
-                    };
-                    ServerEventType chosen = pool[server.getOverworld().getRandom().nextInt(pool.length)];
-                    startEvent(server, chosen, DEFAULT_DURATION_TICKS);
+                    triggerRandomEvent(server);
                 }
             }
         });
@@ -116,7 +112,9 @@ public class ServerEventManager {
         ServerEventType[] pool = {
                 ServerEventType.METEOR_SHOWER,
                 ServerEventType.ION_STORM,
-                ServerEventType.CAVE_SURGE
+                ServerEventType.CAVE_SURGE,
+                ServerEventType.COSMIC_ECLIPSE,
+                ServerEventType.PRISMATIC_BLOOM
         };
         ServerEventType chosen = pool[server.getOverworld().getRandom().nextInt(pool.length)];
         startEvent(server, chosen, DEFAULT_DURATION_TICKS);

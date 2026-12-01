@@ -30,10 +30,19 @@ public class ModItems {
     public static final Item TEXT_ITEM = new Item(new Item.Settings());
     public static final Item TELEPORT_ITEM = new ItemTeleport(new Item.Settings().maxCount(1));
     public static final Item SURFACE_RECALL = new ItemSurfaceRecall(new Item.Settings().maxCount(16));
+    public static final Item DEPTH_WARP = new ItemDepthWarp(new Item.Settings().maxCount(16));
     public static final Item CLUSTER_BOMB = new ItemClusterBomb(new Item.Settings().maxCount(16));
+    public static final Item HYPERNOVA_BOMB = new ItemHypernovaBomb(new Item.Settings().maxCount(8));
     public static final Item CAVE_LOCATOR = new ItemCaveLocator(new Item.Settings().maxCount(16));
     public static final Item LUCK_ELIXIR = new ItemLuckElixir(new Item.Settings().maxCount(16));
     public static final Item EVENT_CATALYST = new ItemEventCatalyst(new Item.Settings().maxCount(8));
+    public static final Item SPEED_COIL = new ItemGear(new Item.Settings().maxCount(1),
+            "§ePassive: §fGrants §bSpeed II §f& §eHaste I", "§fwhile mining inside Luna Refuge.");
+    public static final Item GRAVITY_COIL = new ItemGear(new Item.Settings().maxCount(1),
+            "§bPassive: §fGrants §aJump Boost III", "§ffor effortless vertical cavern exploration.");
+    public static final Item ORE_RADAR = new ItemOreRadar(new Item.Settings().maxCount(1));
+    public static final Item MAGNET_CORE = new ItemGear(new Item.Settings().maxCount(1),
+            "§dPassive: §fGrants §e+25% Layer Luck §f&", "§b+25% Ionized/Spectral Variant Luck§f!");
 
     private static final Map<String, CraftableItemRecipe> ITEM_RECIPES = new LinkedHashMap<>();
 
@@ -41,10 +50,16 @@ public class ModItems {
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "text_item"), TEXT_ITEM);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "teleport_item"), TELEPORT_ITEM);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "surface_recall"), SURFACE_RECALL);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "layer_warp_beacon"), DEPTH_WARP);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cluster_bomb"), CLUSTER_BOMB);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "mega_cluster_bomb"), HYPERNOVA_BOMB);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "cave_locator"), CAVE_LOCATOR);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "luck_elixir"), LUCK_ELIXIR);
         Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "event_catalyst"), EVENT_CATALYST);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "speed_coil"), SPEED_COIL);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "gravity_coil"), GRAVITY_COIL);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "ore_radar"), ORE_RADAR);
+        Registry.register(Registries.ITEM, new Identifier(GregvregsRng.MOD_ID, "magnet_core"), MAGNET_CORE);
 
         registerCraftableRecipes();
     }
@@ -128,6 +143,97 @@ public class ModItems {
                         new ModPickaxes.RecipeIngredient("abyssal_shard", OreVariant.NORMAL, 12)
                 )
         ));
+
+        // 6. Depth Warp Core: jump straight down to the next layer
+        addRecipe(new CraftableItemRecipe(
+                "layer_warp_beacon",
+                "Depth Warp Core",
+                "Warps you directly down to the next deeper layer (carves safe chamber).",
+                DEPTH_WARP,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("moon_mantle", OreVariant.NORMAL, 20),
+                        new ModPickaxes.RecipeIngredient("moon_quartz", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("cobalt_dust", OreVariant.NORMAL, 6),
+                        new ModPickaxes.RecipeIngredient("selenite", OreVariant.NORMAL, 4)
+                )
+        ));
+
+        // 7. Hypernova Bomb: massive r=7 mining blast
+        addRecipe(new CraftableItemRecipe(
+                "mega_cluster_bomb",
+                "Hypernova Bomb",
+                "Blasts a massive r=7 sphere ahead while keeping Exotic+ ores 100% protected!",
+                HYPERNOVA_BOMB,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("pyroclast", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("crimson_quartz", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("dark_rocc_gem", OreVariant.NORMAL, 10),
+                        new ModPickaxes.RecipeIngredient("solaris", OreVariant.NORMAL, 1),
+                        new ModPickaxes.RecipeIngredient("void_crystal", OreVariant.NORMAL, 1)
+                )
+        ));
+
+        // 8. Passive Gear: Hyper Speed Coil
+        addRecipe(new CraftableItemRecipe(
+                "speed_coil",
+                "Hyper Speed Coil",
+                "[Gear] Keep in hotbar/offhand for passive Speed II & Haste I in Luna Refuge.",
+                SPEED_COIL,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("garnet", OreVariant.NORMAL, 40),
+                        new ModPickaxes.RecipeIngredient("moon_iron", OreVariant.NORMAL, 25),
+                        new ModPickaxes.RecipeIngredient("crater_opal", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("starlight_quartz", OreVariant.NORMAL, 4)
+                )
+        ));
+
+        // 9. Passive Gear: Lunar Gravity Coil
+        addRecipe(new CraftableItemRecipe(
+                "gravity_coil",
+                "Lunar Gravity Coil",
+                "[Gear] Keep in hotbar/offhand for passive Jump Boost III in Luna Refuge.",
+                GRAVITY_COIL,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("lunarite", OreVariant.NORMAL, 35),
+                        new ModPickaxes.RecipeIngredient("celestium", OreVariant.NORMAL, 12),
+                        new ModPickaxes.RecipeIngredient("frostbite", OreVariant.NORMAL, 8),
+                        new ModPickaxes.RecipeIngredient("geode_crystal", OreVariant.NORMAL, 6)
+                )
+        ));
+
+        // 10. Active Reusable Gear: Exotic+ Ore Radar
+        addRecipe(new CraftableItemRecipe(
+                "ore_radar",
+                "Exotic+ Ore Radar",
+                "[Gear] Right-click to scan 24m for exposed Exotic+ ores with a guide trail.",
+                ORE_RADAR,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("moonbeam_crystal", OreVariant.NORMAL, 3),
+                        new ModPickaxes.RecipeIngredient("silver_eclipse", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("lunar_amethyst", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("chroma_shard", OreVariant.NORMAL, 6)
+                )
+        ));
+
+        // 11. Passive Gear: Singularity Magnet
+        addRecipe(new CraftableItemRecipe(
+                "magnet_core",
+                "Singularity Magnet",
+                "[Gear] Keep in hotbar/offhand for passive +25% Layer & Variant Luck!",
+                MAGNET_CORE,
+                1,
+                List.of(
+                        new ModPickaxes.RecipeIngredient("twilight_opal", OreVariant.NORMAL, 1),
+                        new ModPickaxes.RecipeIngredient("nebulite", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("void_opal", OreVariant.NORMAL, 2),
+                        new ModPickaxes.RecipeIngredient("amethyst_core", OreVariant.NORMAL, 3)
+                )
+        ));
     }
 
     private static void addRecipe(CraftableItemRecipe recipe) {
@@ -149,10 +255,16 @@ public class ModItems {
                 .entries((displayContext, entries) -> {
                     entries.add(TELEPORT_ITEM);
                     entries.add(SURFACE_RECALL);
+                    entries.add(DEPTH_WARP);
                     entries.add(CLUSTER_BOMB);
+                    entries.add(HYPERNOVA_BOMB);
                     entries.add(CAVE_LOCATOR);
                     entries.add(LUCK_ELIXIR);
                     entries.add(EVENT_CATALYST);
+                    entries.add(SPEED_COIL);
+                    entries.add(GRAVITY_COIL);
+                    entries.add(ORE_RADAR);
+                    entries.add(MAGNET_CORE);
                     entries.add(ModPickaxes.DEFAULT_PICKAXE);
                     entries.add(ModPickaxes.LUNAR_CARVER);
                     entries.add(ModPickaxes.NOSTALGIC_AXE);

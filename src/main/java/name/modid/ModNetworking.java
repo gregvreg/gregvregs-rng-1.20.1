@@ -26,6 +26,7 @@ public class ModNetworking {
     public static final Identifier SPAWN_BANNER_PACKET = new Identifier(GregvregsRng.MOD_ID, "spawn_banner");
     public static final Identifier CRAFT_PICKAXE_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_pickaxe");
     public static final Identifier CRAFT_ITEM_PACKET = new Identifier(GregvregsRng.MOD_ID, "craft_item");
+    public static final Identifier WITHDRAW_ORE_PACKET = new Identifier(GregvregsRng.MOD_ID, "withdraw_ore");
 
     public static void registerServerEvents() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -43,6 +44,35 @@ public class ModNetworking {
             int times = Math.max(1, Math.min(16, buf.readVarInt()));
             server.execute(() -> handleCraftItem(server, player, itemId, times));
         });
+
+        ServerPlayNetworking.registerGlobalReceiver(WITHDRAW_ORE_PACKET, (server, player, handler, buf, responseSender) -> {
+            String oreId = buf.readString(64);
+            server.execute(() -> handleWithdrawOre(server, player, oreId));
+        });
+    }
+
+    private static void handleWithdrawOre(MinecraftServer server, ServerPlayerEntity player, String oreId) {
+        OreRegistry.OreDefinition def = OreRegistry.getById(oreId);
+        if (def == null) return;
+
+        OreInventoryState state = OreInventoryState.get(server);
+        java.util.List<ModPickaxes.RecipeIngredient> cost = java.util.List.of(
+                new ModPickaxes.RecipeIngredient(oreId, OreVariant.NORMAL, 1)
+        );
+        if (!state.consumeIngredients(player.getUuid(), cost)) {
+            player.sendMessage(Text.literal("§cYou need at least 1 Normal " + def.displayName() + " to withdraw a display block!"), true);
+            return;
+        }
+
+        ItemStack blockStack = new ItemStack(def.block(), 1);
+        if (!player.getInventory().insertStack(blockStack)) {
+            player.dropItem(blockStack, false);
+        }
+
+        player.sendMessage(Text.literal("§a✦ Withdrew 1x §e" + def.displayName() + " §a(Placeable Trophy Block)!"), true);
+        player.getWorld().playSound(null, player.getBlockPos(),
+                SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.8f, 1.2f);
+        syncPlayerOres(player);
     }
 
     private static void handleCraftItem(MinecraftServer server, ServerPlayerEntity player, String itemId, int times) {

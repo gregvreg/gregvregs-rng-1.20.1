@@ -148,8 +148,13 @@ public class HudOverlay {
         int pad = 5;
         int panelW = 172;
 
+        boolean hasSpeed = LunaPlayerQoL.hasGear(client.player, ModItems.SPEED_COIL);
+        boolean hasJump = LunaPlayerQoL.hasGear(client.player, ModItems.GRAVITY_COIL);
+        boolean hasMagnet = LunaPlayerQoL.hasGear(client.player, ModItems.MAGNET_CORE);
+        boolean anyGear = hasSpeed || hasJump || hasMagnet;
+
         int luckSecs = ClientOreCache.getLuckBoostSeconds();
-        int extraLuckH = luckSecs > 0 ? lineH : 0;
+        int extraLuckH = (luckSecs > 0 ? lineH : 0) + (anyGear ? lineH : 0);
         int contentH = lineH * 3 + 12 + extraLuckH + (visibleOres.size() * lineH) + 12;
         int panelH = pad + contentH + pad;
 
@@ -189,6 +194,16 @@ public class HudOverlay {
             drawContext.drawTextWithShadow(client.textRenderer, "§d✦ Luck x2.0", x + 2, y, 0xFFFF66FF);
             drawContext.drawTextWithShadow(client.textRenderer, "§e" + boostTimer,
                     x + panelW - client.textRenderer.getWidth(boostTimer), y, 0xFFFFEE55);
+            y += lineH;
+        }
+
+        // Active Passive Gears row
+        if (anyGear) {
+            StringBuilder gears = new StringBuilder("§7Gears:");
+            if (hasSpeed) gears.append(" §e⚡Spd");
+            if (hasJump) gears.append(" §b🪽Jmp");
+            if (hasMagnet) gears.append(" §d🧲+25%");
+            drawContext.drawTextWithShadow(client.textRenderer, gears.toString(), x + 2, y, 0xFFFFFFFF);
             y += lineH;
         }
 

@@ -59,11 +59,14 @@ public class RngMiningListener {
             Random random = serverWorld.getRandom();
             ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
             float personalLuck = LunaPlayerQoL.getLuckMultiplier(serverPlayer.getUuid());
-            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult() * personalLuck;
-            float effectiveVariantLuck = activeEvent.getVariantLuckMult();
+            float effectiveLayerLuck = pickaxe.layerLuck * activeEvent.getLayerLuckMult()
+                    * personalLuck * LunaPlayerQoL.getGearLayerLuckBonus(serverPlayer);
+            float effectiveVariantLuck = activeEvent.getVariantLuckMult()
+                    * LunaPlayerQoL.getGearVariantLuckBonus(serverPlayer);
 
             OreInventoryState inventory = OreInventoryState.get(serverWorld.getServer());
             UUID playerId = serverPlayer.getUuid();
+            long minedBefore = inventory.getBlocksMined(playerId);
 
             OreVariant brokenVariant;
             if (wasUnrevealed) {
@@ -139,8 +142,26 @@ public class RngMiningListener {
                 LunaSpawnGenerator.resetMine(serverWorld);
             }
 
+            checkMiningMilestones(serverWorld, serverPlayer, minedBefore, inventory.getBlocksMined(playerId));
             ModNetworking.syncPlayerOres(serverPlayer);
         });
+    }
+
+    private static final long[] MILESTONES = {100L, 500L, 1_000L, 5_000L, 10_000L, 25_000L, 50_000L, 100_000L};
+
+    private static void checkMiningMilestones(ServerWorld world, ServerPlayerEntity player, long before, long after) {
+        if (after <= before) return;
+        for (long m : MILESTONES) {
+            if (before < m && after >= m) {
+                world.getServer().getPlayerManager().broadcast(
+                        net.minecraft.text.Text.literal("§6🏆 [MILESTONE] §f" + player.getName().getString()
+                                + " §ereached §b" + String.format("%,d", m) + " §eblocks mined in Luna Refuge!"),
+                        false
+                );
+                world.playSound(null, player.getBlockPos(),
+                        SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 0.9f, 1.2f);
+            }
+        }
     }
 
     private static List<BlockPos> collectAoETargets(int explosionType, BlockPos center) {
@@ -288,10 +309,14 @@ public class RngMiningListener {
             }
         }
         ServerEventManager.ServerEventType activeEvent = ServerEventManager.getActiveEvent();
-        float effectiveLayerLuck = bestLayerLuck * activeEvent.getLayerLuckMult() * LunaPlayerQoL.getLuckMultiplier(player.getUuid());
-        float effectiveVariantLuck = activeEvent.getVariantLuckMult();
+        float effectiveLayerLuck = bestLayerLuck * activeEvent.getLayerLuckMult()
+                * LunaPlayerQoL.getLuckMultiplier(player.getUuid())
+                * LunaPlayerQoL.getGearLayerLuckBonus(player);
+        float effectiveVariantLuck = activeEvent.getVariantLuckMult()
+                * LunaPlayerQoL.getGearVariantLuckBonus(player);
 
         OreInventoryState inventory = OreInventoryState.get(world.getServer());
+        long minedBefore = inventory.getBlocksMined(player.getUuid());
         List<BlockPos> targets = new ArrayList<>();
         targets.add(center);
         addSphere(targets, center, radius);
@@ -326,6 +351,7 @@ public class RngMiningListener {
         if (lunaState.mineExcavated >= LunaSpawnGenerator.DEFAULT_MINE_CAPACITY) {
             LunaSpawnGenerator.resetMine(world);
         }
+        checkMiningMilestones(world, player, minedBefore, inventory.getBlocksMined(player.getUuid()));
         ModNetworking.syncPlayerOres(player);
         return minedPositions.size();
     }

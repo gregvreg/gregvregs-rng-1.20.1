@@ -20,19 +20,23 @@ public class RngMenuScreen extends Screen {
 
     private static final int PANEL_W = 392;
     private static final int PANEL_H = 240;
-    private static final int VISIBLE_ORE_ROWS = 9;
+    private static final int VISIBLE_ORE_ROWS = 7;
+    private static final int VISIBLE_ITEM_ROWS = 7;
     private static final NumberFormat NUM_FMT = NumberFormat.getIntegerInstance(Locale.US);
 
-    private int activeTab = 0; // 0 = Ores, 1 = Pickaxes, 2 = Items
+    private int activeTab = 0; // 0 = Ores, 1 = Pickaxes, 2 = Items & Gears
     private int variantFilter = 0; // 0 = All, 1 = Normal, 2 = Ionized, 3 = Spectral
     private int oreScroll = 0;
+    private int itemScroll = 0;
     private int selectedRecipeIdx = 1;
     private int selectedItemIdx = 0;
+    private String selectedOreId = null;
 
     private final List<ModPickaxes.PickaxeRecipe> recipes = new ArrayList<>();
     private final List<ModItems.CraftableItemRecipe> itemRecipes = new ArrayList<>();
     private ButtonWidget craftButton;
     private ButtonWidget craftFiveButton;
+    private ButtonWidget withdrawButton;
 
     public RngMenuScreen() {
         super(Text.literal("Gregvregs RNG"));
@@ -57,6 +61,7 @@ public class RngMenuScreen extends Screen {
         clearChildren();
         craftButton = null;
         craftFiveButton = null;
+        withdrawButton = null;
         int left = (width - PANEL_W) / 2;
         int top = (height - PANEL_H) / 2;
 
@@ -75,7 +80,7 @@ public class RngMenuScreen extends Screen {
                 }).dimensions(left + 122, top + 26, 100, 18).build());
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal(activeTab == 2 ? "§e▶ Items" : "Items"), btn -> {
+                Text.literal(activeTab == 2 ? "§e▶ Items & Gears" : "Items & Gears"), btn -> {
                     activeTab = 2;
                     rebuildWidgets();
                 }).dimensions(left + 226, top + 26, 96, 18).build());
@@ -94,6 +99,15 @@ public class RngMenuScreen extends Screen {
                     rebuildWidgets();
                 }).dimensions(left + 10 + i * 94, top + 49, 90, 16).build());
             }
+
+            // Ore Placer: Withdraw 1 placeable display block of the selected discovered ore
+            withdrawButton = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(getWithdrawButtonLabel()), btn -> {
+                        if (selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0) {
+                            ClientOreCache.sendWithdrawOreRequest(selectedOreId);
+                        }
+                    }).dimensions(left + 10, top + PANEL_H - 24, PANEL_W - 20, 18).build());
+            withdrawButton.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
         } else if (activeTab == 1) {
             // Left column: 8 progression pickaxes (leave 20px on left of each button for its 3D icon)
             for (int i = 0; i < recipes.size(); i++) {
@@ -127,15 +141,17 @@ public class RngMenuScreen extends Screen {
                         rebuildWidgets();
                     }).dimensions(left + 286, top + PANEL_H - 28, 96, 20).build());
         } else if (activeTab == 2 && !itemRecipes.isEmpty()) {
-            // Left column: craftable utility items
-            for (int i = 0; i < itemRecipes.size(); i++) {
+            // Left column: scrollable craftable items & gears (7 visible rows)
+            int endItem = Math.min(itemRecipes.size(), itemScroll + VISIBLE_ITEM_ROWS);
+            for (int i = itemScroll; i < endItem; i++) {
                 final int idx = i;
+                int row = i - itemScroll;
                 ModItems.CraftableItemRecipe recipe = itemRecipes.get(i);
                 String prefix = (idx == selectedItemIdx) ? "§e▶ " : "";
                 addDrawableChild(ButtonWidget.builder(Text.literal(prefix + recipe.displayName()), btn -> {
                     selectedItemIdx = idx;
                     rebuildWidgets();
-                }).dimensions(left + 30, top + 50 + i * 24, 124, 20).build());
+                }).dimensions(left + 30, top + 50 + row * 24, 124, 20).build());
             }
 
             ModItems.CraftableItemRecipe selected = itemRecipes.get(selectedItemIdx);
@@ -159,10 +175,27 @@ public class RngMenuScreen extends Screen {
         }
     }
 
+    private String getWithdrawButtonLabel() {
+        if (selectedOreId == null) {
+            return "§7Click any discovered ore row above to withdraw a placeable Trophy Block";
+        }
+        OreRegistry.OreDefinition def = OreRegistry.getById(selectedOreId);
+        String name = def != null ? def.displayName() : selectedOreId;
+        long norm = ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL);
+        if (norm > 0) {
+            return "§a✦ Withdraw 1x §e" + name + " §a(Placeable Trophy Block)";
+        }
+        return "§7Need 1 Normal " + name + " to withdraw Trophy Block";
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (activeTab == 1 && craftButton != null && !recipes.isEmpty()) {
+        if (activeTab == 0 && withdrawButton != null) {
+            boolean canWithdraw = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
+            withdrawButton.active = canWithdraw;
+            withdrawButton.setMessage(Text.literal(getWithdrawButtonLabel()));
+        } else if (activeTab == 1 && craftButton != null && !recipes.isEmpty()) {
             ModPickaxes.PickaxeRecipe selected = recipes.get(selectedRecipeIdx);
             boolean canCraft = ClientOreCache.canCraft(selected);
             craftButton.active = canCraft;
@@ -186,8 +219,42 @@ public class RngMenuScreen extends Screen {
             int maxScroll = Math.max(0, getFilteredOres().size() - VISIBLE_ORE_ROWS);
             oreScroll = Math.max(0, Math.min(maxScroll, oreScroll - (int) Math.signum(amount)));
             return true;
+        } else if (activeTab == 2) {
+            int maxScroll = Math.max(0, itemRecipes.size() - VISIBLE_ITEM_ROWS);
+            int next = Math.max(0, Math.min(maxScroll, itemScroll - (int) Math.signum(amount)));
+            if (next != itemScroll) {
+                itemScroll = next;
+                rebuildWidgets();
+            }
+            return true;
         }
         return super.mouseScrolled(mouseX, mouseY, amount);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (activeTab == 0 && button == 0) {
+            int left = (width - PANEL_W) / 2;
+            int top = (height - PANEL_H) / 2;
+            int listLeft = left + 10;
+            int listTop = top + 70;
+            int listRight = left + PANEL_W - 10;
+            int rowStart = listTop + 18;
+            int rowH = 16;
+            if (mouseX >= listLeft + 2 && mouseX <= listRight - 8 && mouseY >= rowStart && mouseY < rowStart + VISIBLE_ORE_ROWS * rowH) {
+                int clickedRow = (int) ((mouseY - rowStart) / rowH);
+                List<OreRegistry.OreDefinition> ores = getFilteredOres();
+                int idx = oreScroll + clickedRow;
+                if (idx >= 0 && idx < ores.size()) {
+                    OreRegistry.OreDefinition ore = ores.get(idx);
+                    if (ClientOreCache.getTotalCount(ore.id()) > 0) {
+                        selectedOreId = ore.id();
+                        return true;
+                    }
+                }
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     private List<OreRegistry.OreDefinition> getFilteredOres() {
@@ -239,7 +306,7 @@ public class RngMenuScreen extends Screen {
         int listLeft = left + 10;
         int listTop = top + 70;
         int listRight = left + PANEL_W - 10;
-        int listBottom = top + PANEL_H - 10;
+        int listBottom = top + PANEL_H - 28;
 
         context.fill(listLeft, listTop, listRight, listBottom, 0xAA07060F);
         context.drawBorder(listLeft, listTop, listRight - listLeft, listBottom - listTop, 0x664A3D70);
@@ -269,8 +336,11 @@ public class RngMenuScreen extends Screen {
             long spc = ClientOreCache.getCount(ore.id(), OreVariant.SPECTRAL);
             boolean discovered = (norm + ion + spc) > 0;
 
+            boolean isSelected = ore.id().equals(selectedOreId);
             boolean hovered = mouseX >= listLeft + 2 && mouseX <= listRight - 8 && mouseY >= y && mouseY < y + rowH;
-            if (hovered) {
+            if (isSelected) {
+                context.fill(listLeft + 2, y, listRight - 8, y + rowH, 0x5555DDFF);
+            } else if (hovered) {
                 context.fill(listLeft + 2, y, listRight - 8, y + rowH, 0x336B58A8);
             } else if ((i & 1) == 0) {
                 context.fill(listLeft + 2, y, listRight - 8, y + rowH, 0x22FFFFFF);
@@ -376,13 +446,19 @@ public class RngMenuScreen extends Screen {
     private void renderItemForge(DrawContext context, int left, int top) {
         if (itemRecipes.isEmpty()) return;
 
-        for (int i = 0; i < itemRecipes.size(); i++) {
+        int endItem = Math.min(itemRecipes.size(), itemScroll + VISIBLE_ITEM_ROWS);
+        for (int i = itemScroll; i < endItem; i++) {
             ModItems.CraftableItemRecipe r = itemRecipes.get(i);
-            int iconY = top + 52 + i * 24;
+            int row = i - itemScroll;
+            int iconY = top + 52 + row * 24;
             if (i == selectedItemIdx) {
                 context.fill(left + 9, iconY - 1, left + 27, iconY + 17, 0x5555DDFF);
             }
             context.drawItem(new ItemStack(r.item()), left + 10, iconY);
+        }
+        if (itemRecipes.size() > VISIBLE_ITEM_ROWS) {
+            context.drawTextWithShadow(textRenderer, "§8Scroll ↕ (" + (itemScroll + 1) + "-" + endItem + "/" + itemRecipes.size() + ")",
+                    left + 14, top + PANEL_H - 18, 0xFF888888);
         }
 
         ModItems.CraftableItemRecipe recipe = itemRecipes.get(selectedItemIdx);
