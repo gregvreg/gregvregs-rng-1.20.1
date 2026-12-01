@@ -161,6 +161,7 @@ public class ModItems {
                     entries.add(ModPickaxes.CELESTIAL_STRIKER);
                     entries.add(ModPickaxes.SINGULARITY_BREAKER);
                     entries.add(ModPickaxes.ZENITH_ANNIHILATOR);
+                    entries.add(ModPickaxes.CREATIVE_PICKAXE);
                     for (OreRegistry.OreDefinition ore : OreRegistry.getAll()) {
                         entries.add(ore.block());
                     }

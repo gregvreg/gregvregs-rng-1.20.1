@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/unstable_megacore"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/unstable_megacore"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/unstable_megacore"
+                                          }
+                 }
+}

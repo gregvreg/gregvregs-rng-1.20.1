@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/exdeus"
+                                        },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/exdeus"
+                                         },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/exdeus"
+                                          }
+                 }
+}

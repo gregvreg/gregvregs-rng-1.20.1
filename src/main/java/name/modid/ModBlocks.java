@@ -50,7 +50,9 @@ public class ModBlocks {
     public static final RareOreBlock PALE_SOVEREIGN = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
     public static final RareOreBlock SILENT_APOGEE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
     public static final RareOreBlock MOONFALL_RELIC = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock EXDEUS = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
     public static final RareOreBlock CELESTIAL_PULSAR = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock RETINA = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
 
     // === LAYER 2: MOON MANTLE ORES ===
     public static final RngOreBlock MOON_QUARTZ = createStandard(Blocks.QUARTZ_BLOCK, 2.2f, 5.0f, 3);
@@ -66,7 +68,9 @@ public class ModBlocks {
     public static final RareOreBlock ECLIPSE_ENGINE = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
     public static final RareOreBlock INDIGO_PARADOX = createExotic3D(Blocks.AMETHYST_BLOCK, 3.7f, 12.0f, 15);
     public static final RareOreBlock TECTONIC_AEGIS = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock CHRYSALIS = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
     public static final RareOreBlock EMERALD_ARCANA = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock MACHINA = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
 
     // === LAYER 3: MOON CORE ORES ===
     public static final RngOreBlock MAGMA_CRYSTAL = createStandard(Blocks.MAGMA_BLOCK, 2.5f, 6.0f, 6);
@@ -82,6 +86,8 @@ public class ModBlocks {
     public static final RareOreBlock CRIMSON_QUASAR = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
     public static final RareOreBlock HELIOS_COLLAPSE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
     public static final RareOreBlock ASTRAL_GALAXY = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock UNSTABLE_MEGACORE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock INFINICTRITE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
 
     // === LAYER 4: ROCC ORES ===
     public static final RngOreBlock DARK_ROCC_GEM = createStandard(Blocks.OBSIDIAN, 2.8f, 7.0f, 5);
@@ -96,14 +102,16 @@ public class ModBlocks {
     public static final RareOreBlock VOID_SOVEREIGN = createExotic3D(Blocks.AMETHYST_BLOCK, 3.8f, 12.0f, 15);
     public static final RareOreBlock EVENT_HORIZON = createExotic3D(Blocks.AMETHYST_BLOCK, 4.0f, 14.0f, 15);
     public static final RareOreBlock CHAOTIC_ANOMALY = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock FICTION = createExotic3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
     public static final RareOreBlock ZENITH_CORE = createExotic3D(Blocks.AMETHYST_BLOCK, 4.2f, 16.0f, 15);
 
-    // === CAVE EXCLUSIVE ORES (11) ===
+    // === CAVE EXCLUSIVE ORES (12) ===
     public static final RngOreBlock FROSTBITE = createStandard(Blocks.BLUE_ICE, 2.0f, 5.0f, 6);
     public static final RareOreBlock GLACIER_HEART = createRare3D(Blocks.BLUE_ICE, 3.0f, 8.0f, 12);
     public static final RareOreBlock CRYO_MONARCH = createExotic3D(Blocks.BLUE_ICE, 4.0f, 14.0f, 15);
     public static final RngOreBlock GEODE_CRYSTAL = createStandard(Blocks.AMETHYST_BLOCK, 2.4f, 6.0f, 8);
     public static final RareOreBlock AMETHYST_CORE = createRare3D(Blocks.AMETHYST_BLOCK, 2.8f, 8.0f, 11);
+    public static final RareOreBlock GEODE_LEVIATHAN = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
     public static final RngOreBlock CHROMA_SHARD = createStandard(Blocks.AMETHYST_BLOCK, 2.6f, 6.0f, 9);
     public static final RareOreBlock PRISMARA = createExotic3D(Blocks.AMETHYST_BLOCK, 3.2f, 10.0f, 13);
     public static final RareOreBlock CHROMATIC_NEXUS = createExotic3D(Blocks.AMETHYST_BLOCK, 4.1f, 15.0f, 15);
@@ -183,7 +191,9 @@ public class ModBlocks {
         registerBlock("pale_sovereign", PALE_SOVEREIGN);
         registerBlock("silent_apogee", SILENT_APOGEE);
         registerBlock("moonfall_relic", MOONFALL_RELIC);
+        registerBlock("exdeus", EXDEUS);
         registerBlock("celestial_pulsar", CELESTIAL_PULSAR);
+        registerBlock("retina", RETINA);
 
         // Layer 2: Moon Mantle
         registerBlock("moon_quartz", MOON_QUARTZ);
@@ -199,7 +209,9 @@ public class ModBlocks {
         registerBlock("eclipse_engine", ECLIPSE_ENGINE);
         registerBlock("indigo_paradox", INDIGO_PARADOX);
         registerBlock("tectonic_aegis", TECTONIC_AEGIS);
+        registerBlock("chrysalis", CHRYSALIS);
         registerBlock("emerald_arcana", EMERALD_ARCANA);
+        registerBlock("machina", MACHINA);
 
         // Layer 3: Moon Core
         registerBlock("magma_crystal", MAGMA_CRYSTAL);
@@ -215,6 +227,8 @@ public class ModBlocks {
         registerBlock("crimson_quasar", CRIMSON_QUASAR);
         registerBlock("helios_collapse", HELIOS_COLLAPSE);
         registerBlock("astral_galaxy", ASTRAL_GALAXY);
+        registerBlock("unstable_megacore", UNSTABLE_MEGACORE);
+        registerBlock("infinictrite", INFINICTRITE);
 
         // Layer 4: Rocc
         registerBlock("dark_rocc_gem", DARK_ROCC_GEM);
@@ -229,6 +243,7 @@ public class ModBlocks {
         registerBlock("void_sovereign", VOID_SOVEREIGN);
         registerBlock("event_horizon", EVENT_HORIZON);
         registerBlock("chaotic_anomaly", CHAOTIC_ANOMALY);
+        registerBlock("fiction", FICTION);
         registerBlock("zenith_core", ZENITH_CORE);
 
         // Cave exclusives
@@ -237,6 +252,7 @@ public class ModBlocks {
         registerBlock("cryo_monarch", CRYO_MONARCH);
         registerBlock("geode_crystal", GEODE_CRYSTAL);
         registerBlock("amethyst_core", AMETHYST_CORE);
+        registerBlock("geode_leviathan", GEODE_LEVIATHAN);
         registerBlock("chroma_shard", CHROMA_SHARD);
         registerBlock("prismara", PRISMARA);
         registerBlock("chromatic_nexus", CHROMATIC_NEXUS);

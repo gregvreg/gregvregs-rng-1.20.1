@@ -123,8 +123,16 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             return;
         }
 
-        // === Unfathomable / Otherworldly / Zenith: UNIQUE 6x6x6 - 8x8x8 SPECTACLES! ===
+        // === Unfathomable / Otherworldly / Imaginary / Zenith: 20 UNIQUE 6x6x6 - 8x8x8 SPECTACLES! ===
         switch (def.id()) {
+            case "exdeus" -> renderExdeus(matrices, consumer, time, pulse);
+            case "retina" -> renderRetina(matrices, consumer, time, pulse);
+            case "chrysalis" -> renderChrysalis(matrices, consumer, time, pulse);
+            case "machina" -> renderMachina(matrices, consumer, time, pulse);
+            case "unstable_megacore" -> renderUnstableMegacore(matrices, consumer, time, pulse);
+            case "infinictrite" -> renderInfinictrite(matrices, consumer, time, pulse);
+            case "fiction" -> renderFiction(matrices, consumer, time, pulse);
+            case "geode_leviathan" -> renderGeodeLeviathan(matrices, consumer, time, pulse);
             case "celestial_pulsar" -> renderCelestialPulsar(matrices, consumer, time, pulse);
             case "emerald_arcana" -> renderEmeraldArcana(matrices, consumer, time, pulse);
             case "astral_galaxy" -> renderAstralGalaxy(matrices, consumer, time, pulse);
@@ -139,6 +147,373 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
             default -> renderZenithCore(matrices, consumer, time, pulse);
         }
+    }
+
+    // === NEW 1. EXDEUS (Unfathomable - 8-block Divine Golden-White Greatsword of Light) ===
+    private static void renderExdeus(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5 + 0.18 * Math.sin(t * 1.5f), 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.45f));
+
+        // Giant gleaming vertical blade (-3.6 to +1.8) + radiant aura sheath
+        drawTranslucentBox(m, vc, 0.24f, 2.75f, 0.08f, 1.0f, 0.99f, 0.90f, 0.72f);
+        drawTranslucentBox(m, vc, 0.44f * pulse, 2.55f, 0.14f, 1.0f, 0.88f, 0.35f, 0.28f);
+        // Tapered sword tip (-4.2 to -3.6)
+        m.push(); m.translate(0.0, -3.15, 0.0);
+        drawTranslucentBox(m, vc, 0.12f, 0.65f, 0.06f, 1.0f, 1.0f, 0.95f, 0.75f);
+        m.pop();
+
+        // Wide ornate golden crossguard at Y + 1.85 (4.4 blocks wide!)
+        m.push(); m.translate(0.0, 1.85, 0.0);
+        drawTranslucentBox(m, vc, 2.2f, 0.20f, 0.22f, 1.0f, 0.84f, 0.22f, 0.65f);
+        drawTranslucentBox(m, vc, 0.42f * pulse, 0.42f * pulse, 0.32f, 1.0f, 0.98f, 0.82f, 0.72f);
+        // Swept wing tips on crossguard
+        m.push(); m.translate(-2.25, 0.28, 0.0); m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(25.0f));
+        drawTranslucentBox(m, vc, 0.55f, 0.14f, 0.14f, 1.0f, 0.92f, 0.45f, 0.58f); m.pop();
+        m.push(); m.translate(2.25, 0.28, 0.0); m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-25.0f));
+        drawTranslucentBox(m, vc, 0.55f, 0.14f, 0.14f, 1.0f, 0.92f, 0.45f, 0.58f); m.pop();
+        m.pop();
+
+        // Hilt & radiant pommel (+2.0 to +3.4)
+        m.push(); m.translate(0.0, 2.65, 0.0);
+        drawTranslucentBox(m, vc, 0.14f, 0.65f, 0.14f, 0.95f, 0.78f, 0.25f, 0.62f);
+        m.translate(0.0, 0.75, 0.0); m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(45.0f));
+        drawTranslucentBox(m, vc, 0.32f, 0.32f, 0.24f, 1.0f, 1.0f, 0.85f, 0.75f);
+        m.pop();
+
+        // 10 ascending golden light feathers floating around the blade
+        for (int i = 0; i < 10; i++) {
+            float a = t * 0.7f + (float) (i * Math.PI * 0.2);
+            float rad = 1.35f + (i % 3) * 0.65f;
+            float fy = -3.0f + ((t * 0.8f + i * 0.65f) % 6.2f);
+            m.push();
+            m.translate((float) Math.cos(a) * rad, fy, (float) Math.sin(a) * rad);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            drawTranslucentBox(m, vc, 0.08f, 0.36f, 0.04f, 1.0f, 0.95f, 0.60f, 0.55f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // === NEW 2. RETINA (Otherworldly - 7-block All-Seeing Crimson Cosmic Eye) ===
+    private static void renderRetina(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.35f));
+
+        // Almond-shaped glowing sclera upper & lower eyelids (width 6.8 blocks!)
+        for (int k = -8; k <= 8; k++) {
+            float frac = k / 8.0f; // -1..1
+            float x = frac * 3.4f;
+            float arch = (1.0f - frac * frac) * 1.95f;
+            float thick = (1.0f - Math.abs(frac) * 0.6f) * 0.22f;
+            // Upper eyelid
+            m.push(); m.translate(x, arch, 0.0);
+            drawTranslucentBox(m, vc, 0.26f, thick, 0.16f, 1.0f, 0.88f, 0.92f, 0.62f);
+            m.pop();
+            // Lower eyelid
+            m.push(); m.translate(x, -arch, 0.0);
+            drawTranslucentBox(m, vc, 0.26f, thick, 0.16f, 1.0f, 0.88f, 0.92f, 0.62f);
+            m.pop();
+        }
+
+        // Vivid spinning crimson-amber iris ring (16 segments in XY plane)
+        for (int i = 0; i < 16; i++) {
+            float a = t * 1.4f + (float) (i * Math.PI / 8.0);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Z.rotation(a));
+            m.translate(1.18f * pulse, 0.0, 0.0);
+            drawTranslucentBox(m, vc, 0.24f, 0.28f, 0.14f, 1.0f, 0.16f + 0.25f * (i % 2), 0.32f, 0.68f);
+            m.pop();
+        }
+
+        // Pitch-black dilating vertical slit pupil
+        float dilate = 0.22f + 0.12f * (float) Math.sin(t * 2.2f);
+        drawTranslucentBox(m, vc, dilate, 0.92f, 0.28f, 0.03f, 0.01f, 0.04f, 0.95f);
+
+        // 8 waving crimson optic-nerve tendrils streaming behind & around
+        for (int i = 0; i < 8; i++) {
+            float a = (float) (i * Math.PI * 0.25);
+            for (int seg = 1; seg <= 4; seg++) {
+                float dist = 1.6f + seg * 0.55f;
+                float wave = 0.25f * (float) Math.sin(t * 2.6f + i + seg);
+                m.push();
+                m.translate((float) Math.cos(a) * dist, (float) Math.sin(a) * dist * 0.65f + wave, -0.4f - seg * 0.38f);
+                drawTranslucentBox(m, vc, 0.12f, 0.12f, 0.28f, 0.95f, 0.12f, 0.35f, 0.48f - seg * 0.07f);
+                m.pop();
+            }
+        }
+        m.pop();
+    }
+
+    // === NEW 3. CHRYSALIS (Unfathomable - 8-block Flapping Cosmic Butterfly) ===
+    private static void renderChrysalis(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5 + 0.25 * Math.sin(t * 1.8f), 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.3f));
+
+        // Central luminous crystalline cocoon body
+        drawTranslucentBox(m, vc, 0.28f, 1.35f, 0.28f, 1.0f, 0.90f, 1.0f, 0.72f);
+
+        // Left & Right giant flapping stained-glass butterfly wings (spanning 8 blocks!)
+        float flapDeg = 26.0f * (float) Math.sin(t * 2.4f);
+        for (int side = -1; side <= 1; side += 2) {
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(side * (16.0f + flapDeg)));
+            // Upper forewing (3 stepped iridescent panels reaching X = +/-3.9)
+            for (int p = 0; p < 3; p++) {
+                float wx = side * (1.05f + p * 1.05f);
+                float wy = 0.65f + p * 0.58f;
+                float wh = 0.95f - p * 0.12f;
+                m.push();
+                m.translate(wx, wy, 0.0);
+                m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(side * 18.0f));
+                drawTranslucentBox(m, vc, 0.56f, wh, 0.06f, 1.0f - p * 0.22f, 0.32f + p * 0.25f, 0.95f, 0.50f);
+                m.pop();
+            }
+            // Lower hindwing (2 sweeping cyan-violet panels)
+            for (int p = 0; p < 2; p++) {
+                float wx = side * (0.95f + p * 0.95f);
+                float wy = -0.85f - p * 0.45f;
+                m.push();
+                m.translate(wx, wy, 0.0);
+                m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-side * 22.0f));
+                drawTranslucentBox(m, vc, 0.50f, 0.72f - p * 0.12f, 0.06f, 0.35f + p * 0.2f, 0.88f, 1.0f, 0.46f);
+                m.pop();
+            }
+            m.pop();
+        }
+
+        // 12 drifting iridescent pollen sparkles
+        for (int i = 0; i < 12; i++) {
+            float a = t * 0.55f + (float) (i * Math.PI / 6.0);
+            float rad = 1.8f + (i % 3) * 0.85f;
+            float py = (float) Math.sin(t * 1.6f + i * 1.1f) * 1.8f;
+            m.push();
+            m.translate((float) Math.cos(a) * rad, py, (float) Math.sin(a) * rad);
+            drawTranslucentCube(m, vc, 0.10f, 1.0f, 0.85f, 1.0f, 0.65f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // === NEW 4. MACHINA (Otherworldly - 7-block Interlocking Golden Clockwork Gears) ===
+    private static void renderMachina(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        // 3 giant perpendicular interlocking toothed gears (radius 2.8, 2.3, 3.2)
+        drawClockworkGear(m, vc, t * 0.85f, 0.0f, 0.0f, 2.85f, 12, 1.0f, 0.74f, 0.18f, 0.58f);
+        drawClockworkGear(m, vc, -t * 1.15f, 90.0f, 0.0f, 2.35f, 10, 0.25f, 0.92f, 1.0f, 0.52f);
+        drawClockworkGear(m, vc, t * 0.65f, 0.0f, 90.0f, 3.25f, 14, 0.95f, 0.58f, 0.12f, 0.48f);
+
+        // Glowing cyan central driveshaft axes
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        drawTranslucentBox(m, vc, 3.6f, 0.10f, 0.10f, 0.35f, 0.95f, 1.0f, 0.55f);
+        drawTranslucentBox(m, vc, 0.10f, 3.6f, 0.10f, 0.35f, 0.95f, 1.0f, 0.55f);
+        drawTranslucentBox(m, vc, 0.10f, 0.10f, 3.6f, 0.35f, 0.95f, 1.0f, 0.55f);
+        m.pop();
+    }
+
+    private static void drawClockworkGear(MatrixStack m, VertexConsumer vc, float spin, float rotX, float rotZ, float r, int teeth, float cr, float cg, float cb, float a) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(rotX));
+        m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(rotZ));
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(spin));
+        // Gear rim + protruding teeth + 4 inner spokes
+        float segHalf = (float) (Math.PI * r / teeth) * 0.92f;
+        for (int i = 0; i < teeth; i++) {
+            float ang = (float) (2.0 * Math.PI * i / teeth);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(ang));
+            m.translate(r, 0.0, 0.0);
+            drawTranslucentBox(m, vc, 0.16f, 0.12f, segHalf, cr, cg, cb, a);
+            m.translate(0.32, 0.0, 0.0);
+            drawTranslucentBox(m, vc, 0.20f, 0.12f, segHalf * 0.48f, Math.min(1.0f, cr + 0.18f), Math.min(1.0f, cg + 0.18f), cb, a + 0.1f);
+            m.pop();
+        }
+        drawTranslucentBox(m, vc, r, 0.08f, 0.10f, cr, cg, cb, a * 0.8f);
+        drawTranslucentBox(m, vc, 0.10f, 0.08f, r, cr, cg, cb, a * 0.8f);
+        m.pop();
+    }
+
+    // === NEW 5. UNSTABLE MEGACORE (Otherworldly - 7-block Reciprocating Meltdown Reactor) ===
+    private static void renderUnstableMegacore(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // Violently jittering white-hot reactor core
+        float jx = 0.08f * (float) Math.sin(t * 17.0f);
+        float jy = 0.08f * (float) Math.cos(t * 19.0f);
+        m.push();
+        m.translate(jx, jy, 0.0);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 3.0f));
+        drawTranslucentCube(m, vc, 0.95f * pulse, 1.0f, 0.94f, 0.72f, 0.75f);
+        drawTranslucentCube(m, vc, 1.35f * (2.0f - pulse), 1.0f, 0.32f, 0.08f, 0.34f);
+        m.pop();
+
+        // 6 heavy reciprocating containment pistons slamming in & out on +/-X, +/-Y, +/-Z!
+        int[][] dirs = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
+        for (int i = 0; i < 6; i++) {
+            float stroke = 2.05f + 0.95f * (float) Math.abs(Math.sin(t * 2.6f + i * 0.52f));
+            float px = dirs[i][0] * stroke;
+            float py = dirs[i][1] * stroke;
+            float pz = dirs[i][2] * stroke;
+            m.push();
+            m.translate(px, py, pz);
+            boolean xAx = dirs[i][0] != 0, yAx = dirs[i][1] != 0;
+            float hx = xAx ? 0.35f : 0.72f;
+            float hy = yAx ? 0.35f : 0.72f;
+            float hz = (!xAx && !yAx) ? 0.35f : 0.72f;
+            // Heavy armored piston head
+            drawTranslucentBox(m, vc, hx, hy, hz, 0.35f, 0.14f, 0.12f, 0.68f);
+            // Glowing hazard rim
+            drawTranslucentBox(m, vc, hx * 1.12f, hy * 1.12f, hz * 1.12f, 1.0f, 0.38f, 0.06f, 0.36f);
+            m.pop();
+
+            // Crackling plasma containment beam from core to piston
+            m.push();
+            m.translate(px * 0.5f, py * 0.5f, pz * 0.5f);
+            drawTranslucentBox(m, vc, xAx ? stroke * 0.5f : 0.10f, yAx ? stroke * 0.5f : 0.10f, (!xAx && !yAx) ? stroke * 0.5f : 0.10f,
+                    1.0f, 0.78f, 0.25f, 0.55f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // === NEW 6. INFINICTRITE (Imaginary - Colossal 8.5-block 3D Infinity Lemniscate Ribbon) ===
+    private static void renderInfinictrite(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.4f));
+        m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(15.0f * (float) Math.sin(t * 0.6f)));
+
+        // True 3D Bernoulli Lemniscate (infinity symbol) spanning 8.4 blocks wide!
+        float scale = 4.15f;
+        int steps = 36;
+        for (int i = 0; i < steps; i++) {
+            float u = (float) (2.0 * Math.PI * i / steps);
+            float sinU = (float) Math.sin(u);
+            float cosU = (float) Math.cos(u);
+            float denom = 1.0f + sinU * sinU;
+            float x = scale * cosU / denom;
+            float y = scale * sinU * cosU / denom * 1.35f;
+            float z = (float) Math.sin(u * 2.0f) * 0.55f;
+
+            float wave = (float) Math.sin(u * 2.0f - t * 3.0f) * 0.5f + 0.5f;
+            m.push();
+            m.translate(x, y, z);
+            m.multiply(RotationAxis.POSITIVE_Z.rotation(u + t));
+            drawTranslucentBox(m, vc, 0.28f, 0.18f, 0.18f, 0.40f + wave * 0.55f, 0.85f + wave * 0.15f, 1.0f, 0.60f);
+            m.pop();
+        }
+
+        // Twin blazing white-gold star comets racing along the infinity loop!
+        for (int c = 0; c < 2; c++) {
+            float u = t * 1.9f + (float) (c * Math.PI);
+            float sinU = (float) Math.sin(u);
+            float cosU = (float) Math.cos(u);
+            float denom = 1.0f + sinU * sinU;
+            float x = scale * cosU / denom;
+            float y = scale * sinU * cosU / denom * 1.35f;
+            float z = (float) Math.sin(u * 2.0f) * 0.55f;
+            m.push();
+            m.translate(x, y, z);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 4.0f));
+            drawTranslucentCube(m, vc, 0.42f * pulse, 1.0f, 1.0f, 1.0f, 0.85f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // === NEW 7. FICTION (Imaginary - 7-block Monochrome Glitching 4D Tesseract & Reality Pages) ===
+    private static void renderFiction(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+
+        // Outer rotating stark-white wireframe cube (4.6x4.6x4.6)
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.5f));
+        m.multiply(RotationAxis.POSITIVE_X.rotation(t * 0.35f));
+        drawWireframeCube(m, vc, 2.30f, 0.06f, 1.0f, 1.0f, 1.0f, 0.68f);
+        // Inner counter-rotating neon-magenta wireframe cube (1.25x1.25x1.25)
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(-t * 1.3f));
+        m.multiply(RotationAxis.POSITIVE_Z.rotation(t * 0.9f));
+        drawWireframeCube(m, vc, 1.25f * pulse, 0.055f, 1.0f, 0.22f, 0.95f, 0.72f);
+        drawTranslucentCube(m, vc, 0.58f, 0.04f, 0.04f, 0.06f, 0.92f);
+        m.pop();
+
+        // 10 floating white/black/magenta "storybook reality pages" drifting around r = 3.3
+        for (int i = 0; i < 10; i++) {
+            float a = -t * 0.45f + (float) (i * Math.PI * 0.2);
+            float rad = 2.85f + (i % 2) * 0.75f;
+            float py = (float) Math.sin(t * 1.4f + i * 1.3f) * 1.9f;
+            m.push();
+            m.translate((float) Math.cos(a) * rad, py, (float) Math.sin(a) * rad);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a + t));
+            m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(25.0f));
+            boolean glitch = ((int) (t * 8.0f + i) % 7 == 0);
+            if (glitch) {
+                drawTranslucentBox(m, vc, 0.42f, 0.55f, 0.04f, 1.0f, 0.18f, 0.95f, 0.72f);
+            } else {
+                drawTranslucentBox(m, vc, 0.36f, 0.50f, 0.03f, 0.96f, 0.96f, 1.0f, 0.58f);
+            }
+            m.pop();
+        }
+        m.pop();
+    }
+
+    private static void drawWireframeCube(MatrixStack m, VertexConsumer vc, float h, float th, float r, float g, float b, float a) {
+        // 4 vertical edges
+        for (int sx = -1; sx <= 1; sx += 2) {
+            for (int sz = -1; sz <= 1; sz += 2) {
+                m.push(); m.translate(sx * h, 0, sz * h);
+                drawTranslucentBox(m, vc, th, h + th, th, r, g, b, a);
+                m.pop();
+            }
+        }
+        // 4 X edges & 4 Z edges
+        for (int sy = -1; sy <= 1; sy += 2) {
+            for (int s = -1; s <= 1; s += 2) {
+                m.push(); m.translate(0, sy * h, s * h);
+                drawTranslucentBox(m, vc, h, th, th, r, g, b, a);
+                m.pop();
+                m.push(); m.translate(s * h, sy * h, 0);
+                drawTranslucentBox(m, vc, th, th, h, r, g, b, a);
+                m.pop();
+            }
+        }
+    }
+
+    // === NEW 8. GEODE LEVIATHAN (Otherworldly - Geode Cave: 8-block Coiling Amethyst Serpent) ===
+    private static void renderGeodeLeviathan(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // 24-segment glowing crystalline amethyst dragon/serpent coiling in a 3D helix!
+        int segs = 24;
+        for (int i = 0; i < segs; i++) {
+            float frac = i / (float) (segs - 1); // 0 = head, 1 = tail
+            float angle = t * 1.45f - frac * 5.2f;
+            float rad = 2.15f + 1.35f * (float) Math.sin(frac * Math.PI);
+            float y = (float) Math.cos(angle * 0.7f + frac * 3.0f) * 2.35f;
+            float sx = (float) Math.cos(angle) * rad;
+            float sz = (float) Math.sin(angle) * rad;
+            float size = (1.0f - frac * 0.72f) * 0.42f;
+
+            m.push();
+            m.translate(sx, y, sz);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(-angle));
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(45.0f));
+            if (i == 0) {
+                // Horned crystalline serpent head
+                drawTranslucentBox(m, vc, 0.48f, 0.44f, 0.65f, 0.95f, 0.62f, 1.0f, 0.78f);
+                drawTranslucentBox(m, vc, 0.14f, 0.78f, 0.14f, 1.0f, 0.95f, 1.0f, 0.75f);
+            } else {
+                float cr = 0.68f + (1.0f - frac) * 0.28f;
+                float cg = 0.20f + (i % 2) * 0.15f;
+                drawTranslucentBox(m, vc, size, size, size * 1.35f, cr, cg, 1.0f, 0.60f - frac * 0.15f);
+            }
+            m.pop();
+        }
+        m.pop();
     }
 
     // 1. CELESTIAL PULSAR (Otherworldly - Electric Blue 8-block Pulsar with giant equatorial ring & polar flares)
@@ -435,56 +810,72 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
         drawOrbitalRingSeg(m, vc, t * 0.8f, 90.0f, 2.75f, 0.07f, 0.04f, 24, 0.85f, 0.12f, 0.45f, 0.25f);
     }
 
-    // 9. CRYO MONARCH (Unfathomable - Frozen Cave: 6x7x6 Glacial Cathedral Crown)
+    // 9. CRYO MONARCH (Unfathomable - Frozen Cave: 7-block Giant 3D Branched Snowflake & Ice Crown)
     private static void renderCryoMonarch(MatrixStack m, VertexConsumer vc, float t, float pulse) {
         m.push();
         m.translate(0.5, 0.5, 0.5);
-        // 8 towering floating ice-cathedral spires arranged in a royal crown
-        for (int i = 0; i < 8; i++) {
-            float a = t * 0.45f + (float) (i * Math.PI * 0.25);
-            float rad = 2.45f;
-            float h = (i % 2 == 0) ? 2.15f : 1.45f;
-            float yBob = 0.25f * (float) Math.sin(t * 1.8f + i);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.45f));
+        // Giant 6-armed branched 3D crystalline snowflake (diameter 7.0 blocks!)
+        for (int arm = 0; arm < 6; arm++) {
+            float a = (float) (arm * Math.PI / 3.0);
             m.push();
             m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
-            m.translate(rad, yBob, 0.0);
-            m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(45.0f));
-            drawTranslucentBox(m, vc, 0.18f, h, 0.18f, 0.62f, 0.95f, 1.0f, 0.52f);
-            drawTranslucentBox(m, vc, 0.09f, h * 1.25f, 0.09f, 0.95f, 1.0f, 1.0f, 0.62f);
+            // Main frost arm
+            m.push(); m.translate(1.85f, 0.0, 0.0);
+            drawTranslucentBox(m, vc, 1.75f, 0.12f, 0.14f, 0.65f, 0.96f, 1.0f, 0.60f);
+            m.pop();
+            // Twin V-branches on each arm
+            for (int side = -1; side <= 1; side += 2) {
+                m.push();
+                m.translate(2.25f, 0.0, side * 0.52f);
+                m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(side * -45.0f));
+                drawTranslucentBox(m, vc, 0.85f, 0.10f, 0.10f, 0.88f, 1.0f, 1.0f, 0.55f);
+                m.pop();
+            }
+            // Tall vertical icicle spire at each tip
+            m.push();
+            m.translate(3.35f, 0.25f * (float) Math.sin(t * 2.0f + arm), 0.0);
+            drawTranslucentBox(m, vc, 0.16f, 1.85f, 0.16f, 0.55f, 0.92f, 1.0f, 0.54f);
+            m.pop();
             m.pop();
         }
         m.pop();
-        // Twin hexagonal frost rings
-        drawOrbitalRingSeg(m, vc, -t * 0.7f, 0.0f, 2.85f, 0.08f, 0.05f, 6, 0.52f, 0.92f, 1.0f, 0.48f);
-        drawOrbitalRingSeg(m, vc, t * 0.7f, 0.0f, 3.35f, 0.06f, 0.04f, 6, 0.85f, 0.98f, 1.0f, 0.36f);
     }
 
-    // 10. CHROMATIC NEXUS (Otherworldly - Prismatic Cave: 7x7x7 Real-Time Rainbow Polyhedron)
+    // 10. CHROMATIC NEXUS (Otherworldly - Prismatic Cave: 7-block Twin Inverted Rainbow Pyramids / Hourglass)
     private static void renderChromaticNexus(MatrixStack m, VertexConsumer vc, float t, float pulse) {
-        float[] c1 = hsvToRgb((t * 0.18f) % 1.0f, 0.85f, 1.0f);
-        float[] c2 = hsvToRgb((t * 0.18f + 0.33f) % 1.0f, 0.85f, 1.0f);
-        float[] c3 = hsvToRgb((t * 0.18f + 0.66f) % 1.0f, 0.85f, 1.0f);
-
-        drawOrbitalRingSeg(m, vc, t * 1.2f, 35.0f, 1.95f * pulse, 0.07f, 0.06f, 12, c1[0], c1[1], c1[2], 0.52f);
-        drawOrbitalRingSeg(m, vc, -t * 1.0f, -45.0f, 2.75f, 0.07f, 0.06f, 16, c2[0], c2[1], c2[2], 0.46f);
-        drawOrbitalRingSeg(m, vc, t * 0.8f, 75.0f, 3.45f, 0.06f, 0.05f, 18, c3[0], c3[1], c3[2], 0.40f);
-
-        // 12 rainbow prism shards orbiting on 3 inclined planes
         m.push();
         m.translate(0.5, 0.5, 0.5);
-        for (int i = 0; i < 12; i++) {
-            float[] sc = hsvToRgb((t * 0.2f + i / 12.0f) % 1.0f, 0.80f, 1.0f);
-            float a = t * 1.1f + (float) (i * Math.PI / 6.0);
-            float rad = 2.4f + (i % 3) * 0.55f;
-            float sy = (float) Math.sin(a * 2.0f + i) * 1.35f;
+        // Twin stepped 4-sided rainbow pyramids meeting tip-to-tip like a colossal cosmic hourglass!
+        for (int dir = -1; dir <= 1; dir += 2) {
             m.push();
-            m.translate((float) Math.cos(a) * rad, sy, (float) Math.sin(a) * rad);
-            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 2.5f + i));
-            m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(45.0f));
-            drawTranslucentBox(m, vc, 0.14f, 0.38f, 0.14f, sc[0], sc[1], sc[2], 0.60f);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.75f * dir));
+            for (int tier = 1; tier <= 6; tier++) {
+                float y = dir * (0.45f + tier * 0.52f);
+                float halfW = tier * 0.46f;
+                float[] rgb = hsvToRgb((t * 0.22f + tier * 0.14f) % 1.0f, 0.85f, 1.0f);
+                m.push();
+                m.translate(0.0, y, 0.0);
+                // Hollow square pyramid layer (4 glowing rainbow edges)
+                drawSquareFrameHoriz(m, vc, halfW, 0.11f, rgb[0], rgb[1], rgb[2], 0.58f);
+                m.pop();
+            }
             m.pop();
         }
+        // Central white-prism nexus diamond
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 2.0f));
+        m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(45.0f));
+        drawTranslucentCube(m, vc, 0.55f * pulse, 1.0f, 1.0f, 1.0f, 0.80f);
         m.pop();
+        m.pop();
+    }
+
+    private static void drawSquareFrameHoriz(MatrixStack m, VertexConsumer vc, float half, float thick, float r, float g, float b, float a) {
+        m.push(); m.translate(0, 0, half); drawTranslucentBox(m, vc, half + thick, thick, thick, r, g, b, a); m.pop();
+        m.push(); m.translate(0, 0, -half); drawTranslucentBox(m, vc, half + thick, thick, thick, r, g, b, a); m.pop();
+        m.push(); m.translate(half, 0, 0); drawTranslucentBox(m, vc, thick, thick, half, r, g, b, a); m.pop();
+        m.push(); m.translate(-half, 0, 0); drawTranslucentBox(m, vc, thick, thick, half, r, g, b, a); m.pop();
     }
 
     // 11. SOVEREIGN AURORA (Otherworldly - Gilded Cave: 7x7x7 Seraphic Golden Wings & Royal Halo)

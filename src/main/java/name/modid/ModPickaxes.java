@@ -98,6 +98,14 @@ public class ModPickaxes {
             7, 1 / 12f, "Cosmic Supernova Sphere (r=5)"
     );
 
+    // Creative-only ultra-luck pickaxe (NOT craftable, NO AoE ability) for inspecting rare ores
+    public static final LunaPickaxe CREATIVE_PICKAXE = new LunaPickaxe(
+            "creative_pickaxe", 99, createMaterial(28.0f), 4, -2.0f,
+            new Item.Settings(),
+            500_000.0f, 250_000.0f, 50.0f,
+            0, 0.0f, "None (Creative Only)"
+    );
+
     private static final Map<String, PickaxeRecipe> RECIPES = new LinkedHashMap<>();
 
     public static void registerPickaxes() {
@@ -109,6 +117,7 @@ public class ModPickaxes {
         register("celestial_striker", CELESTIAL_STRIKER);
         register("singularity_breaker", SINGULARITY_BREAKER);
         register("zenith_annihilator", ZENITH_ANNIHILATOR);
+        register("creative_pickaxe", CREATIVE_PICKAXE);
 
         RECIPES.clear();
         addRecipe("default_pickaxe", "Default Pickaxe", DEFAULT_PICKAXE, List.of(
