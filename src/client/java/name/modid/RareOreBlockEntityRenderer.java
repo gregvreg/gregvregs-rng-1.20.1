@@ -35,7 +35,7 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
 
     @Override
     public int getRenderDistance() {
-        return 128;
+        return 256;
     }
 
     @Override
@@ -123,7 +123,23 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             return;
         }
 
-        // === Unfathomable / Otherworldly / Imaginary / Zenith: 20 UNIQUE 6x6x6 - 8x8x8 SPECTACLES! ===
+        // === Unfathomable / Otherworldly / Imaginary / Zenith: COLOSSAL 10x10 to 20x20 SPECTACLES! ===
+        float macroScale;
+        if (tierOrd >= OreTier.ZENITH.ordinal()) {
+            macroScale = 2.50f; // ~20x20x20 colossal Zenith spectacle!
+        } else if (tierOrd >= OreTier.IMAGINARY.ordinal()) {
+            macroScale = 2.30f; // ~17x17x17 - 19x19x19 Imaginary spectacle!
+        } else if (tierOrd >= OreTier.OTHERWORLDLY.ordinal()) {
+            macroScale = 2.05f; // ~15x15x15 colossal Otherworldly spectacle!
+        } else {
+            macroScale = 1.35f; // ~9x9x9 - 10x10x10 Unfathomable spectacle!
+        }
+
+        matrices.push();
+        matrices.translate(0.5, 0.5, 0.5);
+        matrices.scale(macroScale, macroScale, macroScale);
+        matrices.translate(-0.5, -0.5, -0.5);
+
         switch (def.id()) {
             case "exdeus" -> renderExdeus(matrices, consumer, time, pulse);
             case "retina" -> renderRetina(matrices, consumer, time, pulse);
@@ -147,6 +163,8 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
             default -> renderZenithCore(matrices, consumer, time, pulse);
         }
+
+        matrices.pop();
     }
 
     // === NEW 1. EXDEUS (Unfathomable - 8-block Divine Golden-White Greatsword of Light) ===
