@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/volcanic_halo"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/volcanic_halo"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/volcanic_halo"
+                                         }
+                 }
+}

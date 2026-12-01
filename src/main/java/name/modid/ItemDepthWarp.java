@@ -44,11 +44,29 @@ public class ItemDepthWarp extends Item {
         }
 
         ServerWorld sw = (ServerWorld) world;
+        boolean inNatura = world.getRegistryKey().equals(ItemTeleport.NATURA_KEY);
         int depth = MineLayer.depthFromY(player.getBlockY());
         int targetY;
         String targetName;
 
-        if (depth < 140) {
+        if (inNatura) {
+            NaturaLayer[] layers = NaturaLayer.values();
+            NaturaLayer cur = NaturaLayer.atDepth(depth);
+            int nextIdx = cur.ordinal() + 1;
+            if (nextIdx >= layers.length) {
+                player.teleport(sw, 0.5, 63.1, 26.5, 180.0f, 0.0f);
+                player.fallDistance = 0.0f;
+                sw.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.25f);
+                player.sendMessage(Text.literal("§a✦ Warped back to §eWorld 1 • Natura Surface§a!"), true);
+                if (!player.getAbilities().creativeMode) stack.decrement(1);
+                player.getItemCooldownManager().set(this, 40);
+                return TypedActionResult.success(stack);
+            }
+            NaturaLayer next = layers[nextIdx];
+            int targetDepth = next.getMinDepth() + 5;
+            targetY = RngMiningListener.SURFACE_Y - targetDepth;
+            targetName = next.getDisplayName() + " (" + targetDepth + "m)";
+        } else if (depth < 140) {
             targetY = RngMiningListener.SURFACE_Y - 145; // Moon Mantle (145m)
             targetName = "Moon Mantle (145m)";
         } else if (depth < 280) {

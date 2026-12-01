@@ -11,9 +11,9 @@
   "bed_works": true,
   "respawn_anchor_works": false,
   "has_raids": false,
-  "logical_height": 640,
+  "logical_height": 1440,
   "infiniburn": "#minecraft:infiniburn_overworld",
   "effects": "minecraft:overworld",
-  "min_y": -512,
-  "height": 640
+  "min_y": -1200,
+  "height": 1440
 }

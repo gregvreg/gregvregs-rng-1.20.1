@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/golden_marble"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/golden_marble"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/golden_marble"
+                                         }
+                 }
+}

@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/cinder_topaz"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/cinder_topaz"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/cinder_topaz"
+                                         }
+                 }
+}

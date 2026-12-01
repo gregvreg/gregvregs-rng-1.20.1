@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "gregvregs_rng:block/granite_garnet"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/olympian_crown"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/olympian_crown"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/olympian_crown"
+                                         }
+                 }
+}

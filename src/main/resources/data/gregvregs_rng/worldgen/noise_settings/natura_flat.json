@@ -1,5 +1,5 @@
 {
-  "sea_level": -512,
+  "sea_level": -1200,
   "disable_mob_generation": true,
   "aquifers_enabled": false,
   "ore_veins_enabled": false,
@@ -11,8 +11,8 @@
     "Name": "minecraft:air"
   },
   "noise": {
-    "min_y": -512,
-    "height": 640,
+    "min_y": -1200,
+    "height": 1440,
     "size_horizontal": 1,
     "size_vertical": 2
   },
@@ -24,8 +24,8 @@
         "if_true": {
           "type": "minecraft:vertical_gradient",
           "random_name": "minecraft:bedrock_floor",
-          "true_at_and_below": { "absolute": -512 },
-          "false_at_and_above": { "absolute": -511 }
+          "true_at_and_below": { "absolute": -1200 },
+          "false_at_and_above": { "absolute": -1199 }
         },
         "then_run": {
           "type": "minecraft:block",

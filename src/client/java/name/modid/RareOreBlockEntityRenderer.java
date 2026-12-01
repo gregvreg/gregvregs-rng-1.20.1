@@ -161,7 +161,9 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "chromatic_nexus" -> renderChromaticNexus(matrices, consumer, time, pulse);
             case "sovereign_aurora" -> renderSovereignAurora(matrices, consumer, time, pulse);
             case "gaia_monolith" -> renderGaiaMonolith(matrices, consumer, time, pulse);
+            case "umbral_citadel" -> renderUmbralCitadel(matrices, consumer, time, pulse);
             case "world_tree_heart" -> renderWorldTreeHeart(matrices, consumer, time, pulse);
+            case "aether_genesis" -> renderAetherGenesis(matrices, consumer, time, pulse);
             case "terranova_zenith" -> renderTerranovaZenith(matrices, consumer, time, pulse);
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
             default -> renderZenithCore(matrices, consumer, time, pulse);
@@ -982,6 +984,52 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             drawTranslucentBox(m, vc, 0.22f, 0.06f, 0.14f, 1.0f, 0.94f, 0.45f, 0.65f);
             m.pop();
         }
+        m.pop();
+    }
+
+    // NATURA 4. UMBRAL CITADEL (Unfathomable - Floating Fractured Obsidian Fortress Towers)
+    private static void renderUmbralCitadel(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.28f));
+        // Central dark-violet keep
+        drawTranslucentBox(m, vc, 0.72f, 2.2f, 0.72f, 0.16f, 0.06f, 0.28f, 0.78f);
+        drawTranslucentBox(m, vc, 0.28f * pulse, 2.95f, 0.28f * pulse, 0.72f, 0.28f, 1.0f, 0.65f);
+        // 4 floating battlement citadel towers linked by energy bridges
+        for (int i = 0; i < 4; i++) {
+            float a = (float) (i * Math.PI * 0.5 + Math.PI * 0.25);
+            float yBob = 0.22f * (float) Math.sin(t * 1.6f + i * 1.5f);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(2.55f, yBob, 0.0);
+            drawTranslucentBox(m, vc, 0.42f, 1.65f, 0.42f, 0.22f, 0.08f, 0.36f, 0.72f);
+            drawTranslucentBox(m, vc, 0.22f, 2.35f, 0.22f, 0.85f, 0.38f, 1.0f, 0.62f);
+            m.translate(-1.25f, -0.35f, 0.0);
+            drawTranslucentBox(m, vc, 0.95f, 0.08f, 0.16f, 0.75f, 0.30f, 1.0f, 0.50f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // NATURA 5. AETHER GENESIS (Imaginary - 18x18 Emerald-Gold Creation Prism & Celestial Halos)
+    private static void renderAetherGenesis(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        drawOrbitalRingSeg(m, vc, t * 0.9f, 30.0f, 3.4f, 0.08f, 0.06f, 28, 0.32f, 1.0f, 0.78f, 0.55f);
+        drawOrbitalRingSeg(m, vc, -t * 0.7f, -60.0f, 3.8f, 0.07f, 0.05f, 32, 1.0f, 0.90f, 0.42f, 0.45f);
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        for (int dir = -1; dir <= 1; dir += 2) {
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.6f * dir));
+            for (int tier = 1; tier <= 5; tier++) {
+                float y = dir * (0.55f + tier * 0.62f);
+                float hw = (6 - tier) * 0.42f;
+                m.push(); m.translate(0.0, y, 0.0);
+                drawSquareFrameHoriz(m, vc, hw, 0.10f, 0.45f, 1.0f, 0.82f, 0.62f);
+                m.pop();
+            }
+            m.pop();
+        }
+        drawTranslucentCube(m, vc, 0.85f * pulse, 1.0f, 0.98f, 0.82f, 0.82f);
         m.pop();
     }
 

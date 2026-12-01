@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "gregvregs_rng:block/rose_beryl"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

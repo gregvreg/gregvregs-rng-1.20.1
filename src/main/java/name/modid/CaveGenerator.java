@@ -47,6 +47,7 @@ public class CaveGenerator {
                 Math.max(RngMiningListener.MIN_MINE_Y + ry + 1, rawCenterY));
         BlockPos center = new BlockPos(rawCenterX, centerY, rawCenterZ);
 
+        int minY = RngMiningListener.getMinMineY(world);
         Set<BlockPos> carved = new HashSet<>();
         BlockPos feet = player.getBlockPos();
         BlockPos head = feet.up();
@@ -58,7 +59,7 @@ public class CaveGenerator {
                     origin.getY() + (int) Math.round(look.y * step),
                     origin.getZ() + (int) Math.round(look.z * step)
             );
-            if (door.getY() < RngMiningListener.SURFACE_Y && door.getY() >= RngMiningListener.MIN_MINE_Y
+            if (door.getY() < RngMiningListener.SURFACE_Y && door.getY() >= minY
                     && !door.equals(feet) && !door.equals(head)
                     && world.getBlockState(door).isOf(ModBlocks.UNREVEALED_ROCK)) {
                 world.setBlockState(door, Blocks.AIR.getDefaultState(), Block.NOTIFY_LISTENERS);
@@ -78,7 +79,7 @@ public class CaveGenerator {
                     if (distSq + noise > 1.0) continue;
 
                     BlockPos target = center.add(dx, dy, dz);
-                    if (target.getY() >= RngMiningListener.SURFACE_Y || target.getY() < RngMiningListener.MIN_MINE_Y) continue;
+                    if (target.getY() >= RngMiningListener.SURFACE_Y || target.getY() < minY) continue;
                     if (target.equals(feet) || target.equals(head)) continue;
 
                     BlockState state = world.getBlockState(target);
@@ -97,7 +98,7 @@ public class CaveGenerator {
         for (BlockPos airPos : carved) {
             for (Direction dir : DIRECTIONS) {
                 BlockPos wall = airPos.offset(dir);
-                if (wall.getY() > RngMiningListener.SURFACE_Y || wall.getY() < RngMiningListener.MIN_MINE_Y) continue;
+                if (wall.getY() > RngMiningListener.SURFACE_Y || wall.getY() < minY) continue;
                 if (world.getBlockState(wall).isOf(ModBlocks.UNREVEALED_ROCK)) {
                     shell.add(wall.toImmutable());
                 }

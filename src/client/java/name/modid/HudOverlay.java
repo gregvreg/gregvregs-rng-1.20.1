@@ -241,7 +241,7 @@ public class HudOverlay {
             y += lineH;
         }
 
-        drawContext.drawTextWithShadow(client.textRenderer, "§8[G] Menu & Forge   [H] HUD", x + 2, y + 2, 0xFF777777);
+        drawContext.drawTextWithShadow(client.textRenderer, "§8[G] Menu  [P] Portal  [H] HUD", x + 2, y + 2, 0xFF777777);
     }
 
     /**

@@ -3,21 +3,21 @@ package name.modid;
 import net.minecraft.util.math.random.Random;
 
 /**
- * World 1: Natura — 9 authentic REx: Reincarnated layers spanning 573m (Y=62 down to Y=-511)
- * with smooth 12m transition blending between adjacent layers.
+ * World 1: Natura — 9 authentic REx: Reincarnated layers spanning 1,260m (Y=62 down to Y=-1199)
+ * (~140m per layer) with smooth 20m transition blending between adjacent layers.
  */
 public enum NaturaLayer {
-    STONE("Stone", 0, 63, "natura_stone", 0xFF9EA4AB),
-    BASALT("Basalt", 64, 127, "natura_basalt", 0xFF5D6370),
-    GRANITE("Granite", 128, 191, "natura_granite", 0xFFC2826E),
-    DIORITE("Diorite", 192, 255, "natura_diorite", 0xFFDCE0E8),
-    OBSIDIAN("Obsidian", 256, 319, "natura_obsidian", 0xFF6B4BA8),
-    MARBLE("Marble", 320, 383, "natura_marble", 0xFFF2F4FA),
-    MANTLE("Mantle", 384, 447, "natura_mantle", 0xFFD95F38),
-    OUTER_CORE("Outer Core", 448, 511, "natura_outer_core", 0xFFFF8833),
-    INNER_CORE("Inner Core", 512, 573, "natura_inner_core", 0xFFFFCC44);
+    STONE("Stone", 0, 139, "natura_stone", 0xFF9EA4AB),
+    BASALT("Basalt", 140, 279, "natura_basalt", 0xFF5D6370),
+    GRANITE("Granite", 280, 419, "natura_granite", 0xFFC2826E),
+    DIORITE("Diorite", 420, 559, "natura_diorite", 0xFFDCE0E8),
+    OBSIDIAN("Obsidian", 560, 699, "natura_obsidian", 0xFF6B4BA8),
+    MARBLE("Marble", 700, 839, "natura_marble", 0xFFF2F4FA),
+    MANTLE("Mantle", 840, 979, "natura_mantle", 0xFFD95F38),
+    OUTER_CORE("Outer Core", 980, 1119, "natura_outer_core", 0xFFFF8833),
+    INNER_CORE("Inner Core", 1120, 1261, "natura_inner_core", 0xFFFFCC44);
 
-    public static final int TRANSITION_HALF_BAND = 6; // 12m smooth blend zone
+    public static final int TRANSITION_HALF_BAND = 10; // 20m smooth blend zone
 
     private final String displayName;
     private final int minDepth;

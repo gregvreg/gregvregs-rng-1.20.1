@@ -65,7 +65,7 @@ public class ModNetworking {
                 return;
             }
             NaturaSpawnGenerator.ensureSpawnGenerated(natura);
-            player.teleport(natura, 0.5, 63.1, 23.5, 180.0f, 0.0f);
+            player.teleport(natura, 0.5, 63.1, 28.5, 180.0f, 0.0f);
             player.fallDistance = 0.0f;
             natura.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 0.9f, 1.1f);
             player.sendMessage(Text.literal("§a✦ Welcome to §eWorld 1 • Natura§a! Walk under the Great Tree to start mining!"), false);

@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/rose_beryl"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/rose_beryl"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/rose_beryl"
+                                         }
+                 }
+}

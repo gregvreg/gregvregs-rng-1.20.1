@@ -142,6 +142,26 @@ public class ModBlocks {
     public static final RareOreBlock WORLD_TREE_HEART = createExotic3D(Blocks.GOLD_BLOCK, 4.1f, 15.0f, 15);
     public static final RareOreBlock TERRANOVA_ZENITH = createExotic3D(Blocks.GOLD_BLOCK, 4.3f, 16.0f, 15);
 
+    // === WORLD 1: NATURA — 18 EXPANSION ORES ACROSS ALL 9 LAYERS ===
+    public static final RngOreBlock COPPER_QUARTZ = createStandard(Blocks.STONE, 1.8f, 4.0f, 2);
+    public static final RngOreBlock MOSS_AGATE = createStandard(Blocks.STONE, 1.9f, 5.0f, 3);
+    public static final RareOreBlock SYLVAN_PRISM = createExotic3D(Blocks.EMERALD_BLOCK, 3.3f, 10.0f, 13);
+    public static final RngOreBlock BASALT_RUBY = createStandard(Blocks.BASALT, 2.0f, 5.0f, 3);
+    public static final RngOreBlock CINDER_TOPAZ = createStandard(Blocks.BASALT, 2.2f, 6.0f, 5);
+    public static final RareOreBlock VOLCANIC_HALO = createExotic3D(Blocks.MAGMA_BLOCK, 3.5f, 12.0f, 14);
+    public static final RngOreBlock ROSE_BERYL = createStandard(Blocks.GRANITE, 2.1f, 5.0f, 4);
+    public static final RngOreBlock GRANITE_GARNET = createStandard(Blocks.GRANITE, 2.4f, 6.0f, 7);
+    public static final RareOreBlock CRIMSON_LOTUS = createExotic3D(Blocks.AMETHYST_BLOCK, 3.3f, 10.0f, 12);
+    public static final RngOreBlock IVORY_OPAL = createStandard(Blocks.DIORITE, 2.3f, 6.0f, 6);
+    public static final RareOreBlock ALABASTER_STAR = createRare3D(Blocks.QUARTZ_BLOCK, 2.8f, 8.0f, 10);
+    public static final RareOreBlock SERAPHIC_SPIRE = createExotic3D(Blocks.QUARTZ_BLOCK, 3.7f, 12.0f, 15);
+    public static final RngOreBlock AMETHYST_OBSIDIAN = createStandard(Blocks.OBSIDIAN, 2.6f, 8.0f, 6);
+    public static final RareOreBlock ABYSSAL_AMETHYST = createRare3D(Blocks.OBSIDIAN, 3.1f, 9.0f, 11);
+    public static final RareOreBlock UMBRAL_CITADEL = createExotic3D(Blocks.OBSIDIAN, 4.0f, 14.0f, 15);
+    public static final RngOreBlock GOLDEN_MARBLE = createStandard(Blocks.QUARTZ_BLOCK, 2.5f, 7.0f, 8);
+    public static final RareOreBlock OLYMPIAN_CROWN = createExotic3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 14);
+    public static final RareOreBlock AETHER_GENESIS = createExotic3D(Blocks.EMERALD_BLOCK, 4.2f, 16.0f, 15);
+
     private static FabricBlockSettings oreSettings(Block base, float hardness, float resistance, int luminance) {
         return FabricBlockSettings.copyOf(base)
                 .strength(hardness, resistance)
@@ -303,5 +323,23 @@ public class ModBlocks {
         registerBlock("gaia_monolith", GAIA_MONOLITH);
         registerBlock("world_tree_heart", WORLD_TREE_HEART);
         registerBlock("terranova_zenith", TERRANOVA_ZENITH);
+        registerBlock("copper_quartz", COPPER_QUARTZ);
+        registerBlock("moss_agate", MOSS_AGATE);
+        registerBlock("sylvan_prism", SYLVAN_PRISM);
+        registerBlock("basalt_ruby", BASALT_RUBY);
+        registerBlock("cinder_topaz", CINDER_TOPAZ);
+        registerBlock("volcanic_halo", VOLCANIC_HALO);
+        registerBlock("rose_beryl", ROSE_BERYL);
+        registerBlock("granite_garnet", GRANITE_GARNET);
+        registerBlock("crimson_lotus", CRIMSON_LOTUS);
+        registerBlock("ivory_opal", IVORY_OPAL);
+        registerBlock("alabaster_star", ALABASTER_STAR);
+        registerBlock("seraphic_spire", SERAPHIC_SPIRE);
+        registerBlock("amethyst_obsidian", AMETHYST_OBSIDIAN);
+        registerBlock("abyssal_amethyst", ABYSSAL_AMETHYST);
+        registerBlock("umbral_citadel", UMBRAL_CITADEL);
+        registerBlock("golden_marble", GOLDEN_MARBLE);
+        registerBlock("olympian_crown", OLYMPIAN_CROWN);
+        registerBlock("aether_genesis", AETHER_GENESIS);
     }
 }

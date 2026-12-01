@@ -32,6 +32,11 @@ public class RngMiningListener {
 
     public static final int SURFACE_Y = 62;
     public static final int MIN_MINE_Y = -511;
+    public static final int NATURA_MIN_MINE_Y = -1199;
+
+    public static int getMinMineY(net.minecraft.world.World world) {
+        return world != null && world.getRegistryKey().equals(ItemTeleport.NATURA_KEY) ? NATURA_MIN_MINE_Y : MIN_MINE_Y;
+    }
     private static final float BASE_CAVE_CHANCE = 1.0f / 75.0f;
     private static final Direction[] DIRECTIONS = Direction.values();
 
@@ -95,12 +100,13 @@ public class RngMiningListener {
                 }
             }
 
+            int minY = getMinMineY(serverWorld);
             // On-Exposure: collect unique unrevealed neighbors around all mined blocks
             Set<BlockPos> toReveal = new HashSet<>();
             for (BlockPos mined : minedPositions) {
                 for (Direction dir : DIRECTIONS) {
                     BlockPos neighbor = mined.offset(dir);
-                    if (neighbor.getY() > SURFACE_Y || neighbor.getY() < MIN_MINE_Y) continue;
+                    if (neighbor.getY() > SURFACE_Y || neighbor.getY() < minY) continue;
                     if (serverWorld.getBlockState(neighbor).isOf(ModBlocks.UNREVEALED_ROCK)) {
                         toReveal.add(neighbor.toImmutable());
                     }
@@ -276,8 +282,9 @@ public class RngMiningListener {
         BlockPos head = feet.up();
         int brokenCount = 0;
 
+        int minY = getMinMineY(world);
         for (BlockPos target : targets) {
-            if (target.getY() > SURFACE_Y || target.getY() < MIN_MINE_Y) continue;
+            if (target.getY() > SURFACE_Y || target.getY() < minY) continue;
             if (target.equals(feet) || target.equals(head)) continue;
 
             BlockState state = world.getBlockState(target);
@@ -349,11 +356,12 @@ public class RngMiningListener {
         if (minedPositions.isEmpty()) return 0;
 
         Random random = world.getRandom();
+        int minY = getMinMineY(world);
         Set<BlockPos> toReveal = new HashSet<>();
         for (BlockPos mined : minedPositions) {
             for (Direction dir : DIRECTIONS) {
                 BlockPos neighbor = mined.offset(dir);
-                if (neighbor.getY() > SURFACE_Y || neighbor.getY() < MIN_MINE_Y) continue;
+                if (neighbor.getY() > SURFACE_Y || neighbor.getY() < minY) continue;
                 if (world.getBlockState(neighbor).isOf(ModBlocks.UNREVEALED_ROCK)) {
                     toReveal.add(neighbor.toImmutable());
                 }

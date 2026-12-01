@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/abyssal_amethyst"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/abyssal_amethyst"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/abyssal_amethyst"
+                                         }
+                 }
+}

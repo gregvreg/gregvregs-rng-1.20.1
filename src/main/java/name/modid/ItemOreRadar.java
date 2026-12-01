@@ -48,11 +48,12 @@ public class ItemOreRadar extends Item {
         OreRegistry.OreDefinition bestOre = null;
         double bestDistSq = Double.MAX_VALUE;
 
+        int minY = RngMiningListener.getMinMineY(world);
         BlockPos.Mutable mut = new BlockPos.Mutable();
         for (int dx = -SCAN_RADIUS; dx <= SCAN_RADIUS; dx++) {
             for (int dy = -SCAN_RADIUS; dy <= SCAN_RADIUS; dy++) {
                 int y = origin.getY() + dy;
-                if (y < RngMiningListener.MIN_MINE_Y || y > RngMiningListener.SURFACE_Y) continue;
+                if (y < minY || y > RngMiningListener.SURFACE_Y) continue;
                 for (int dz = -SCAN_RADIUS; dz <= SCAN_RADIUS; dz++) {
                     int dSq = dx * dx + dy * dy + dz * dz;
                     if (dSq > SCAN_RADIUS * SCAN_RADIUS) continue;

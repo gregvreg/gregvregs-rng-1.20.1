@@ -48,8 +48,8 @@ public class ItemSurfaceRecall extends Item {
                 player.getX(), player.getY() + 1.0, player.getZ(), 35, 0.5, 0.8, 0.5, 0.15);
 
         if (inNatura) {
-            player.teleport(sw, 0.5, 63.1, 23.5, 180.0f, 0.0f);
-            sw.spawnParticles(ParticleTypes.END_ROD, 0.5, 64.5, 23.5, 25, 0.5, 0.8, 0.5, 0.08);
+            player.teleport(sw, 0.5, 63.1, 28.5, 180.0f, 0.0f);
+            sw.spawnParticles(ParticleTypes.END_ROD, 0.5, 64.5, 28.5, 25, 0.5, 0.8, 0.5, 0.08);
             player.sendMessage(Text.literal("§a✦ Recalled to the World 1 • Natura surface!"), true);
         } else {
             player.teleport(sw, 0.5, 66.0, 0.5, player.getYaw(), player.getPitch());

@@ -23,6 +23,13 @@ public class ModKeybinds {
                 "Gregvregs RNG"
         ));
 
+        KeyBinding openPortal = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.gregvregs_rng.open_portal",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_P,
+                "Gregvregs RNG"
+        ));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleHud.wasPressed()) {
                 HudOverlay.visible = !HudOverlay.visible;
@@ -30,6 +37,11 @@ public class ModKeybinds {
             while (openMenu.wasPressed()) {
                 if (client.player != null && client.currentScreen == null) {
                     client.setScreen(new RngMenuScreen());
+                }
+            }
+            while (openPortal.wasPressed()) {
+                if (client.player != null && client.currentScreen == null) {
+                    client.setScreen(new WorldSelectScreen());
                 }
             }
         });

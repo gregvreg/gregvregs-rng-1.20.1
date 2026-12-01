@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "gregvregs_rng:block/moss_agate"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

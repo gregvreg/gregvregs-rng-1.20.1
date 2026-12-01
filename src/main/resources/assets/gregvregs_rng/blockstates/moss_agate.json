@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/moss_agate"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/moss_agate"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/moss_agate"
+                                         }
+                 }
+}

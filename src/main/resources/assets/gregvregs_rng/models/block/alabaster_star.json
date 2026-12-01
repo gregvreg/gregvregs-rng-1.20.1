@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "gregvregs_rng:block/alabaster_star"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

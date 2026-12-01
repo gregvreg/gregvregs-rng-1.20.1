@@ -1,0 +1,6 @@
+{
+    "textures":  {
+                     "all":  "gregvregs_rng:block/cinder_topaz"
+                 },
+    "parent":  "minecraft:block/cube_all"
+}

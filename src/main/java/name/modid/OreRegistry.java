@@ -181,20 +181,45 @@ public class OreRegistry {
                 EnumSet.noneOf(MineLayer.class), EnumSet.of(CaveType.GILDED), false,
                 "Blinding golden wings unfurl across the gilded vault as an ancient sovereign descends..."));
 
-        // === WORLD 1: NATURA SIGNATURE ORES (10) ===
-        // Mapped to equivalent depth bands so they roll in Natura (and show in Encyclopedia)
-        addNatura(staging, "amber_shard", "Amber Shard", ModBlocks.AMBER_SHARD, OreTier.COMMON, 12.0, 0xFFFFB833, EnumSet.of(MineLayer.MOON_STONE), null);
-        addNatura(staging, "emerald_vein", "Emerald Vein", ModBlocks.EMERALD_VEIN, OreTier.UNCOMMON, 65.0, 0xFF32E678, EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), null);
-        addNatura(staging, "jade_lotus", "Jade Lotus", ModBlocks.JADE_LOTUS, OreTier.RARE, 260.0, 0xFF55FFB8, EnumSet.of(MineLayer.MOON_MANTLE), null);
-        addNatura(staging, "obsidian_heart", "Obsidian Heart", ModBlocks.OBSIDIAN_HEART, OreTier.MASTER, 1_300.0, 0xFF8C47FF, EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE), null);
-        addNatura(staging, "marble_seraph", "Marble Seraph", ModBlocks.MARBLE_SERAPH, OreTier.SURREAL, 4_400.0, 0xFFF5F0FF, EnumSet.of(MineLayer.MOON_CORE), null);
-        addNatura(staging, "magma_titan", "Magma Titan", ModBlocks.MAGMA_TITAN, OreTier.MYTHIC, 16_000.0, 0xFFFF6622, EnumSet.of(MineLayer.MOON_CORE, MineLayer.ROCC), null);
-        addNatura(staging, "verdant_crown", "Verdant Crown", ModBlocks.VERDANT_CROWN, OreTier.EXOTIC, 58_000.0, 0xFF42FF85, EnumSet.of(MineLayer.MOON_STONE, MineLayer.MOON_MANTLE), null);
-        addNatura(staging, "gaia_monolith", "Gaia Monolith", ModBlocks.GAIA_MONOLITH, OreTier.UNFATHOMABLE, 3_400_000.0, 0xFF4DFF9E, EnumSet.of(MineLayer.MOON_MANTLE, MineLayer.MOON_CORE),
+        // === WORLD 1: NATURA SIGNATURE ORES (28 across all 9 layers!) ===
+        addNatura(staging, "copper_quartz", "Copper Quartz", ModBlocks.COPPER_QUARTZ, OreTier.COMMON, 9.0, 0xFFE08A4B, EnumSet.of(NaturaLayer.STONE), null);
+        addNatura(staging, "amber_shard", "Amber Shard", ModBlocks.AMBER_SHARD, OreTier.COMMON, 14.0, 0xFFFFB833, EnumSet.of(NaturaLayer.STONE, NaturaLayer.BASALT), null);
+        addNatura(staging, "moss_agate", "Moss Agate", ModBlocks.MOSS_AGATE, OreTier.UNCOMMON, 48.0, 0xFF47C96B, EnumSet.of(NaturaLayer.STONE), null);
+        addNatura(staging, "emerald_vein", "Emerald Vein", ModBlocks.EMERALD_VEIN, OreTier.UNCOMMON, 65.0, 0xFF32E678, EnumSet.of(NaturaLayer.STONE, NaturaLayer.BASALT), null);
+        addNatura(staging, "verdant_crown", "Verdant Crown", ModBlocks.VERDANT_CROWN, OreTier.EXOTIC, 58_000.0, 0xFF42FF85, EnumSet.of(NaturaLayer.STONE, NaturaLayer.BASALT), null);
+        addNatura(staging, "sylvan_prism", "Sylvan Prism", ModBlocks.SYLVAN_PRISM, OreTier.EXQUISITE, 145_000.0, 0xFF80FFB2, EnumSet.of(NaturaLayer.STONE), null);
+
+        addNatura(staging, "basalt_ruby", "Basalt Ruby", ModBlocks.BASALT_RUBY, OreTier.COMMON, 18.0, 0xFFE63956, EnumSet.of(NaturaLayer.BASALT), null);
+        addNatura(staging, "cinder_topaz", "Cinder Topaz", ModBlocks.CINDER_TOPAZ, OreTier.RARE, 210.0, 0xFFFFA033, EnumSet.of(NaturaLayer.BASALT), null);
+        addNatura(staging, "volcanic_halo", "Volcanic Halo", ModBlocks.VOLCANIC_HALO, OreTier.TRANSCENDENT, 390_000.0, 0xFFFF5E26, EnumSet.of(NaturaLayer.BASALT, NaturaLayer.MANTLE), null);
+
+        addNatura(staging, "rose_beryl", "Rose Beryl", ModBlocks.ROSE_BERYL, OreTier.UNCOMMON, 70.0, 0xFFFF85B8, EnumSet.of(NaturaLayer.GRANITE), null);
+        addNatura(staging, "jade_lotus", "Jade Lotus", ModBlocks.JADE_LOTUS, OreTier.RARE, 260.0, 0xFF55FFB8, EnumSet.of(NaturaLayer.GRANITE, NaturaLayer.DIORITE), null);
+        addNatura(staging, "granite_garnet", "Granite Garnet", ModBlocks.GRANITE_GARNET, OreTier.MASTER, 950.0, 0xFFD93B52, EnumSet.of(NaturaLayer.GRANITE), null);
+        addNatura(staging, "crimson_lotus", "Crimson Lotus", ModBlocks.CRIMSON_LOTUS, OreTier.EXOTIC, 62_000.0, 0xFFFF427A, EnumSet.of(NaturaLayer.GRANITE), null);
+
+        addNatura(staging, "ivory_opal", "Ivory Opal", ModBlocks.IVORY_OPAL, OreTier.RARE, 290.0, 0xFFF2ECE1, EnumSet.of(NaturaLayer.DIORITE), null);
+        addNatura(staging, "alabaster_star", "Alabaster Star", ModBlocks.ALABASTER_STAR, OreTier.SURREAL, 4_100.0, 0xFFFFFAE6, EnumSet.of(NaturaLayer.DIORITE), null);
+        addNatura(staging, "seraphic_spire", "Seraphic Spire", ModBlocks.SERAPHIC_SPIRE, OreTier.ENIGMATIC, 1_250_000.0, 0xFFFFF4C2, EnumSet.of(NaturaLayer.DIORITE, NaturaLayer.MARBLE), null);
+
+        addNatura(staging, "amethyst_obsidian", "Amethyst Obsidian", ModBlocks.AMETHYST_OBSIDIAN, OreTier.RARE, 340.0, 0xFFA85CFF, EnumSet.of(NaturaLayer.OBSIDIAN), null);
+        addNatura(staging, "obsidian_heart", "Obsidian Heart", ModBlocks.OBSIDIAN_HEART, OreTier.MASTER, 1_300.0, 0xFF8C47FF, EnumSet.of(NaturaLayer.OBSIDIAN), null);
+        addNatura(staging, "abyssal_amethyst", "Abyssal Amethyst", ModBlocks.ABYSSAL_AMETHYST, OreTier.MYTHIC, 14_500.0, 0xFFBA6BFF, EnumSet.of(NaturaLayer.OBSIDIAN), null);
+        addNatura(staging, "umbral_citadel", "Umbral Citadel", ModBlocks.UMBRAL_CITADEL, OreTier.UNFATHOMABLE, 3_700_000.0, 0xFF9E47FF, EnumSet.of(NaturaLayer.OBSIDIAN),
+                "A shadowy fortress of fractured obsidian materializes out of the pitch-black depths...");
+
+        addNatura(staging, "golden_marble", "Golden Marble", ModBlocks.GOLDEN_MARBLE, OreTier.MASTER, 1_400.0, 0xFFFFDE66, EnumSet.of(NaturaLayer.MARBLE), null);
+        addNatura(staging, "marble_seraph", "Marble Seraph", ModBlocks.MARBLE_SERAPH, OreTier.SURREAL, 4_400.0, 0xFFF5F0FF, EnumSet.of(NaturaLayer.MARBLE), null);
+        addNatura(staging, "olympian_crown", "Olympian Crown", ModBlocks.OLYMPIAN_CROWN, OreTier.TRANSCENDENT, 470_000.0, 0xFFFFE670, EnumSet.of(NaturaLayer.MARBLE), null);
+        addNatura(staging, "gaia_monolith", "Gaia Monolith", ModBlocks.GAIA_MONOLITH, OreTier.UNFATHOMABLE, 3_400_000.0, 0xFF4DFF9E, EnumSet.of(NaturaLayer.MARBLE, NaturaLayer.MANTLE),
                 "Ancient roots surge upward from the depths as the earth itself awakens...");
-        addNatura(staging, "world_tree_heart", "World Tree Heart", ModBlocks.WORLD_TREE_HEART, OreTier.OTHERWORLDLY, 8_600_000.0, 0xFFFFD84D, EnumSet.of(MineLayer.MOON_CORE, MineLayer.ROCC),
+
+        addNatura(staging, "magma_titan", "Magma Titan", ModBlocks.MAGMA_TITAN, OreTier.MYTHIC, 16_000.0, 0xFFFF6622, EnumSet.of(NaturaLayer.MANTLE, NaturaLayer.OUTER_CORE), null);
+        addNatura(staging, "world_tree_heart", "World Tree Heart", ModBlocks.WORLD_TREE_HEART, OreTier.OTHERWORLDLY, 8_600_000.0, 0xFFFFD84D, EnumSet.of(NaturaLayer.MANTLE, NaturaLayer.OUTER_CORE),
                 "Golden leaves rain through solid stone as the Heart of the World Tree pulses...");
-        addNatura(staging, "terranova_zenith", "Terranova Zenith", ModBlocks.TERRANOVA_ZENITH, OreTier.ZENITH, 22_000_000.0, 0xFFFF8C26, EnumSet.of(MineLayer.ROCC),
+        addNatura(staging, "aether_genesis", "Aether Genesis", ModBlocks.AETHER_GENESIS, OreTier.IMAGINARY, 17_500_000.0, 0xFF70FFCC, EnumSet.of(NaturaLayer.OUTER_CORE, NaturaLayer.INNER_CORE),
+                "Pure emerald light rewrites the bedrock beneath you as creation itself begins anew...");
+        addNatura(staging, "terranova_zenith", "Terranova Zenith", ModBlocks.TERRANOVA_ZENITH, OreTier.ZENITH, 22_000_000.0, 0xFFFF8C26, EnumSet.of(NaturaLayer.INNER_CORE),
                 "The planetary core fractures into a blazing golden sun beneath the roots of Natura...");
 
         // Sort rollable ores rarest -> most common for Encyclopedia & HUD ordering
@@ -229,16 +254,14 @@ public class OreRegistry {
         registerBase("natura_inner_core", "Inner Core", ModBlocks.NATURA_INNER_CORE, 0xFFFFCC44, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false);
     }
 
-    private static final Set<String> NATURA_EXCLUSIVE_IDS = Set.of(
-            "amber_shard", "emerald_vein", "jade_lotus", "obsidian_heart", "marble_seraph",
-            "magma_titan", "verdant_crown", "gaia_monolith", "world_tree_heart", "terranova_zenith"
-    );
+    private static final Map<String, Set<NaturaLayer>> NATURA_ORE_LAYERS = new HashMap<>();
 
     private static void addNatura(
             List<OreDefinition> list, String id, String name, RngOreBlock block,
-            OreTier tier, double rarity, int color, Set<MineLayer> depthBands, String customMsg
+            OreTier tier, double rarity, int color, Set<NaturaLayer> naturaLayers, String customMsg
     ) {
-        list.add(new OreDefinition(id, name, block, tier, rarity, color, depthBands, EnumSet.noneOf(CaveType.class), false, customMsg));
+        NATURA_ORE_LAYERS.put(id, naturaLayers);
+        list.add(new OreDefinition(id, name, block, tier, rarity, color, EnumSet.noneOf(MineLayer.class), EnumSet.noneOf(CaveType.class), false, customMsg));
     }
 
     private static void add(
@@ -279,7 +302,7 @@ public class OreRegistry {
 
         for (OreDefinition ore : ROLLABLE_ORES) {
             if (ore.isCaveExclusive()) continue;
-            if (NATURA_EXCLUSIVE_IDS.contains(ore.id())) continue;
+            if (NATURA_ORE_LAYERS.containsKey(ore.id())) continue;
             if (!ore.layers().contains(layer)) continue;
 
             double chance = Math.min(0.85, layerLuck / ore.baseRarity());
@@ -299,14 +322,17 @@ public class OreRegistry {
 
     public static RolledOre rollNaturaLayerOre(Random random, int depth, float layerLuck, float variantLuckMultiplier) {
         NaturaLayer nLayer = NaturaLayer.sampleLayerAtDepth(depth, random);
-        MineLayer depthBand = MineLayer.atDepth(depth);
         OreDefinition best = null;
 
         for (OreDefinition ore : ROLLABLE_ORES) {
             if (ore.isCaveExclusive()) continue;
-            if (!ore.layers().contains(depthBand)) continue;
-            // In Natura: roll all Natura exclusives + Exotic+ cosmic ores for huge variety!
-            if (!NATURA_EXCLUSIVE_IDS.contains(ore.id()) && ore.tier().ordinal() < OreTier.EXOTIC.ordinal()) {
+            Set<NaturaLayer> nlSet = NATURA_ORE_LAYERS.get(ore.id());
+            if (nlSet != null) {
+                if (!nlSet.contains(nLayer)) continue;
+            } else if (ore.tier().ordinal() >= OreTier.OTHERWORLDLY.ordinal()) {
+                // Allow cross-world Otherworldly/Imaginary cosmic guests in deep Natura layers (Obsidian+)
+                if (nLayer.ordinal() < NaturaLayer.OBSIDIAN.ordinal()) continue;
+            } else {
                 continue;
             }
 

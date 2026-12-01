@@ -84,9 +84,8 @@ public class WorldSelectScreen extends Screen {
         context.drawItem(new ItemStack(Items.OAK_SAPLING), c1x + 8, c1y + 10);
         context.drawTextWithShadow(textRenderer, "§a§lWORLD 1 • NATURA", c1x + 28, c1y + 10, 0xFF55FF99);
         context.drawTextWithShadow(textRenderer, "§7The Great World Tree", c1x + 28, c1y + 21, 0xFFAAAAAA);
-        context.drawTextWithShadow(textRenderer, "§f• 9 Layers: §aStone §7→ §cInner Core", c1x + 8, c1y + 38, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer, "§f• Depth: §e573m §7| §fMine under the Tree!", c1x + 8, c1y + 50, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer, "§f• Signature Ores: §dWorld Tree Heart§7, §bTerranova", c1x + 8, c1y + 62, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer, "§f• 9 Deep Layers", c1x + 8, c1y + 42, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer, "§f• Depth: §e1,260m", c1x + 8, c1y + 56, 0xFFFFFFFF);
 
         // === CARD 2: SUBWORLD 1 • LUNA REFUGE ===
         int c2x = left + 216, c2y = top + 34;
@@ -96,14 +95,13 @@ public class WorldSelectScreen extends Screen {
         context.drawItem(new ItemStack(ModBlocks.MOON_STONE), c2x + 8, c2y + 10);
         context.drawTextWithShadow(textRenderer, "§b§lSUBWORLD 1 • LUNA REFUGE", c2x + 28, c2y + 10, 0xFF66CCFF);
         context.drawTextWithShadow(textRenderer, "§7Lunar Mining Outpost", c2x + 28, c2y + 21, 0xFFAAAAAA);
-        context.drawTextWithShadow(textRenderer, "§f• 4 Layers: §7Moon Stone §7→ §5Rocc", c2x + 8, c2y + 38, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer, "§f• Depth: §e573m §7| §d4 Themed Caves", c2x + 8, c2y + 50, 0xFFFFFFFF);
-        context.drawTextWithShadow(textRenderer, "§f• Signature Ores: §bInfinictrite§7, §aZenith Core", c2x + 8, c2y + 62, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer, "§f• 4 Deep Layers", c2x + 8, c2y + 42, 0xFFFFFFFF);
+        context.drawTextWithShadow(textRenderer, "§f• Depth: §e573m", c2x + 8, c2y + 56, 0xFFFFFFFF);
 
         // === UPCOMING WORLDS ROW ===
-        drawUpcomingCard(context, left + 12, top + 148, 130, 68, "§9WORLD 2 • CAVERNA", "Slate → Void", 0xFF4466AA);
-        drawUpcomingCard(context, left + 147, top + 148, 130, 68, "§2WORLD 0 • DIGITA", "Steel → Twilement", 0xFF33AA77);
-        drawUpcomingCard(context, left + 282, top + 148, 130, 68, "§5SUBWORLD 2 • FARLIGHT", "Space Rock → ???", 0xFF8855CC);
+        drawUpcomingCard(context, left + 12, top + 148, 130, 68, "§9WORLD 2 • CAVERNA", "6 Deep Layers", 0xFF4466AA);
+        drawUpcomingCard(context, left + 147, top + 148, 130, 68, "§2WORLD 0 • DIGITA", "6 Deep Layers", 0xFF33AA77);
+        drawUpcomingCard(context, left + 282, top + 148, 130, 68, "§5SUBWORLD 2 • FARLIGHT", "5 Deep Layers", 0xFF8855CC);
 
         super.render(context, mouseX, mouseY, delta);
     }

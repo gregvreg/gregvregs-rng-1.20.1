@@ -1,0 +1,13 @@
+{
+    "variants":  {
+                     "variant=normal":  {
+                                            "model":  "gregvregs_rng:block/umbral_citadel"
+                                        },
+                     "variant=spectral":  {
+                                              "model":  "gregvregs_rng:block/umbral_citadel"
+                                          },
+                     "variant=ionized":  {
+                                             "model":  "gregvregs_rng:block/umbral_citadel"
+                                         }
+                 }
+}
