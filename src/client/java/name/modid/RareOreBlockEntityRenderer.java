@@ -166,6 +166,18 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "aether_genesis" -> renderAetherGenesis(matrices, consumer, time, pulse);
             case "terranova_zenith" -> renderTerranovaZenith(matrices, consumer, time, pulse);
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
+            case "sylvan_monolith" -> renderSylvanMonolith(matrices, consumer, time, pulse);
+            case "pyroclasm_heart" -> renderPyroclasmHeart(matrices, consumer, time, pulse);
+            case "crimson_sanctum" -> renderCrimsonSanctum(matrices, consumer, time, pulse);
+            case "ivory_ascension" -> renderIvoryAscension(matrices, consumer, time, pulse);
+            case "tectonic_core" -> renderTectonicCore(matrices, consumer, time, pulse);
+            case "solar_crucible" -> renderSolarCrucible(matrices, consumer, time, pulse);
+            case "core_cataclysm" -> renderCoreCataclysm(matrices, consumer, time, pulse);
+            case "hyperion_eclipse" -> renderHyperionEclipse(matrices, consumer, time, pulse);
+            case "solaris_imperium" -> renderSolarisImperium(matrices, consumer, time, pulse);
+            case "amethyst_sanctum" -> renderAmethystSanctum(matrices, consumer, time, pulse);
+            case "prism_singularity" -> renderPrismSingularity(matrices, consumer, time, pulse);
+            case "aurelian_vault" -> renderAurelianVault(matrices, consumer, time, pulse);
             default -> renderColoredSculpture(matrices, consumer, time, pulse, r, g, b, hiR, hiG, hiB);
         }
 
@@ -1191,6 +1203,412 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             matrices.pop();
         }
         matrices.pop();
+    }
+
+    // =========================================================================
+    // v2.4.1 — 12 COMPLETELY UNIQUE BESPOKE 3D SCULPTURES (UNFATHOMABLE & OTHERWORLDLY)
+    // =========================================================================
+
+    // 1. SYLVAN MONOLITH — Ancient Living Emerald Rune Obelisk & Spiraling Vine Canopy
+    private static void renderSylvanMonolith(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.35f));
+        // Tapered stepped living stone-emerald obelisk (7 blocks tall!)
+        drawTranslucentBox(m, vc, 0.85f, 1.4f, 0.85f, 0.10f, 0.45f, 0.25f, 0.65f);
+        m.push(); m.translate(0, 1.85, 0);
+        drawTranslucentBox(m, vc, 0.62f, 1.2f, 0.62f, 0.15f, 0.85f, 0.45f, 0.72f); m.pop();
+        m.push(); m.translate(0, 3.15, 0);
+        drawTranslucentBox(m, vc, 0.32f, 0.8f, 0.32f, 0.65f, 1.0f, 0.80f, 0.82f); m.pop();
+        // 4 spiraling emerald vine ribbons climbing around the obelisk
+        for (int v = 0; v < 4; v++) {
+            float baseAng = v * (float) (Math.PI * 0.5);
+            for (int step = 0; step < 12; step++) {
+                float frac = step / 11.0f;
+                float ang = baseAng + frac * 4.2f + t * 0.9f;
+                float rad = 1.65f - frac * 0.65f;
+                float y = -2.2f + frac * 5.2f;
+                m.push();
+                m.translate(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+                m.multiply(RotationAxis.POSITIVE_Y.rotation(-ang));
+                drawTranslucentBox(m, vc, 0.18f, 0.32f, 0.18f, 0.22f, 0.98f, 0.52f, 0.70f);
+                m.pop();
+            }
+        }
+        // Floating emerald leaf canopy crown at top
+        for (int i = 0; i < 6; i++) {
+            float a = i * (float) (Math.PI / 3.0) - t * 0.5f;
+            m.push();
+            m.translate(Math.cos(a) * 1.9, 2.75 + Math.sin(t * 2.0f + i) * 0.2, Math.sin(a) * 1.9);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(-a));
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(22f));
+            drawTranslucentBox(m, vc, 0.95f, 0.12f, 0.45f, 0.30f, 1.0f, 0.58f, 0.62f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 2. PYROCLASM HEART — Jagged Obsidian Ribcage & Violently Pulsing Molten Lava Heart
+    private static void renderPyroclasmHeart(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float beat = 1.0f + (float) Math.pow(Math.max(0, Math.sin(t * 3.8f)), 4) * 0.32f;
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // Blazing pulsing lava heart core
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.7f));
+        drawTranslucentBox(m, vc, 0.95f * beat, 1.15f * beat, 0.95f * beat, 1.0f, 0.28f, 0.08f, 0.85f);
+        drawTranslucentCube(m, vc, 0.65f * beat, 1.0f, 0.88f, 0.35f, 0.92f);
+        m.pop();
+        // 6 jagged dark-basalt volcanic ribcage jaws curving around the heart
+        for (int i = 0; i < 6; i++) {
+            float a = i * (float) (Math.PI / 3.0) + t * 0.3f;
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(2.15f * pulse, 0, 0);
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(18f * (float) Math.sin(t * 2.0f + i)));
+            drawTranslucentBox(m, vc, 0.28f, 2.1f, 0.42f, 0.16f, 0.09f, 0.12f, 0.82f);
+            // Molten lava vein inside each rib
+            m.translate(-0.18, 0, 0);
+            drawTranslucentBox(m, vc, 0.12f, 1.75f, 0.16f, 1.0f, 0.45f, 0.10f, 0.75f);
+            m.pop();
+        }
+        // Erupting magma plumes shooting upward & outward
+        for (int p = 0; p < 8; p++) {
+            float a = p * (float) (Math.PI * 0.25) - t * 1.1f;
+            float rise = ((t * 1.8f + p * 0.4f) % 1.0f);
+            float r = 0.8f + rise * 2.6f;
+            float y = -0.5f + (float) Math.sin(rise * Math.PI) * 3.4f;
+            m.push();
+            m.translate(Math.cos(a) * r, y, Math.sin(a) * r);
+            drawTranslucentCube(m, vc, 0.24f * (1.2f - rise), 1.0f, 0.55f, 0.12f, 0.78f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 3. CRIMSON SANCTUM — Blooming 8-Petal Scarlet Lotus Shrine
+    private static void renderCrimsonSanctum(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float bloom = 32f + (float) Math.sin(t * 1.4f) * 14f;
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.4f));
+        // Levitating golden-rose crystal stamen at center
+        m.push();
+        m.translate(0, 0.6 + Math.sin(t * 2.5f) * 0.25, 0);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(-t * 1.6f));
+        drawTranslucentBox(m, vc, 0.45f * pulse, 1.55f * pulse, 0.45f * pulse, 1.0f, 0.85f, 0.55f, 0.86f);
+        m.pop();
+        // Outer tier: 8 wide translucent crimson lotus petals opening & breathing
+        for (int i = 0; i < 8; i++) {
+            float a = i * (float) (Math.PI * 0.25);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(1.35, -0.4, 0);
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-bloom));
+            drawTranslucentBox(m, vc, 0.14f, 1.95f, 0.78f, 1.0f, 0.16f, 0.42f, 0.62f);
+            m.translate(0, 1.1, 0);
+            drawTranslucentBox(m, vc, 0.10f, 0.95f, 0.48f, 1.0f, 0.65f, 0.80f, 0.72f);
+            m.pop();
+        }
+        // Inner tier: 8 steeper rose petals offset by 22.5 deg
+        for (int i = 0; i < 8; i++) {
+            float a = i * (float) (Math.PI * 0.25) + (float) (Math.PI / 8.0);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(0.85, -0.1, 0);
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-(bloom * 0.55f)));
+            drawTranslucentBox(m, vc, 0.12f, 1.45f, 0.52f, 1.0f, 0.40f, 0.65f, 0.70f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 4. IVORY ASCENSION — Seraphic 6-Winged Angelic Gate & Triple Golden Halo
+    private static void renderIvoryAscension(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float flap = (float) Math.sin(t * 2.4f) * 20f;
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.32f));
+        // Towering alabaster ascension arch gate (2 pillars + lintel)
+        m.push(); m.translate(-1.35, 0.2, 0); drawTranslucentBox(m, vc, 0.28f, 2.85f, 0.28f, 0.98f, 0.96f, 0.88f, 0.78f); m.pop();
+        m.push(); m.translate(1.35, 0.2, 0);  drawTranslucentBox(m, vc, 0.28f, 2.85f, 0.28f, 0.98f, 0.96f, 0.88f, 0.78f); m.pop();
+        m.push(); m.translate(0, 3.05, 0);    drawTranslucentBox(m, vc, 1.85f, 0.30f, 0.36f, 1.0f, 0.92f, 0.55f, 0.85f); m.pop();
+        // Radiant ivory portal beam inside gate
+        drawTranslucentBox(m, vc, 0.95f, 2.55f, 0.08f, 1.0f, 1.0f, 0.94f, 0.34f);
+        // 3 pairs of flapping seraphic wings (6 wings!)
+        for (int tier = 0; tier < 3; tier++) {
+            float yOff = -0.8f + tier * 1.15f;
+            float span = 2.6f - tier * 0.35f;
+            for (int side : new int[]{-1, 1}) {
+                m.push();
+                m.translate(side * 1.45, yOff, 0);
+                m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(side * (18f + flap)));
+                m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(side * (-15f + tier * 12f)));
+                drawTranslucentBox(m, vc, span * 0.5f, 0.38f, 0.10f, 1.0f, 0.98f, 0.90f, 0.72f);
+                m.translate(side * span * 0.45, 0.18, 0);
+                drawTranslucentBox(m, vc, span * 0.35f, 0.22f, 0.08f, 1.0f, 0.90f, 0.48f, 0.65f);
+                m.pop();
+            }
+        }
+        m.pop();
+        // Triple radiant golden halo crowning the top
+        m.push(); m.translate(0, 3.4, 0);
+        drawOrbitalRing(m, vc, t * 1.2f, 0f, 1.65f * pulse, 0.12f, 1.0f, 0.92f, 0.45f, 0.72f);
+        drawOrbitalRing(m, vc, -t * 0.9f, 18f, 2.15f, 0.09f, 1.0f, 1.0f, 0.92f, 0.55f);
+        m.pop();
+    }
+
+    // 5. TECTONIC CORE — 6 Grinding Planetary Crust Slabs & Incandescent Dynamo
+    private static void renderTectonicCore(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // Blazing incandescent white-orange dynamo sphere core
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 1.4f));
+        m.multiply(RotationAxis.POSITIVE_X.rotation(t * 0.9f));
+        drawTranslucentCube(m, vc, 1.05f * pulse, 1.0f, 0.55f, 0.14f, 0.85f);
+        drawTranslucentCube(m, vc, 0.65f, 1.0f, 0.95f, 0.75f, 0.92f);
+        m.pop();
+        // 6 massive planetary crust slabs shifting & grinding on 3D axes
+        float[][] axes = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
+        for (int i = 0; i < 6; i++) {
+            float shift = 2.05f + (float) Math.sin(t * 2.2f + i * 1.1f) * 0.55f;
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.35f));
+            m.translate(axes[i][0] * shift, axes[i][1] * shift, axes[i][2] * shift);
+            float hx = axes[i][0] != 0 ? 0.32f : 1.35f;
+            float hy = axes[i][1] != 0 ? 0.32f : 1.35f;
+            float hz = axes[i][2] != 0 ? 0.32f : 1.35f;
+            drawTranslucentBox(m, vc, hx, hy, hz, 0.24f, 0.15f, 0.12f, 0.78f);
+            // Glowing magma rim on each tectonic slab
+            drawTranslucentBox(m, vc, hx * 0.75f, hy * 0.75f, hz * 0.75f, 1.0f, 0.48f, 0.15f, 0.55f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 6. SOLAR CRUCIBLE — Alchemical Golden Furnace Chalice, 3 Gyro Rings & Twin Plasma Jets
+    private static void renderSolarCrucible(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // Blazing twin vertical solar jets (8 blocks tall!)
+        drawTranslucentBox(m, vc, 0.38f * pulse, 3.85f, 0.38f * pulse, 1.0f, 0.72f, 0.15f, 0.52f);
+        drawTranslucentBox(m, vc, 0.18f, 4.15f, 0.18f, 1.0f, 0.98f, 0.80f, 0.82f);
+        // Floating golden furnace bowl (octagon of angled chalice plates)
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.6f));
+        for (int i = 0; i < 8; i++) {
+            float a = i * (float) (Math.PI * 0.25);
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(1.55, -0.4, 0);
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-25f));
+            drawTranslucentBox(m, vc, 0.18f, 1.35f, 0.65f, 0.95f, 0.68f, 0.15f, 0.72f);
+            m.pop();
+        }
+        m.pop();
+        m.pop();
+        // 3 nested counter-rotating gyroscopic flame rings
+        drawOrbitalRing(m, vc, t * 1.5f, 25f, 2.35f * pulse, 0.16f, 1.0f, 0.78f, 0.22f, 0.65f);
+        drawOrbitalRing(m, vc, -t * 1.8f, -55f, 2.85f, 0.14f, 1.0f, 0.45f, 0.10f, 0.58f);
+        drawOrbitalRing(m, vc, t * 2.1f, 80f, 3.25f, 0.10f, 1.0f, 0.95f, 0.60f, 0.52f);
+    }
+
+    // 7. CORE CATACLYSM — Jagged Crimson-Black Reality Rift & 8 Imploding Fracture Monoliths
+    private static void renderCoreCataclysm(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float implode = 1.0f - (float) Math.abs(Math.sin(t * 2.6f)) * 0.45f;
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        // Pitch-black jagged dimensional rift slash at center
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.5f));
+        m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(18f));
+        drawTranslucentBox(m, vc, 0.35f, 3.2f * pulse, 0.16f, 0.05f, 0.01f, 0.04f, 0.94f);
+        drawTranslucentBox(m, vc, 0.62f * pulse, 3.45f, 0.08f, 1.0f, 0.12f, 0.28f, 0.55f);
+        m.pop();
+        // 8 huge fractured crimson monolith shards slamming inward & rebounding
+        for (int i = 0; i < 8; i++) {
+            float a = i * (float) (Math.PI * 0.25) + t * 0.65f;
+            float elev = ((i % 2 == 0) ? 1.15f : -1.15f) * implode;
+            float rad = (1.85f + 1.45f * implode);
+            m.push();
+            m.translate(Math.cos(a) * rad, elev, Math.sin(a) * rad);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(-a));
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(i % 2 == 0 ? 45f : -45f));
+            drawTranslucentBox(m, vc, 0.95f, 0.28f, 0.28f, 1.0f, 0.18f, 0.32f, 0.78f);
+            drawTranslucentBox(m, vc, 0.55f, 0.14f, 0.14f, 1.0f, 0.85f, 0.90f, 0.88f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 8. HYPERION ECLIPSE (OTHERWORLDLY ~15x15!) — Colossal Pitch-Black Eclipse Disc & 12-Ray Solar Corona
+    private static void renderHyperionEclipse(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.30f));
+        // Massive pitch-black eclipse void core
+        drawTranslucentCube(m, vc, 1.35f, 0.03f, 0.01f, 0.02f, 0.96f);
+        // Blazing golden-orange corona halo frame
+        drawTranslucentBox(m, vc, 1.68f * pulse, 1.68f * pulse, 0.25f, 1.0f, 0.55f, 0.10f, 0.58f);
+        // 12 sweeping solar flare corona rays radiating out like a blazing eclipse!
+        for (int i = 0; i < 12; i++) {
+            float a = i * (float) (Math.PI / 6.0) + t * 0.45f;
+            float rayLen = (i % 2 == 0 ? 2.85f : 2.05f) * pulse;
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Z.rotation(a));
+            m.translate(1.55 + rayLen * 0.45, 0, 0);
+            drawTranslucentBox(m, vc, rayLen * 0.5f, 0.18f, 0.16f, 1.0f, 0.72f, 0.18f, 0.74f);
+            drawTranslucentBox(m, vc, rayLen * 0.32f, 0.08f, 0.22f, 1.0f, 0.98f, 0.75f, 0.85f);
+            m.pop();
+        }
+        // Twin counter-orbiting eclipse moons
+        for (int k = 0; k < 2; k++) {
+            float ang = t * 1.1f + k * (float) Math.PI;
+            m.push();
+            m.translate(Math.cos(ang) * 3.35, Math.sin(ang * 2.0f) * 0.65, Math.sin(ang) * 3.35);
+            drawTranslucentCube(m, vc, 0.48f, 0.06f, 0.03f, 0.05f, 0.92f);
+            drawTranslucentCube(m, vc, 0.64f * pulse, 1.0f, 0.65f, 0.15f, 0.42f);
+            m.pop();
+        }
+        m.pop();
+        drawOrbitalRing(m, vc, t * 0.8f, 15f, 3.1f * pulse, 0.22f, 1.0f, 0.55f, 0.12f, 0.65f);
+        drawOrbitalRing(m, vc, -t * 1.2f, -70f, 3.65f, 0.16f, 1.0f, 0.90f, 0.40f, 0.52f);
+    }
+
+    // 9. SOLARIS IMPERIUM (OTHERWORLDLY ~15x15!) — Monumental 8-Spire Imperial Golden Sun-Crown Cathedral
+    private static void renderSolarisImperium(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.35f));
+        // Radiating golden astrolabe sun-dial floor disc
+        drawTranslucentBox(m, vc, 3.4f * pulse, 0.10f, 3.4f * pulse, 1.0f, 0.88f, 0.28f, 0.32f);
+        // Blazing imperial sun throne crystal core
+        m.push();
+        m.translate(0, 0.4 + Math.sin(t * 1.8f) * 0.22, 0);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(-t * 1.2f));
+        drawTranslucentBox(m, vc, 0.85f * pulse, 1.75f * pulse, 0.85f * pulse, 1.0f, 0.96f, 0.55f, 0.85f);
+        drawTranslucentCube(m, vc, 1.25f, 1.0f, 0.82f, 0.15f, 0.36f);
+        m.pop();
+        // 8 towering Imperial Crown Spires forming a colossal golden crown!
+        for (int i = 0; i < 8; i++) {
+            float a = i * (float) (Math.PI * 0.25);
+            float h = (i % 2 == 0) ? 2.65f : 1.85f;
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.translate(2.45, h * 0.35f, 0);
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-14f));
+            drawTranslucentBox(m, vc, 0.22f, h, 0.34f, 1.0f, 0.86f, 0.22f, 0.78f);
+            // Floating crown jewel above each spire tip
+            m.translate(0, h + 0.45, 0);
+            drawTranslucentCube(m, vc, 0.28f * pulse, 1.0f, 1.0f, 0.92f, 0.90f);
+            m.pop();
+        }
+        m.pop();
+        // Giant celestial crown halo + orbiting solar sceptres
+        m.push(); m.translate(0, 2.2, 0);
+        drawOrbitalRing(m, vc, t * 0.9f, 0f, 2.85f * pulse, 0.20f, 1.0f, 0.92f, 0.35f, 0.72f);
+        m.pop();
+        drawOrbitingShards(m, vc, -t * 1.1f, 8, 3.45f, 0.9f, 0.20f, 0.85f, 1.0f, 0.96f, 0.62f, 0.75f);
+    }
+
+    // 10. AMETHYST SANCTUM (Geode Cave — Unfathomable) — 4 Arched Geode Cathedral Ribs & Resonant Crystal Choir
+    private static void renderAmethystSanctum(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.4f));
+        // Split-geode resonant crystal choir hovering in center (3 harmonic tuning forks)
+        for (int k = -1; k <= 1; k++) {
+            float vib = (float) Math.sin(t * 5.0f + k * 2.0f) * 0.14f;
+            m.push();
+            m.translate(k * 0.68, vib, 0);
+            drawTranslucentBox(m, vc, 0.20f, 1.85f - Math.abs(k) * 0.4f, 0.20f, 0.88f, 0.45f, 1.0f, 0.84f);
+            m.pop();
+        }
+        // 4 curved gothic amethyst cathedral arches
+        for (int i = 0; i < 4; i++) {
+            float a = i * (float) (Math.PI * 0.5);
+            for (int seg = 0; seg < 6; seg++) {
+                float frac = seg / 5.0f;
+                float r = 2.4f - frac * 1.9f;
+                float y = -1.6f + (float) Math.sin(frac * Math.PI * 0.55) * 4.4f;
+                m.push();
+                m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+                m.translate(r, y, 0);
+                m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(frac * 65f));
+                drawTranslucentBox(m, vc, 0.24f, 0.55f, 0.34f, 0.68f, 0.24f, 0.95f, 0.72f);
+                m.pop();
+            }
+        }
+        m.pop();
+        drawOrbitalRing(m, vc, t * 1.3f, 0f, 2.35f * pulse, 0.12f, 0.92f, 0.55f, 1.0f, 0.58f);
+    }
+
+    // 11. PRISM SINGULARITY (Prismatic Cave — Unfathomable) — Giant Rotating Rainbow Prism & 6 Spectrum Lasers
+    private static void renderPrismSingularity(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float[][] spectrum = {
+                {1.0f, 0.18f, 0.22f}, {1.0f, 0.58f, 0.12f}, {1.0f, 0.96f, 0.20f},
+                {0.20f, 1.0f, 0.45f}, {0.18f, 0.90f, 1.0f}, {0.75f, 0.28f, 1.0f}
+        };
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.7f));
+        m.multiply(RotationAxis.POSITIVE_X.rotation(t * 0.25f));
+        // Pure crystal white-glass prism core
+        drawTranslucentBox(m, vc, 1.05f * pulse, 1.65f * pulse, 1.05f * pulse, 0.95f, 0.98f, 1.0f, 0.62f);
+        drawTranslucentCube(m, vc, 0.55f, 1.0f, 1.0f, 1.0f, 0.90f);
+        // 6 full-spectrum rainbow laser beams refracting outward in a 3D fan!
+        for (int i = 0; i < 6; i++) {
+            float a = i * (float) (Math.PI / 3.0);
+            float tilt = -25f + i * 10f;
+            float[] c = spectrum[i];
+            m.push();
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(a));
+            m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(tilt));
+            m.translate(2.35, 0, 0);
+            drawTranslucentBox(m, vc, 2.15f * pulse, 0.14f, 0.14f, c[0], c[1], c[2], 0.80f);
+            drawTranslucentBox(m, vc, 2.15f * pulse, 0.28f, 0.28f, c[0], c[1], c[2], 0.28f);
+            m.pop();
+        }
+        m.pop();
+    }
+
+    // 12. AURELIAN VAULT (Gilded Cave — Unfathomable) — Unsealing 6-Door Golden Reliquary Cube & Orbiting Keys
+    private static void renderAurelianVault(MatrixStack m, VertexConsumer vc, float t, float pulse) {
+        float open = 1.45f + (float) Math.sin(t * 1.6f) * 0.55f;
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.45f));
+        // Blinding sun-gold inner treasure relic core
+        m.push();
+        m.multiply(RotationAxis.POSITIVE_X.rotation(t * 1.2f));
+        m.multiply(RotationAxis.POSITIVE_Z.rotation(t * 0.9f));
+        drawTranslucentCube(m, vc, 0.82f * pulse, 1.0f, 0.96f, 0.62f, 0.92f);
+        m.pop();
+        // 6 ornate golden vault doors breathing open & closed around the relic!
+        float[][] dirs = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
+        for (float[] d : dirs) {
+            m.push();
+            m.translate(d[0] * open, d[1] * open, d[2] * open);
+            float hx = d[0] != 0 ? 0.18f : 1.15f;
+            float hy = d[1] != 0 ? 0.18f : 1.15f;
+            float hz = d[2] != 0 ? 0.18f : 1.15f;
+            drawTranslucentBox(m, vc, hx, hy, hz, 0.96f, 0.74f, 0.16f, 0.74f);
+            drawTranslucentBox(m, vc, hx * 0.5f, hy * 0.5f, hz * 0.5f, 1.0f, 0.95f, 0.60f, 0.65f);
+            m.pop();
+        }
+        // 4 ornate golden treasury keys orbiting outside the vault
+        for (int k = 0; k < 4; k++) {
+            float a = k * (float) (Math.PI * 0.5) - t * 1.0f;
+            m.push();
+            m.translate(Math.cos(a) * 2.95, Math.sin(t * 2.0f + k) * 0.45, Math.sin(a) * 2.95);
+            m.multiply(RotationAxis.POSITIVE_Y.rotation(-a));
+            drawTranslucentBox(m, vc, 0.12f, 0.85f, 0.12f, 1.0f, 0.86f, 0.25f, 0.86f);
+            m.translate(0, 0.85, 0);
+            drawTranslucentBox(m, vc, 0.34f, 0.34f, 0.10f, 1.0f, 0.96f, 0.65f, 0.88f);
+            m.pop();
+        }
+        m.pop();
     }
 
     private static void drawTranslucentCube(
