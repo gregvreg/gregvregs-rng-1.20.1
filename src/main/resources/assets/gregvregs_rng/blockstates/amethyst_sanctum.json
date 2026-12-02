@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/amethyst_sanctum" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/amethyst_sanctum" },
+    "variant=spectral": { "model": "gregvregs_rng:block/amethyst_sanctum" }
+  }
+}

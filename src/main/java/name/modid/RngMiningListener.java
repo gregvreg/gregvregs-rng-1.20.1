@@ -107,16 +107,23 @@ public class RngMiningListener {
             Set<BlockPos> minedPositions = new HashSet<>();
             minedPositions.add(pos.toImmutable());
 
-            // Pickaxe AoE passive proc (boosted by Offhand Overclock Core!)
+            // Pickaxe AoE passive proc (boosted by Offhand Overclock Core! Supports 2-3 abilities on T8-T13!)
             float effectiveProc = pickaxe.procRate * LunaPlayerQoL.getGearProcRateBonus(serverPlayer);
+            Direction hFacing = serverPlayer.getHorizontalFacing();
+            List<BlockPos> combinedTargets = new ArrayList<>();
             if (pickaxe.explosionType > 0 && random.nextFloat() < effectiveProc) {
-                List<BlockPos> targets = collectAoETargets(pickaxe.explosionType, pos, serverPlayer.getHorizontalFacing());
-                if (!targets.isEmpty()) {
-                    executeBatchAoE(
-                            serverWorld, serverPlayer, inventory, targets, pos,
-                            effectiveLayerLuck, effectiveVariantLuck, minedPositions
-                    );
+                combinedTargets.addAll(collectAoETargets(pickaxe.explosionType, pos, hFacing));
+            }
+            for (int extraType : pickaxe.extraExplosionTypes) {
+                if (extraType > 0 && random.nextFloat() < (effectiveProc * 0.65f)) {
+                    combinedTargets.addAll(collectAoETargets(extraType, pos, hFacing));
                 }
+            }
+            if (!combinedTargets.isEmpty()) {
+                executeBatchAoE(
+                        serverWorld, serverPlayer, inventory, combinedTargets, pos,
+                        effectiveLayerLuck, effectiveVariantLuck, minedPositions
+                );
             }
 
             int minY = getMinMineY(serverWorld);

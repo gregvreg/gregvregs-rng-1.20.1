@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/core_cataclysm" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/core_cataclysm" },
+    "variant=spectral": { "model": "gregvregs_rng:block/core_cataclysm" }
+  }
+}

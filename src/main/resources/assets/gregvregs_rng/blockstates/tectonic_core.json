@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/tectonic_core" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/tectonic_core" },
+    "variant=spectral": { "model": "gregvregs_rng:block/tectonic_core" }
+  }
+}

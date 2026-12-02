@@ -20,8 +20,8 @@ public enum OreTier {
     ENIGMATIC("Enigmatic", 0xFFCDF600, Formatting.YELLOW, true, 30, "Your vision begins to blur..."),
     UNFATHOMABLE("Unfathomable", 0xFFFF3355, Formatting.DARK_RED, true, 20, "The ground shakes below your feet..."),
     OTHERWORLDLY("Otherworldly", 0xFFFFFF55, Formatting.YELLOW, true, 15, "Reality warps around the depths..."),
-    IMAGINARY("Imaginary", 0xFFFF88CC, Formatting.LIGHT_PURPLE, true, 15, "Something impossible takes shape in the dark..."),
-    ZENITH("Zenith", 0xFF00FFAA, Formatting.AQUA, true, 10, "The cosmos fractures in blinding light...");
+    ZENITH("Zenith", 0xFF00FFAA, Formatting.AQUA, true, 12, "The cosmos fractures in blinding light..."),
+    IMAGINARY("Imaginary", 0xFFFF88CC, Formatting.LIGHT_PURPLE, true, 10, "Something impossible takes shape in the dark...");
 
     public static final int SPECTRAL_MULTIPLIER = 15;
 

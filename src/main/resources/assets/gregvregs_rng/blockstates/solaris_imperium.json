@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/solaris_imperium" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/solaris_imperium" },
+    "variant=spectral": { "model": "gregvregs_rng:block/solaris_imperium" }
+  }
+}

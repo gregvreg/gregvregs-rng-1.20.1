@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/sylvan_monolith" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/sylvan_monolith" },
+    "variant=spectral": { "model": "gregvregs_rng:block/sylvan_monolith" }
+  }
+}

@@ -162,6 +162,20 @@ public class ModBlocks {
     public static final RareOreBlock OLYMPIAN_CROWN = createExotic3D(Blocks.GOLD_BLOCK, 3.6f, 12.0f, 14);
     public static final RareOreBlock AETHER_GENESIS = createExotic3D(Blocks.EMERALD_BLOCK, 4.2f, 16.0f, 15);
 
+    // === v2.4.0: 12 New Unfathomable & Otherworldly Blocks (Strict 1-Layer & Cave Quotas!) ===
+    public static final RareOreBlock SYLVAN_MONOLITH = createExotic3D(Blocks.EMERALD_BLOCK, 3.8f, 14.0f, 15);
+    public static final RareOreBlock PYROCLASM_HEART = createExotic3D(Blocks.MAGMA_BLOCK, 3.9f, 14.0f, 15);
+    public static final RareOreBlock CRIMSON_SANCTUM = createExotic3D(Blocks.REDSTONE_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock IVORY_ASCENSION = createExotic3D(Blocks.QUARTZ_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock TECTONIC_CORE = createExotic3D(Blocks.DEEPSLATE, 4.1f, 15.0f, 15);
+    public static final RareOreBlock SOLAR_CRUCIBLE = createExotic3D(Blocks.GOLD_BLOCK, 4.1f, 15.0f, 15);
+    public static final RareOreBlock CORE_CATACLYSM = createExotic3D(Blocks.NETHERITE_BLOCK, 4.2f, 16.0f, 15);
+    public static final RareOreBlock HYPERION_ECLIPSE = createExotic3D(Blocks.GOLD_BLOCK, 4.3f, 16.0f, 15);
+    public static final RareOreBlock SOLARIS_IMPERIUM = createExotic3D(Blocks.GLOWSTONE, 4.4f, 17.0f, 15);
+    public static final RareOreBlock AMETHYST_SANCTUM = createExotic3D(Blocks.AMETHYST_BLOCK, 3.9f, 14.0f, 15);
+    public static final RareOreBlock PRISM_SINGULARITY = createExotic3D(Blocks.DIAMOND_BLOCK, 4.0f, 14.0f, 15);
+    public static final RareOreBlock AURELIAN_VAULT = createExotic3D(Blocks.GOLD_BLOCK, 4.1f, 15.0f, 15);
+
     private static FabricBlockSettings oreSettings(Block base, float hardness, float resistance, int luminance) {
         return FabricBlockSettings.copyOf(base)
                 .strength(hardness, resistance)
@@ -341,5 +355,17 @@ public class ModBlocks {
         registerBlock("golden_marble", GOLDEN_MARBLE);
         registerBlock("olympian_crown", OLYMPIAN_CROWN);
         registerBlock("aether_genesis", AETHER_GENESIS);
+        registerBlock("sylvan_monolith", SYLVAN_MONOLITH);
+        registerBlock("pyroclasm_heart", PYROCLASM_HEART);
+        registerBlock("crimson_sanctum", CRIMSON_SANCTUM);
+        registerBlock("ivory_ascension", IVORY_ASCENSION);
+        registerBlock("tectonic_core", TECTONIC_CORE);
+        registerBlock("solar_crucible", SOLAR_CRUCIBLE);
+        registerBlock("core_cataclysm", CORE_CATACLYSM);
+        registerBlock("hyperion_eclipse", HYPERION_ECLIPSE);
+        registerBlock("solaris_imperium", SOLARIS_IMPERIUM);
+        registerBlock("amethyst_sanctum", AMETHYST_SANCTUM);
+        registerBlock("prism_singularity", PRISM_SINGULARITY);
+        registerBlock("aurelian_vault", AURELIAN_VAULT);
     }
 }

@@ -157,5 +157,17 @@
   "key.gregvregs_rng.toggle_hud": "Toggle RNG HUD",
   "key.gregvregs_rng.open_menu": "Open RNG Menu (Ores & Forge)",
   "key.gregvregs_rng.open_portal": "Open REx Portal (World Selector)",
-  "key.gregvregs_rng.open_guide": "Open REx Ponder Guidebook"
+  "key.gregvregs_rng.open_guide": "Open REx Ponder Guidebook",
+  "block.gregvregs_rng.sylvan_monolith": "Sylvan Monolith",
+  "block.gregvregs_rng.pyroclasm_heart": "Pyroclasm Heart",
+  "block.gregvregs_rng.crimson_sanctum": "Crimson Sanctum",
+  "block.gregvregs_rng.ivory_ascension": "Ivory Ascension",
+  "block.gregvregs_rng.tectonic_core": "Tectonic Core",
+  "block.gregvregs_rng.solar_crucible": "Solar Crucible",
+  "block.gregvregs_rng.core_cataclysm": "Core Cataclysm",
+  "block.gregvregs_rng.hyperion_eclipse": "Hyperion Eclipse",
+  "block.gregvregs_rng.solaris_imperium": "Solaris Imperium",
+  "block.gregvregs_rng.amethyst_sanctum": "Amethyst Sanctum",
+  "block.gregvregs_rng.prism_singularity": "Prism Singularity",
+  "block.gregvregs_rng.aurelian_vault": "Aurelian Vault"
 }

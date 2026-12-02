@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/crimson_sanctum" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/crimson_sanctum" },
+    "variant=spectral": { "model": "gregvregs_rng:block/crimson_sanctum" }
+  }
+}

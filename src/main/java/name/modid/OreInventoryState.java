@@ -23,6 +23,17 @@ public class OreInventoryState extends PersistentState {
 
     private final Map<UUID, Map<String, Long>> playerOres = new HashMap<>();
     private final Map<UUID, Long> blocksMined = new HashMap<>();
+    private final java.util.Set<UUID> receivedStarterGuide = new java.util.HashSet<>();
+
+    public boolean hasReceivedStarterGuide(UUID playerId) {
+        return receivedStarterGuide.contains(playerId);
+    }
+
+    public void markStarterGuideReceived(UUID playerId) {
+        if (receivedStarterGuide.add(playerId)) {
+            markDirty();
+        }
+    }
 
     public static OreInventoryState get(MinecraftServer server) {
         ServerWorld overworld = server.getOverworld();
@@ -99,11 +110,22 @@ public class OreInventoryState extends PersistentState {
             playersTag.put(uuid.toString(), playerTag);
         }
         nbt.put("players", playersTag);
+        net.minecraft.nbt.NbtList guideList = new net.minecraft.nbt.NbtList();
+        for (UUID uid : receivedStarterGuide) {
+            guideList.add(net.minecraft.nbt.NbtString.of(uid.toString()));
+        }
+        nbt.put("starter_guide_received", guideList);
         return nbt;
     }
 
     public static OreInventoryState createFromNbt(NbtCompound nbt) {
         OreInventoryState state = new OreInventoryState();
+        net.minecraft.nbt.NbtList guideList = nbt.getList("starter_guide_received", net.minecraft.nbt.NbtElement.STRING_TYPE);
+        for (int i = 0; i < guideList.size(); i++) {
+            try {
+                state.receivedStarterGuide.add(UUID.fromString(guideList.getString(i)));
+            } catch (IllegalArgumentException ignored) {}
+        }
         NbtCompound playersTag = nbt.getCompound("players");
         for (String uuidKey : playersTag.getKeys()) {
             try {

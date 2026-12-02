@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/pyroclasm_heart" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/pyroclasm_heart" },
+    "variant=spectral": { "model": "gregvregs_rng:block/pyroclasm_heart" }
+  }
+}

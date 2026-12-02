@@ -2,5 +2,5 @@
     "textures":  {
                      "all":  "gregvregs_rng:block/ivory_opal"
                  },
-    "parent":  "minecraft:block/cube_all"
+    "parent":  "gregvregs_rng:block/tinted_cube_all"
 }

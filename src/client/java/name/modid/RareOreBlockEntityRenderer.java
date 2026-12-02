@@ -58,9 +58,9 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
         float time = (entity.getWorld().getTime() + tickDelta) * 0.05f;
         float pulse = 1.0f + (float) Math.sin(time * 2.2f) * 0.06f;
 
-        int baseColor = variant == OreVariant.SPECTRAL
-                ? 0xFFFF55FF
-                : (variant == OreVariant.IONIZED ? 0xFF55FFFF : def.hudColor());
+        int baseColor = variant == OreVariant.NORMAL
+                ? def.hudColor()
+                : (0xFF000000 | RngOreBlock.getVariantTintRgb(def.hudColor(), variant, def.id()));
 
         float r = ((baseColor >> 16) & 0xFF) / 255.0f;
         float g = ((baseColor >> 8) & 0xFF) / 255.0f;
@@ -123,14 +123,14 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             return;
         }
 
-        // === Unfathomable / Otherworldly / Imaginary / Zenith: COLOSSAL 10x10 to 20x20 SPECTACLES! ===
+        // === Unfathomable / Otherworldly / Zenith / Imaginary (#1 BIGGEST!): COLOSSAL 10x10 to 22x22 SPECTACLES! ===
         float macroScale;
-        if (tierOrd >= OreTier.ZENITH.ordinal()) {
-            macroScale = 2.50f; // ~20x20x20 colossal Zenith spectacle!
-        } else if (tierOrd >= OreTier.IMAGINARY.ordinal()) {
-            macroScale = 2.30f; // ~17x17x17 - 19x19x19 Imaginary spectacle!
+        if (tierOrd >= OreTier.IMAGINARY.ordinal()) {
+            macroScale = 2.75f; // ~22x22x22 pinnacle Imaginary spectacle (#1 best tier!)
+        } else if (tierOrd >= OreTier.ZENITH.ordinal()) {
+            macroScale = 2.30f; // ~18x18x18 colossal Zenith spectacle!
         } else if (tierOrd >= OreTier.OTHERWORLDLY.ordinal()) {
-            macroScale = 2.05f; // ~15x15x15 colossal Otherworldly spectacle!
+            macroScale = 2.00f; // ~15x15x15 colossal Otherworldly spectacle!
         } else {
             macroScale = 1.35f; // ~9x9x9 - 10x10x10 Unfathomable spectacle!
         }
@@ -166,10 +166,38 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
             case "aether_genesis" -> renderAetherGenesis(matrices, consumer, time, pulse);
             case "terranova_zenith" -> renderTerranovaZenith(matrices, consumer, time, pulse);
             case "zenith_core" -> renderZenithCore(matrices, consumer, time, pulse);
-            default -> renderZenithCore(matrices, consumer, time, pulse);
+            default -> renderColoredSculpture(matrices, consumer, time, pulse, r, g, b, hiR, hiG, hiB);
+        }
+
+        // Extra per-ore colored variant aura ring when an Unfathomable+ ore is Ionized or Spectral!
+        if (variant != OreVariant.NORMAL) {
+            drawOrbitalRing(matrices, consumer, time * 1.3f, 28.0f, 3.4f, 0.14f, r, g, b, 0.55f);
+            if (variant == OreVariant.SPECTRAL) {
+                drawOrbitalRing(matrices, consumer, -time * 1.6f, -42.0f, 3.8f, 0.16f, hiR, hiG, hiB, 0.65f);
+            }
         }
 
         matrices.pop();
+    }
+
+    // Dynamic bespoke colored centerpiece for the 12 new v2.4.0 Unfathomable & Otherworldly ores!
+    private static void renderColoredSculpture(MatrixStack m, VertexConsumer vc, float t, float pulse,
+                                               float r, float g, float b, float hiR, float hiG, float hiB) {
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(t * 0.8f));
+        m.multiply(RotationAxis.POSITIVE_X.rotation(t * 0.4f));
+        drawTranslucentCube(m, vc, 0.95f * pulse, hiR, hiG, hiB, 0.58f);
+        drawTranslucentCube(m, vc, 1.45f, r, g, b, 0.25f);
+        m.pop();
+        drawOrbitalRing(m, vc, t * 1.1f, 35.0f, 2.35f * pulse, 0.14f, r, g, b, 0.52f);
+        drawOrbitalRing(m, vc, -t * 0.9f, -55.0f, 2.85f, 0.11f, hiR, hiG, hiB, 0.44f);
+        drawOrbitingShards(m, vc, t * 1.2f, 6, 2.5f, 0.7f, 0.18f, 0.55f, hiR, hiG, hiB, 0.65f);
+        m.push();
+        m.translate(0.5, 0.5, 0.5);
+        m.multiply(RotationAxis.POSITIVE_Y.rotation(-t * 1.4f));
+        drawTranslucentBox(m, vc, 0.22f, 3.4f * pulse, 0.22f, hiR, hiG, hiB, 0.42f);
+        m.pop();
     }
 
     // === NEW 1. EXDEUS (Unfathomable - 8-block Divine Golden-White Greatsword of Light) ===

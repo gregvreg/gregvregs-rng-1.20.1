@@ -38,7 +38,9 @@ public class RngMenuScreen extends Screen {
     private final List<ModItems.CraftableItemRecipe> itemRecipes = new ArrayList<>();
     private ButtonWidget craftButton;
     private ButtonWidget craftFiveButton;
-    private ButtonWidget withdrawButton;
+    private ButtonWidget withdrawNormalBtn;
+    private ButtonWidget withdrawIonizedBtn;
+    private ButtonWidget withdrawSpectralBtn;
 
     public RngMenuScreen() {
         super(Text.literal("Gregvregs RNG"));
@@ -63,7 +65,9 @@ public class RngMenuScreen extends Screen {
         clearChildren();
         craftButton = null;
         craftFiveButton = null;
-        withdrawButton = null;
+        withdrawNormalBtn = null;
+        withdrawIonizedBtn = null;
+        withdrawSpectralBtn = null;
         int left = (width - PANEL_W) / 2;
         int top = (height - PANEL_H) / 2;
 
@@ -107,14 +111,29 @@ public class RngMenuScreen extends Screen {
                 }).dimensions(left + 10 + i * 94, top + 49, 90, 16).build());
             }
 
-            // Ore Placer: Withdraw 1 placeable display block of the selected discovered ore
-            withdrawButton = addDrawableChild(ButtonWidget.builder(
-                    Text.literal(getWithdrawButtonLabel()), btn -> {
+            // Ore Placer: Withdraw Normal, Ionized, or Spectral placeable Trophy Block!
+            int btnW = (PANEL_W - 28) / 3;
+            withdrawNormalBtn = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(getWithdrawLabel(OreVariant.NORMAL)), btn -> {
                         if (selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0) {
-                            ClientOreCache.sendWithdrawOreRequest(selectedOreId);
+                            ClientOreCache.sendWithdrawOreRequest(selectedOreId, OreVariant.NORMAL);
                         }
-                    }).dimensions(left + 10, top + PANEL_H - 24, PANEL_W - 20, 18).build());
-            withdrawButton.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
+                    }).dimensions(left + 10, top + PANEL_H - 24, btnW, 18).build());
+
+            withdrawIonizedBtn = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(getWithdrawLabel(OreVariant.IONIZED)), btn -> {
+                        if (selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.IONIZED) > 0) {
+                            ClientOreCache.sendWithdrawOreRequest(selectedOreId, OreVariant.IONIZED);
+                        }
+                    }).dimensions(left + 14 + btnW, top + PANEL_H - 24, btnW, 18).build());
+
+            withdrawSpectralBtn = addDrawableChild(ButtonWidget.builder(
+                    Text.literal(getWithdrawLabel(OreVariant.SPECTRAL)), btn -> {
+                        if (selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.SPECTRAL) > 0) {
+                            ClientOreCache.sendWithdrawOreRequest(selectedOreId, OreVariant.SPECTRAL);
+                        }
+                    }).dimensions(left + 18 + btnW * 2, top + PANEL_H - 24, btnW, 18).build());
+            refreshWithdrawButtons();
         } else if (activeTab == 1) {
             // Left column: scrollable 14-tier progression pickaxes (8 visible rows)
             int endPick = Math.min(recipes.size(), pickScroll + VISIBLE_PICK_ROWS);
@@ -184,26 +203,39 @@ public class RngMenuScreen extends Screen {
         }
     }
 
-    private String getWithdrawButtonLabel() {
+    private String getWithdrawLabel(OreVariant variant) {
+        String tag = variant == OreVariant.NORMAL ? "Normal"
+                : (variant == OreVariant.IONIZED ? "§b⚡ Ionized" : "§d🌌 Spectral");
         if (selectedOreId == null) {
-            return "§7Click any discovered ore row above to withdraw a placeable Trophy Block";
+            return "§7Place " + tag;
         }
-        OreRegistry.OreDefinition def = OreRegistry.getById(selectedOreId);
-        String name = def != null ? def.displayName() : selectedOreId;
-        long norm = ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL);
-        if (norm > 0) {
-            return "§a✦ Withdraw 1x §e" + name + " §a(Placeable Trophy Block)";
+        long cnt = ClientOreCache.getCount(selectedOreId, variant);
+        if (cnt > 0) {
+            return "§a✦ Place " + tag;
         }
-        return "§7Need 1 Normal " + name + " to withdraw Trophy Block";
+        return "§8No " + tag;
+    }
+
+    private void refreshWithdrawButtons() {
+        if (withdrawNormalBtn != null) {
+            withdrawNormalBtn.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
+            withdrawNormalBtn.setMessage(Text.literal(getWithdrawLabel(OreVariant.NORMAL)));
+        }
+        if (withdrawIonizedBtn != null) {
+            withdrawIonizedBtn.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.IONIZED) > 0;
+            withdrawIonizedBtn.setMessage(Text.literal(getWithdrawLabel(OreVariant.IONIZED)));
+        }
+        if (withdrawSpectralBtn != null) {
+            withdrawSpectralBtn.active = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.SPECTRAL) > 0;
+            withdrawSpectralBtn.setMessage(Text.literal(getWithdrawLabel(OreVariant.SPECTRAL)));
+        }
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (activeTab == 0 && withdrawButton != null) {
-            boolean canWithdraw = selectedOreId != null && ClientOreCache.getCount(selectedOreId, OreVariant.NORMAL) > 0;
-            withdrawButton.active = canWithdraw;
-            withdrawButton.setMessage(Text.literal(getWithdrawButtonLabel()));
+        if (activeTab == 0) {
+            refreshWithdrawButtons();
         } else if (activeTab == 1 && craftButton != null && !recipes.isEmpty()) {
             ModPickaxes.PickaxeRecipe selected = recipes.get(selectedRecipeIdx);
             boolean canCraft = ClientOreCache.canCraft(selected);
@@ -363,13 +395,11 @@ public class RngMenuScreen extends Screen {
                 context.fill(listLeft + 2, y, listRight - 8, y + rowH, 0x22FFFFFF);
             }
 
-            if (discovered) {
-                context.drawItem(new ItemStack(ore.block()), listLeft + 4, y);
-            }
-
-            String name = discovered ? ore.displayName() : "§8??? (" + ore.tier().getDisplayName() + ")";
-            int nameColor = discovered ? ore.hudColor() : 0xFF666666;
-            context.drawTextWithShadow(textRenderer, name, listLeft + 24, y + 4, nameColor);
+            // Always show every ore's 3D icon & full name in the Encyclopedia Index!
+            context.drawItem(new ItemStack(ore.block()), listLeft + 4, y);
+            String prefix = discovered ? "§a✔ " : "§8○ ";
+            int nameColor = discovered ? ore.hudColor() : 0xFFBBBBBB;
+            context.drawTextWithShadow(textRenderer, prefix + ore.displayName(), listLeft + 24, y + 4, nameColor);
 
             String rarityText = ore.caveBaseBlock()
                     ? "Cave Wall"

@@ -38,7 +38,7 @@
                                                                 8,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -47,7 +47,7 @@
                                                                8,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -56,7 +56,7 @@
                                                                 8,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -65,7 +65,7 @@
                                                                8,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -74,7 +74,7 @@
                                                              8,
                                                              8
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -83,7 +83,7 @@
                                                                8,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -116,7 +116,7 @@
                                                                 8,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -125,7 +125,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -134,7 +134,7 @@
                                                                 8,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -143,7 +143,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -152,7 +152,7 @@
                                                              8,
                                                              16
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -161,7 +161,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -194,7 +194,7 @@
                                                                 8,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -203,7 +203,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -212,7 +212,7 @@
                                                                 8,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -221,7 +221,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -230,7 +230,7 @@
                                                              8,
                                                              16
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -239,7 +239,7 @@
                                                                8,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -272,7 +272,7 @@
                                                                 16,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -281,7 +281,7 @@
                                                                16,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -290,7 +290,7 @@
                                                                 16,
                                                                 16
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -299,7 +299,7 @@
                                                                16,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -308,7 +308,7 @@
                                                              16,
                                                              16
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -317,7 +317,7 @@
                                                                16,
                                                                16
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -341,7 +341,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -350,7 +350,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -359,7 +359,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -368,7 +368,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -377,7 +377,7 @@
                                                              16,
                                                              8
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -386,7 +386,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -410,7 +410,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -419,7 +419,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -428,7 +428,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -437,7 +437,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -446,7 +446,7 @@
                                                              16,
                                                              8
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -455,7 +455,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -479,7 +479,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -488,7 +488,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -497,7 +497,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -506,7 +506,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -515,7 +515,7 @@
                                                              16,
                                                              8
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -524,7 +524,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      },
@@ -548,7 +548,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "east":  {
                                                     "uv":  [
@@ -557,7 +557,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "south":  {
                                                      "uv":  [
@@ -566,7 +566,7 @@
                                                                 16,
                                                                 8
                                                             ],
-                                                     "texture":  "#0"
+                                                     "texture":  "#0", "tintindex": 0
                                                  },
                                        "west":  {
                                                     "uv":  [
@@ -575,7 +575,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 },
                                        "up":  {
                                                   "uv":  [
@@ -584,7 +584,7 @@
                                                              16,
                                                              8
                                                          ],
-                                                  "texture":  "#0"
+                                                  "texture":  "#0", "tintindex": 0
                                               },
                                        "down":  {
                                                     "uv":  [
@@ -593,7 +593,7 @@
                                                                16,
                                                                8
                                                            ],
-                                                    "texture":  "#0"
+                                                    "texture":  "#0", "tintindex": 0
                                                 }
                                    }
                      }

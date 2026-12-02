@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/aurelian_vault" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/aurelian_vault" },
+    "variant=spectral": { "model": "gregvregs_rng:block/aurelian_vault" }
+  }
+}

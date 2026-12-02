@@ -121,9 +121,10 @@ public class ClientOreCache {
         ClientPlayNetworking.send(ModNetworking.CRAFT_ITEM_PACKET, buf);
     }
 
-    public static void sendWithdrawOreRequest(String oreId) {
+    public static void sendWithdrawOreRequest(String oreId, OreVariant variant) {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeString(oreId);
+        buf.writeVarInt(variant.ordinal());
         ClientPlayNetworking.send(ModNetworking.WITHDRAW_ORE_PACKET, buf);
     }
 

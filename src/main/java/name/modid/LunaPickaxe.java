@@ -19,6 +19,7 @@ public class LunaPickaxe extends PickaxeItem {
     public final float caveOreLuck;
     public final float caveTypeLuck;
     public final int explosionType;
+    public final int[] extraExplosionTypes;
     public final float procRate;
     public final String abilityDescription;
 
@@ -36,6 +37,25 @@ public class LunaPickaxe extends PickaxeItem {
             float procRate,
             String abilityDescription
     ) {
+        this(pickaxeId, tier, material, attackDamage, attackSpeed, settings,
+                layerLuck, caveOreLuck, caveTypeLuck, explosionType, new int[0], procRate, abilityDescription);
+    }
+
+    public LunaPickaxe(
+            String pickaxeId,
+            int tier,
+            ToolMaterial material,
+            int attackDamage,
+            float attackSpeed,
+            Settings settings,
+            float layerLuck,
+            float caveOreLuck,
+            float caveTypeLuck,
+            int explosionType,
+            int[] extraExplosionTypes,
+            float procRate,
+            String abilityDescription
+    ) {
         super(material, attackDamage, attackSpeed, settings);
         this.pickaxeId = pickaxeId;
         this.tier = tier;
@@ -43,6 +63,7 @@ public class LunaPickaxe extends PickaxeItem {
         this.caveOreLuck = caveOreLuck;
         this.caveTypeLuck = caveTypeLuck;
         this.explosionType = explosionType;
+        this.extraExplosionTypes = extraExplosionTypes != null ? extraExplosionTypes : new int[0];
         this.procRate = procRate;
         this.abilityDescription = abilityDescription;
     }

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/ivory_ascension" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/ivory_ascension" },
+    "variant=spectral": { "model": "gregvregs_rng:block/ivory_ascension" }
+  }
+}

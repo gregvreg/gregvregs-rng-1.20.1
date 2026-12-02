@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "gregvregs_rng:block/prism_singularity",
+    "particle": "gregvregs_rng:block/prism_singularity"
+  },
+  "elements": [
+    {
+      "from": [2, 2, 2],
+      "to": [14, 14, 14],
+      "faces": {
+        "north": {"texture":"#all","tintindex":0}, "south": {"texture":"#all","tintindex":0},
+        "east":  {"texture":"#all","tintindex":0}, "west":  {"texture":"#all","tintindex":0},
+        "up":    {"texture":"#all","tintindex":0}, "down":  {"texture":"#all","tintindex":0}
+      }
+    },
+    {
+      "from": [5, -4, 5],
+      "to": [11, 20, 11],
+      "rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"texture":"#all","tintindex":0}, "south": {"texture":"#all","tintindex":0},
+        "east":  {"texture":"#all","tintindex":0}, "west":  {"texture":"#all","tintindex":0},
+        "up":    {"texture":"#all","tintindex":0}, "down":  {"texture":"#all","tintindex":0}
+      }
+    },
+    {
+      "from": [-3, 5, 5],
+      "to": [19, 11, 11],
+      "rotation": {"angle": 45, "axis": "x", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"texture":"#all","tintindex":0}, "south": {"texture":"#all","tintindex":0},
+        "east":  {"texture":"#all","tintindex":0}, "west":  {"texture":"#all","tintindex":0},
+        "up":    {"texture":"#all","tintindex":0}, "down":  {"texture":"#all","tintindex":0}
+      }
+    }
+  ]
+}

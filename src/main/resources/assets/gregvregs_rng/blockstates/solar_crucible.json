@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/solar_crucible" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/solar_crucible" },
+    "variant=spectral": { "model": "gregvregs_rng:block/solar_crucible" }
+  }
+}

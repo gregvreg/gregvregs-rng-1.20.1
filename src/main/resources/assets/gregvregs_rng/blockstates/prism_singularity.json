@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=normal":   { "model": "gregvregs_rng:block/prism_singularity" },
+    "variant=ionized":  { "model": "gregvregs_rng:block/prism_singularity" },
+    "variant=spectral": { "model": "gregvregs_rng:block/prism_singularity" }
+  }
+}

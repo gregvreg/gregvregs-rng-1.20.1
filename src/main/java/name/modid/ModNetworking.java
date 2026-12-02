@@ -31,8 +31,18 @@ public class ModNetworking {
 
     public static void registerServerEvents() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            syncPlayerOres(handler.getPlayer());
-            syncEventToPlayer(server, handler.getPlayer());
+            ServerPlayerEntity player = handler.getPlayer();
+            OreInventoryState state = OreInventoryState.get(server);
+            if (!state.hasReceivedStarterGuide(player.getUuid())) {
+                ItemStack guide = new ItemStack(ModItems.GUIDEBOOK);
+                if (!player.getInventory().insertStack(guide)) {
+                    player.dropItem(guide, false);
+                }
+                state.markStarterGuideReceived(player.getUuid());
+                player.sendMessage(Text.literal("§6✦ Welcome to Gregvregs RNG! §7Right-click your §eREx Ponder Guidebook §7or press §e[K] §7to begin!"), false);
+            }
+            syncPlayerOres(player);
+            syncEventToPlayer(server, player);
         });
 
         ServerPlayNetworking.registerGlobalReceiver(CRAFT_PICKAXE_PACKET, (server, player, handler, buf, responseSender) -> {
@@ -48,7 +58,10 @@ public class ModNetworking {
 
         ServerPlayNetworking.registerGlobalReceiver(WITHDRAW_ORE_PACKET, (server, player, handler, buf, responseSender) -> {
             String oreId = buf.readString(64);
-            server.execute(() -> handleWithdrawOre(server, player, oreId));
+            int varOrd = buf.readableBytes() > 0 ? buf.readVarInt() : 0;
+            OreVariant[] vals = OreVariant.values();
+            OreVariant variant = (varOrd >= 0 && varOrd < vals.length) ? vals[varOrd] : OreVariant.NORMAL;
+            server.execute(() -> handleWithdrawOre(server, player, oreId, variant));
         });
 
         ServerPlayNetworking.registerGlobalReceiver(TELEPORT_WORLD_PACKET, (server, player, handler, buf, responseSender) -> {
@@ -91,25 +104,31 @@ public class ModNetworking {
         }
     }
 
-    private static void handleWithdrawOre(MinecraftServer server, ServerPlayerEntity player, String oreId) {
+    private static void handleWithdrawOre(MinecraftServer server, ServerPlayerEntity player, String oreId, OreVariant variant) {
         OreRegistry.OreDefinition def = OreRegistry.getById(oreId);
         if (def == null) return;
 
         OreInventoryState state = OreInventoryState.get(server);
         java.util.List<ModPickaxes.RecipeIngredient> cost = java.util.List.of(
-                new ModPickaxes.RecipeIngredient(oreId, OreVariant.NORMAL, 1)
+                new ModPickaxes.RecipeIngredient(oreId, variant, 1)
         );
         if (!state.consumeIngredients(player.getUuid(), cost)) {
-            player.sendMessage(Text.literal("§cYou need at least 1 Normal " + def.displayName() + " to withdraw a display block!"), true);
+            player.sendMessage(Text.literal("§cYou need at least 1 " + variant.getDisplayName() + " " + def.displayName() + " to withdraw!"), true);
             return;
         }
 
         ItemStack blockStack = new ItemStack(def.block(), 1);
+        if (variant != OreVariant.NORMAL) {
+            blockStack.getOrCreateNbt().putString("RngVariant", variant.name());
+            String prefix = variant == OreVariant.IONIZED ? "§b⚡ Ionized " : "§d🌌 Spectral ";
+            blockStack.setCustomName(Text.literal(prefix + def.displayName()));
+        }
         if (!player.getInventory().insertStack(blockStack)) {
             player.dropItem(blockStack, false);
         }
 
-        player.sendMessage(Text.literal("§a✦ Withdrew 1x §e" + def.displayName() + " §a(Placeable Trophy Block)!"), true);
+        String varLabel = variant == OreVariant.NORMAL ? "" : (variant == OreVariant.IONIZED ? "§b⚡ Ionized " : "§d🌌 Spectral ");
+        player.sendMessage(Text.literal("§a✦ Withdrew 1x " + varLabel + "§e" + def.displayName() + " §a(Placeable Trophy Block)!"), true);
         player.getWorld().playSound(null, player.getBlockPos(),
                 SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.8f, 1.2f);
         syncPlayerOres(player);

@@ -112,10 +112,33 @@ public class NaturaSpawnGenerator {
         BlockState darkSlab = Blocks.DARK_OAK_SLAB.getDefaultState();
         BlockState darkFence = Blocks.DARK_OAK_FENCE.getDefaultState();
         BlockState lantern = Blocks.LANTERN.getDefaultState();
-        BlockState oakLeaves = Blocks.OAK_LEAVES.getDefaultState();
-        BlockState azaleaLeaves = Blocks.FLOWERING_AZALEA_LEAVES.getDefaultState();
+        BlockState oakLeaves = Blocks.OAK_LEAVES.getDefaultState()
+                .with(net.minecraft.block.LeavesBlock.PERSISTENT, true);
+        BlockState azaleaLeaves = Blocks.FLOWERING_AZALEA_LEAVES.getDefaultState()
+                .with(net.minecraft.block.LeavesBlock.PERSISTENT, true);
 
         BlockPos.Mutable pos = new BlockPos.Mutable();
+
+        // 0. Scrub any vanilla surface lava lakes / fire in the spawn valley so the Great Tree NEVER burns!
+        BlockState grass = Blocks.GRASS_BLOCK.getDefaultState();
+        BlockState unrevealed = ModBlocks.UNREVEALED_ROCK.getDefaultState();
+        for (int sx = -48; sx <= 48; sx++) {
+            for (int sz = -46; sz <= 52; sz++) {
+                for (int sy = surfaceY - 4; sy <= surfaceY + 8; sy++) {
+                    pos.set(sx, sy, sz);
+                    BlockState existing = world.getBlockState(pos);
+                    if (existing.isOf(Blocks.LAVA) || existing.isOf(Blocks.FIRE) || existing.isOf(Blocks.SOUL_FIRE)) {
+                        if (sy < surfaceY) {
+                            world.setBlockState(pos, unrevealed, Block.NOTIFY_LISTENERS);
+                        } else if (sy == surfaceY) {
+                            world.setBlockState(pos, grass, Block.NOTIFY_LISTENERS);
+                        } else {
+                            world.setBlockState(pos, air, Block.NOTIFY_LISTENERS);
+                        }
+                    }
+                }
+            }
+        }
 
         // 1. Grand patterned circular cobblestone plaza at (0, 62, 18), radius 21
         for (int dx = -22; dx <= 22; dx++) {
@@ -186,20 +209,32 @@ public class NaturaSpawnGenerator {
             }
         }
 
-        // 3. 10 Massive Sweeping Pale Root Arches reaching up to 40 blocks across the valley!
+        // 3. 10 Massive Sweeping Pale Root Arches reaching across the valley (never crossing the Gazebo or Walkway!)
         for (int rIdx = 0; rIdx < 10; rIdx++) {
-            double a = rIdx * (Math.PI * 2.0 / 10.0) + 0.25;
+            double a = rIdx * (Math.PI * 2.0 / 10.0) + 0.32;
+            // Skip the direct South sector aimed straight at the Gazebo & royal walkway
+            double sinA = Math.sin(a);
+            double cosA = Math.cos(a);
+            if (sinA > 0.85 && Math.abs(cosA) < 0.45) continue;
+
             for (int step = 8; step <= 38; step++) {
                 double frac = (step - 8) / 30.0;
-                int rx = treeX + (int) Math.round(Math.cos(a) * step);
-                int rz = treeZ + (int) Math.round(Math.sin(a) * step);
+                int rx = treeX + (int) Math.round(cosA * step);
+                int rz = treeZ + (int) Math.round(sinA * step);
                 int ry = surfaceY + (int) Math.round(Math.sin(frac * Math.PI) * 10.5 + (1.0 - frac) * 5.5);
                 int thick = frac < 0.35 ? 2 : 1;
                 for (int ox = -thick; ox <= thick; ox++) {
                     for (int oy = 0; oy <= thick; oy++) {
                         for (int oz = -thick; oz <= thick; oz++) {
                             if (ox * ox + oz * oz <= thick * thick + 1) {
-                                pos.set(rx + ox, ry + oy, rz + oz);
+                                int px = rx + ox;
+                                int pz = rz + oz;
+                                // Never place root blocks inside the Gazebo (0, 18, r=8) or royal walkway
+                                int gdx = px - plazaX;
+                                int gdz = pz - plazaZ;
+                                if (gdx * gdx + gdz * gdz <= 64) continue;
+                                if (pz >= -2 && pz <= 16 && Math.abs(px) <= 5) continue;
+                                pos.set(px, ry + oy, pz);
                                 world.setBlockState(pos, ((ox + oy) & 1) == 0 ? paleBark : paleBark2, Block.NOTIFY_LISTENERS);
                             }
                         }

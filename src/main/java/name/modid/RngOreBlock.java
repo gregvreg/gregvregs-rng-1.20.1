@@ -27,6 +27,48 @@ public class RngOreBlock extends Block {
         builder.add(VARIANT);
     }
 
+    @Override
+    public BlockState getPlacementState(net.minecraft.item.ItemPlacementContext ctx) {
+        net.minecraft.item.ItemStack stack = ctx.getStack();
+        OreVariant v = readVariantFromStack(stack);
+        return getDefaultState().with(VARIANT, v);
+    }
+
+    public static OreVariant readVariantFromStack(net.minecraft.item.ItemStack stack) {
+        if (stack != null && stack.hasNbt() && stack.getNbt().contains("RngVariant")) {
+            try {
+                return OreVariant.valueOf(stack.getNbt().getString("RngVariant"));
+            } catch (IllegalArgumentException ignored) {}
+        }
+        return OreVariant.NORMAL;
+    }
+
+    /**
+     * Computes a unique, deterministic distinct RGB tint per ore for Ionized & Spectral variants!
+     * Normal returns white (0xFFFFFF) for untinted block rendering; Ionized rotates hue +130 deg
+     * with electric brightness; Spectral rotates hue -115 deg with cosmic vibrancy.
+     */
+    public static int getVariantTintRgb(int baseArgb, OreVariant variant, String oreId) {
+        if (variant == OreVariant.NORMAL) return 0xFFFFFF;
+        int r = (baseArgb >> 16) & 0xFF;
+        int g = (baseArgb >> 8) & 0xFF;
+        int b = baseArgb & 0xFF;
+        float[] hsb = java.awt.Color.RGBtoHSB(r, g, b, null);
+        // Add a small per-ore hash jitter so even similarly-colored ores get distinct Ionized/Spectral hues!
+        float hashOffset = (Math.abs(oreId.hashCode()) % 100) / 500.0f; // 0.00 .. 0.20
+        if (variant == OreVariant.IONIZED) {
+            float hue = (hsb[0] + 0.34f + hashOffset) % 1.0f;
+            float sat = Math.max(0.72f, Math.min(1.0f, hsb[1] + 0.35f));
+            float bri = Math.max(0.90f, hsb[2]);
+            return java.awt.Color.HSBtoRGB(hue, sat, bri) & 0xFFFFFF;
+        } else {
+            float hue = (hsb[0] + 0.67f + hashOffset) % 1.0f;
+            float sat = Math.max(0.78f, Math.min(1.0f, hsb[1] + 0.40f));
+            float bri = Math.max(0.86f, hsb[2]);
+            return java.awt.Color.HSBtoRGB(hue, sat, bri) & 0xFFFFFF;
+        }
+    }
+
     public BlockState withVariant(OreVariant variant) {
         return getDefaultState().with(VARIANT, variant);
     }
