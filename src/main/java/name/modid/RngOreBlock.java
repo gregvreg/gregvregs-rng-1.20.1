@@ -85,18 +85,31 @@ public class RngOreBlock extends Block {
         OreVariant variant = getVariant(state);
         OreRegistry.OreDefinition def = OreRegistry.getByBlock(this);
 
-        // Variant particles
-        if (variant != OreVariant.NORMAL) {
-            double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 1.25;
-            double y = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * 1.25;
-            double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 1.25;
+        int baseRgb = def != null ? (def.hudColor() & 0xFFFFFF) : 0xFFFFFF;
+        int effRgb = (variant == OreVariant.NORMAL)
+                ? baseRgb
+                : getVariantTintRgb(0xFF000000 | baseRgb, variant, def != null ? def.id() : "ore");
+        org.joml.Vector3f primaryCol = rgbToVec3(effRgb);
+        org.joml.Vector3f brightCol = new org.joml.Vector3f(
+                Math.min(1.0f, primaryCol.x + 0.35f),
+                Math.min(1.0f, primaryCol.y + 0.35f),
+                Math.min(1.0f, primaryCol.z + 0.35f)
+        );
 
+        // Rich per-ore colored variant particles!
+        if (variant != OreVariant.NORMAL) {
+            double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 1.35;
+            double y = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * 1.35;
+            double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 1.35;
+
+            world.addParticle(new net.minecraft.particle.DustColorTransitionParticleEffect(primaryCol, brightCol, 1.15f),
+                    x, y, z, 0.0, 0.04, 0.0);
             if (variant == OreVariant.IONIZED) {
-                world.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0.0, 0.04, 0.0);
+                world.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0.0, 0.05, 0.0);
             } else if (variant == OreVariant.SPECTRAL) {
-                world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.05, 0.0);
+                world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.06, 0.0);
                 world.addParticle(ParticleTypes.PORTAL, x, y, z,
-                        (random.nextDouble() - 0.5) * 0.3, 0.08, (random.nextDouble() - 0.5) * 0.3);
+                        (random.nextDouble() - 0.5) * 0.3, 0.09, (random.nextDouble() - 0.5) * 0.3);
             }
         }
 
@@ -104,32 +117,66 @@ public class RngOreBlock extends Block {
         int tierOrd = def.tier().ordinal();
         if (tierOrd < OreTier.SURREAL.ordinal()) return;
 
-        // Tier-scaled ambient particles for rare ores
-        double spread = tierOrd >= OreTier.EXOTIC.ordinal() ? 1.55 : 1.15;
-        double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * spread;
-        double y = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * spread;
-        double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * spread;
+        double cx = pos.getX() + 0.5;
+        double cy = pos.getY() + 0.5;
+        double cz = pos.getZ() + 0.5;
 
-        if (tierOrd >= OreTier.TRANSCENDENT.ordinal()) {
-            world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.06, 0.0);
-            world.addParticle(ParticleTypes.DRAGON_BREATH, x, y, z,
-                    (random.nextDouble() - 0.5) * 0.05, 0.04, (random.nextDouble() - 0.5) * 0.05);
+        // Tier-scaled RGB colored particle vortices & luminous wisps (looks insane with Iris Shaders!)
+        if (tierOrd >= OreTier.UNFATHOMABLE.ordinal()) {
+            // Colossal rising RGB spiral vortex + twinkling starfield!
+            double radius = tierOrd >= OreTier.IMAGINARY.ordinal() ? 4.2
+                    : (tierOrd >= OreTier.ZENITH.ordinal() ? 3.6
+                    : (tierOrd >= OreTier.OTHERWORLDLY.ordinal() ? 3.1 : 2.4));
+            int count = tierOrd >= OreTier.OTHERWORLDLY.ordinal() ? 5 : 3;
+            for (int i = 0; i < count; i++) {
+                double ang = random.nextDouble() * Math.PI * 2.0;
+                double r = 0.6 + random.nextDouble() * radius;
+                double px = cx + Math.cos(ang) * r;
+                double py = cy + (random.nextDouble() - 0.35) * radius * 1.4;
+                double pz = cz + Math.sin(ang) * r;
+                world.addParticle(new net.minecraft.particle.DustColorTransitionParticleEffect(primaryCol, brightCol, 1.65f),
+                        px, py, pz, -Math.sin(ang) * 0.08, 0.07, Math.cos(ang) * 0.08);
+            }
+            double sx = cx + (random.nextDouble() - 0.5) * radius * 1.5;
+            double sy = cy + (random.nextDouble() - 0.4) * radius * 1.5;
+            double sz = cz + (random.nextDouble() - 0.5) * radius * 1.5;
+            world.addParticle(ParticleTypes.END_ROD, sx, sy, sz, 0.0, 0.06, 0.0);
             if (random.nextInt(3) == 0) {
-                world.addParticle(ParticleTypes.FIREWORK, x, y, z,
-                        (random.nextDouble() - 0.5) * 0.08, 0.08, (random.nextDouble() - 0.5) * 0.08);
+                world.addParticle(ParticleTypes.FIREWORK, sx, sy, sz,
+                        (random.nextDouble() - 0.5) * 0.08, 0.10, (random.nextDouble() - 0.5) * 0.08);
             }
+        } else if (tierOrd >= OreTier.TRANSCENDENT.ordinal()) {
+            double ang = random.nextDouble() * Math.PI * 2.0;
+            double r = 0.9 + random.nextDouble() * 1.1;
+            world.addParticle(new net.minecraft.particle.DustColorTransitionParticleEffect(primaryCol, brightCol, 1.35f),
+                    cx + Math.cos(ang) * r, cy + (random.nextDouble() - 0.3) * 1.8, cz + Math.sin(ang) * r,
+                    0.0, 0.06, 0.0);
+            world.addParticle(ParticleTypes.END_ROD,
+                    cx + (random.nextDouble() - 0.5) * 1.6, cy + (random.nextDouble() - 0.5) * 1.6, cz + (random.nextDouble() - 0.5) * 1.6,
+                    0.0, 0.05, 0.0);
         } else if (tierOrd >= OreTier.EXOTIC.ordinal()) {
-            world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.04, 0.0);
+            double x = cx + (random.nextDouble() - 0.5) * 1.5;
+            double y = cy + (random.nextDouble() - 0.5) * 1.5;
+            double z = cz + (random.nextDouble() - 0.5) * 1.5;
+            world.addParticle(new net.minecraft.particle.DustColorTransitionParticleEffect(primaryCol, brightCol, 1.15f),
+                    x, y, z, 0.0, 0.04, 0.0);
             if (random.nextInt(2) == 0) {
-                world.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 0.0, 0.03, 0.0);
+                world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.04, 0.0);
             }
-        } else if (tierOrd >= OreTier.MYTHIC.ordinal()) {
-            world.addParticle(ParticleTypes.ENCHANT, x, y, z,
-                    (random.nextDouble() - 0.5) * 0.4, 0.3, (random.nextDouble() - 0.5) * 0.4);
         } else {
-            if (random.nextInt(2) == 0) {
-                world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.02, 0.0);
-            }
+            double x = cx + (random.nextDouble() - 0.5) * 1.2;
+            double y = cy + (random.nextDouble() - 0.5) * 1.2;
+            double z = cz + (random.nextDouble() - 0.5) * 1.2;
+            world.addParticle(new net.minecraft.particle.DustParticleEffect(primaryCol, 0.95f),
+                    x, y, z, 0.0, 0.03, 0.0);
         }
+    }
+
+    public static org.joml.Vector3f rgbToVec3(int rgb) {
+        return new org.joml.Vector3f(
+                ((rgb >> 16) & 0xFF) / 255.0f,
+                ((rgb >> 8) & 0xFF) / 255.0f,
+                (rgb & 0xFF) / 255.0f
+        );
     }
 }

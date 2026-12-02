@@ -573,6 +573,24 @@ public class RngMiningListener {
         double cy = pos.getY() + 0.5;
         double cz = pos.getZ() + 0.5;
 
+        // Custom RGB ore-colored shockwave ring burst on Exotic+ spawn!
+        org.joml.Vector3f oreRgb = RngOreBlock.rgbToVec3(ore.hudColor() & 0xFFFFFF);
+        org.joml.Vector3f brightRgb = new org.joml.Vector3f(
+                Math.min(1.0f, oreRgb.x + 0.35f),
+                Math.min(1.0f, oreRgb.y + 0.35f),
+                Math.min(1.0f, oreRgb.z + 0.35f)
+        );
+        int ringPts = tier.ordinal() >= OreTier.UNFATHOMABLE.ordinal() ? 36 : 20;
+        double ringRad = tier.ordinal() >= OreTier.UNFATHOMABLE.ordinal() ? 2.6 : 1.5;
+        for (int i = 0; i < ringPts; i++) {
+            double ang = (Math.PI * 2.0 * i) / ringPts;
+            world.spawnParticles(
+                    new net.minecraft.particle.DustColorTransitionParticleEffect(oreRgb, brightRgb, 2.0f),
+                    cx + Math.cos(ang) * ringRad, cy + 0.2, cz + Math.sin(ang) * ringRad,
+                    1, 0.05, 0.15, 0.05, 0.02
+            );
+        }
+
         // Escalating tier-specific WOW spawn particles & authentic REx: Reincarnated tier spawn sounds
         switch (tier) {
             case EXOTIC -> {

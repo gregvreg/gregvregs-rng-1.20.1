@@ -66,7 +66,8 @@ public class RareOreBlockEntityRenderer implements BlockEntityRenderer<RareOreBl
         float g = ((baseColor >> 8) & 0xFF) / 255.0f;
         float b = (baseColor & 0xFF) / 255.0f;
 
-        VertexConsumer consumer = vertexConsumers.getBuffer(RenderLayer.getBeaconBeam(BEAM_TEX, true));
+        // True Additive Neon Bloom buffer (GL_SRC_ALPHA, GL_ONE) — looks godly in vanilla & Iris Shaders!
+        VertexConsumer consumer = vertexConsumers.getBuffer(NeonRenderLayers.NEON_BLOOM);
 
         // === Surreal & Mythic (untouched) ===
         if (tierOrd < OreTier.EXOTIC.ordinal()) {

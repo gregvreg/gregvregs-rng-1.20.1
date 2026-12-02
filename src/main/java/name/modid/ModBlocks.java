@@ -197,7 +197,9 @@ public class ModBlocks {
     }
 
     private static RareOreBlock createExotic3D(Block base, float hardness, float resistance, int luminance) {
-        RareOreBlock block = new RareOreBlock(oreSettings(base, hardness, resistance, luminance).nonOpaque());
+        RareOreBlock block = new RareOreBlock(oreSettings(base, hardness, resistance, luminance)
+                .nonOpaque()
+                .emissiveLighting((state, world, pos) -> true));
         RARE_3D_BLOCKS.add(block);
         EXOTIC_3D_BLOCKS.add(block);
         return block;
